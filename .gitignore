@@ -1,0 +1,48 @@
+# Variables de entorno / credenciales
+.env
+*.env.local
+
+# Java
+*.class
+*.jar
+*.war
+target/
+bin/
+build/
+out/
+.gradle/
+hs_err_pid*
+
+# NetBeans / IntelliJ / Eclipse / VS Code
+nbproject/private/
+nbbuild/
+dist/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/*
+!.vscode/extensions.json
+
+# Node / Web
+node_modules/
+npm-debug.log*
+.next/
+coverage/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Android / móviles
+local.properties
+*.apk
+.cxx/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
