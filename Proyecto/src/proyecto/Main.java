@@ -8,7 +8,7 @@ package proyecto;
  *
  * @author clari
  */
-public class main {
+public class Main {
 
     /**
      * @param args the command line arguments
