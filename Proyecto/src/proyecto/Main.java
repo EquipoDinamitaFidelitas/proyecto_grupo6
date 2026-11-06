@@ -6,7 +6,7 @@ package proyecto;
 
 /**
  *
- * @author clari
+ * @author Jorge Luis
  */
 public class Main {
 
