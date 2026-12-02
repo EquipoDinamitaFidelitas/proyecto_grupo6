@@ -164,6 +164,33 @@ public class Catalogo {
         }
     }
 
+    public boolean modificarCategoria(Categoria c) {
+        if (estaVacio(c.getNombre())) {
+            ultimoError = "El nombre de la categoría es obligatorio";
+            return false;
+        }
+        String sql = "UPDATE categoria SET nombre = ? WHERE id_categoria = ?";
+        try (Connection con = BaseDatos.conectar(); PreparedStatement ps = prepararSiHayConexion(con, sql)) {
+            if (ps == null) {
+                return false;
+            }
+            ps.setString(1, c.getNombre().trim());
+            ps.setInt(2, c.getId());
+            if (ps.executeUpdate() == 0) {
+                ultimoError = "La categoría no existe";
+                return false;
+            }
+            return true;
+        } catch (SQLException e) {
+            if (e.getErrorCode() == DUPLICADO) {
+                ultimoError = "Ya existe otra categoría llamada " + c.getNombre();
+            } else {
+                ultimoError = "Error al modificar la categoría: " + e.getMessage();
+            }
+            return false;
+        }
+    }
+
     public boolean eliminarCategoria(int idCategoria) {
         String sql = "DELETE FROM categoria WHERE id_categoria = ?";
         try (Connection con = BaseDatos.conectar(); PreparedStatement ps = prepararSiHayConexion(con, sql)) {
@@ -183,6 +210,26 @@ public class Catalogo {
                 ultimoError = "Error al eliminar la categoría: " + e.getMessage();
             }
             return false;
+        }
+    }
+    
+    public Categoria buscarCategoria(int idCategoria) {
+        String sql = "SELECT id_categoria, nombre FROM categoria WHERE id_categoria = ?";
+        try (Connection con = BaseDatos.conectar(); PreparedStatement ps = prepararSiHayConexion(con, sql)) {
+            if (ps == null) {
+                return null;
+            }
+            ps.setInt(1, idCategoria);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new Categoria(rs.getInt("id_categoria"), rs.getString("nombre"));
+                }
+                ultimoError = "La categoría no existe";
+                return null;
+            }
+        } catch (SQLException e) {
+            ultimoError = "Error al buscar la categoría: " + e.getMessage();
+            return null;
         }
     }
 
