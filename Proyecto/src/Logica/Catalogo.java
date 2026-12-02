@@ -24,6 +24,7 @@ public class Catalogo {
     //Codigos error MySQL
     private static final int DUPLICADO = 1062;
     private static final int TIENE_DEPENDIENTES = 1451;
+    private static final int NO_EXISTE_REFERENCIA = 1452;
 
     private String ultimoError;
 
@@ -213,7 +214,7 @@ public class Catalogo {
             return false;
         }
     }
-    
+
     public Categoria buscarCategoria(int idCategoria) {
         String sql = "SELECT id_categoria, nombre FROM categoria WHERE id_categoria = ?";
         try (Connection con = BaseDatos.conectar(); PreparedStatement ps = prepararSiHayConexion(con, sql)) {
@@ -302,6 +303,8 @@ public class Catalogo {
             if (e.getErrorCode() == DUPLICADO) {
                 ultimoError = "Ya existe un plato con el código " + p.getIdPlato()
                         + " o un ingrediente repetido en la receta";
+            } else if (e.getErrorCode() == NO_EXISTE_REFERENCIA) {
+                ultimoError = "Uno de los ingredientes o la categoría no existe";
             } else {
                 ultimoError = "Error al registrar el plato: " + e.getMessage();
             }
@@ -310,7 +313,7 @@ public class Catalogo {
             cerrar(con);
         }
     }
-    
+
     public boolean modificarPlato(Plato p) {
         if (estaVacio(p.getNombre()) || p.getPrecio() <= 0) {
             ultimoError = "El nombre es obligatorio y el precio debe ser mayor a 0";
@@ -336,7 +339,7 @@ public class Catalogo {
             return false;
         }
     }
-    
+
     public Plato buscarPlato(String idPlato) {
         String sql = "SELECT p.id_plato, p.nombre, p.precio, p.disponible, c.id_categoria, c.nombre AS categoria "
                 + "FROM plato p JOIN categoria c ON p.id_categoria = c.id_categoria WHERE p.id_plato = ?";
@@ -359,8 +362,7 @@ public class Catalogo {
             return null;
         }
     }
-    
-    
+
     public List<Plato> listarPlatos() {
         List<Plato> platos = new ArrayList<>();
         String sql = "SELECT p.id_plato, p.nombre, p.precio, p.disponible, c.id_categoria, "
@@ -382,7 +384,7 @@ public class Catalogo {
         }
         return platos;
     }
-    
+
     public boolean eliminarPlato(String idPlato) {
         String sql = "DELETE FROM plato WHERE id_plato = ?";
         try (Connection con = BaseDatos.conectar(); PreparedStatement ps = prepararSiHayConexion(con, sql)) {
@@ -404,7 +406,76 @@ public class Catalogo {
             return false;
         }
     }
-    
+
+    //RECETAS----------------------------------------------------------------------------------
+    public boolean cargarReceta(Plato p) {
+        String sql = "SELECT i.id_ingrediente, i.nombre, i.unidad_medida, i.cantidad_stock, pi.cantidad_por_plato "
+                + "FROM plato_ingrediente pi JOIN ingrediente i ON pi.id_ingrediente = i.id_ingrediente "
+                + "WHERE pi.id_plato = ?";
+        try (Connection con = BaseDatos.conectar(); PreparedStatement ps = prepararSiHayConexion(con, sql)) {
+            if (ps == null) {
+                return false;
+            }
+            ps.setString(1, p.getIdPlato());
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Ingrediente ing = new Ingrediente(rs.getInt("id_ingrediente"), rs.getString("nombre"),
+                            rs.getString("unidad_medida"), rs.getDouble("cantidad_stock"));
+                    p.agregarIngrediente(ing, rs.getDouble("cantidad_por_plato"));
+                }
+            }
+            return true;
+        } catch (SQLException e) {
+            ultimoError = "Error al cargar la receta: " + e.getMessage();
+            return false;
+        }
+    }
+
+    public boolean agregarIngredienteAPlato(String idPlato, int idIngrediente, double cantidadPorPlato) {
+        if (cantidadPorPlato <= 0) {
+            ultimoError = "La cantidad debe ser mayor a 0";
+            return false;
+        }
+        String sql = "INSERT INTO plato_ingrediente (id_plato, id_ingrediente, cantidad_por_plato) VALUES (?, ?, ?)";
+        try (Connection con = BaseDatos.conectar(); PreparedStatement ps = prepararSiHayConexion(con, sql)) {
+            if (ps == null) {
+                return false;
+            }
+            ps.setString(1, idPlato);
+            ps.setInt(2, idIngrediente);
+            ps.setDouble(3, cantidadPorPlato);
+            ps.executeUpdate();
+            return true;
+        } catch (SQLException e) {
+            if (e.getErrorCode() == DUPLICADO) {
+                ultimoError = "Ese ingrediente ya está en la receta";
+            } else if (e.getErrorCode() == NO_EXISTE_REFERENCIA) {
+                ultimoError = "Uno de los ingredientes o la categoría no existe";
+            } else {
+                ultimoError = "Error al agregar el ingrediente: " + e.getMessage();
+            }
+            return false;
+        }
+    }
+
+    public boolean quitarIngredienteDePlato(String idPlato, int idIngrediente) {
+        String sql = "DELETE FROM plato_ingrediente WHERE id_plato = ? AND id_ingrediente = ?";
+        try (Connection con = BaseDatos.conectar(); PreparedStatement ps = prepararSiHayConexion(con, sql)) {
+            if (ps == null) {
+                return false;
+            }
+            ps.setString(1, idPlato);
+            ps.setInt(2, idIngrediente);
+            if (ps.executeUpdate() == 0) {
+                ultimoError = "Ese ingrediente no está en la receta";
+                return false;
+            }
+            return true;
+        } catch (SQLException e) {
+            ultimoError = "Error al quitar el ingrediente: " + e.getMessage();
+            return false;
+        }
+    }
 
     //AUXILIARES------------------------------------------------------------------------------------
     private PreparedStatement prepararSiHayConexion(Connection con, String sql) throws SQLException {
