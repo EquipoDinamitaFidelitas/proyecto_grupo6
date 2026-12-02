@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 02, 2026 at 01:59 AM
+-- Generation Time: Dec 02, 2026 at 03:39 AM
 -- Server version: 10.11.16-MariaDB
 -- PHP Version: 8.3.36
 
@@ -41,9 +41,9 @@ CREATE TABLE `categoria` (
 --
 
 CREATE TABLE `detalle_venta` (
-  `id_venta` varchar(20) NOT NULL,
+  `id_venta` int(11) NOT NULL,
   `numero_linea` int(11) NOT NULL,
-  `id_plato` varchar(20) NOT NULL,
+  `id_plato` int(11) NOT NULL,
   `cantidad` int(11) NOT NULL,
   `precio_unitario` decimal(12,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -55,8 +55,8 @@ CREATE TABLE `detalle_venta` (
 --
 
 CREATE TABLE `factura` (
-  `id_factura` varchar(20) NOT NULL,
-  `id_venta` varchar(20) NOT NULL,
+  `id_factura` int(11) NOT NULL,
+  `id_venta` int(11) NOT NULL,
   `id_promocion` int(11) DEFAULT NULL,
   `fecha_emision` datetime NOT NULL,
   `monto_bruto` decimal(12,2) NOT NULL,
@@ -99,13 +99,20 @@ CREATE TABLE `mesa` (
 --
 
 CREATE TABLE `personal` (
-  `id_personal` varchar(20) NOT NULL,
+  `id_personal` int(11) NOT NULL,
   `id_rol` int(11) NOT NULL,
   `nombre_completo` varchar(120) NOT NULL,
   `usuario` varchar(50) NOT NULL,
   `contrasena` varchar(50) NOT NULL,
   `activo` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `personal`
+--
+
+INSERT INTO `personal` (`id_personal`, `id_rol`, `nombre_completo`, `usuario`, `contrasena`, `activo`) VALUES
+(1, 1, 'Administrador', 'admin', 'admin123', 1);
 
 -- --------------------------------------------------------
 
@@ -114,7 +121,7 @@ CREATE TABLE `personal` (
 --
 
 CREATE TABLE `plato` (
-  `id_plato` varchar(20) NOT NULL,
+  `id_plato` int(11) NOT NULL,
   `id_categoria` int(11) NOT NULL,
   `nombre` varchar(100) NOT NULL,
   `precio` decimal(12,2) NOT NULL,
@@ -128,7 +135,7 @@ CREATE TABLE `plato` (
 --
 
 CREATE TABLE `plato_ingrediente` (
-  `id_plato` varchar(20) NOT NULL,
+  `id_plato` int(11) NOT NULL,
   `id_ingrediente` int(11) NOT NULL,
   `cantidad_por_plato` decimal(12,3) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -157,6 +164,16 @@ CREATE TABLE `rol` (
   `nombre` varchar(30) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `rol`
+--
+
+INSERT INTO `rol` (`id_rol`, `nombre`) VALUES
+(1, 'ADMINISTRADOR'),
+(4, 'CAJERO'),
+(3, 'COCINERO'),
+(2, 'MESERO');
+
 -- --------------------------------------------------------
 
 --
@@ -164,9 +181,9 @@ CREATE TABLE `rol` (
 --
 
 CREATE TABLE `venta` (
-  `id_venta` varchar(20) NOT NULL,
+  `id_venta` int(11) NOT NULL,
   `numero_mesa` int(11) NOT NULL,
-  `id_personal` varchar(20) NOT NULL,
+  `id_personal` int(11) NOT NULL,
   `fecha_hora` datetime NOT NULL,
   `estado` varchar(20) NOT NULL DEFAULT 'RECIBIDO'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -261,13 +278,31 @@ ALTER TABLE `venta`
 -- AUTO_INCREMENT for table `categoria`
 --
 ALTER TABLE `categoria`
-  MODIFY `id_categoria` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_categoria` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `factura`
+--
+ALTER TABLE `factura`
+  MODIFY `id_factura` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `ingrediente`
 --
 ALTER TABLE `ingrediente`
   MODIFY `id_ingrediente` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `personal`
+--
+ALTER TABLE `personal`
+  MODIFY `id_personal` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `plato`
+--
+ALTER TABLE `plato`
+  MODIFY `id_plato` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `promocion`
@@ -279,7 +314,13 @@ ALTER TABLE `promocion`
 -- AUTO_INCREMENT for table `rol`
 --
 ALTER TABLE `rol`
-  MODIFY `id_rol` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_rol` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `venta`
+--
+ALTER TABLE `venta`
+  MODIFY `id_venta` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Constraints for dumped tables

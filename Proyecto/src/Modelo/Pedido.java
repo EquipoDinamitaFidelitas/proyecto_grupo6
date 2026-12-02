@@ -1,4 +1,3 @@
-
 package Modelo;
 
 import java.time.LocalDateTime;
@@ -11,14 +10,14 @@ import java.util.List;
  */
 public class Pedido {
 
-    private String idVenta;
+    private int idVenta;
     private Mesa mesa;
     private Usuario mesero;
     private LocalDateTime fechaHora;
     private EstadoPedido estado;
     private List<DetallePedido> detalles = new ArrayList<>();
 
-    public Pedido(String idVenta, Mesa mesa, Usuario mesero) {
+    public Pedido(int idVenta, Mesa mesa, Usuario mesero) {
         this.idVenta = idVenta;
         this.mesa = mesa;
         this.mesero = mesero;
@@ -26,12 +25,11 @@ public class Pedido {
         this.estado = EstadoPedido.RECIBIDO;
     }
 
-
-    public String getIdVenta() {
+    public int getIdVenta() {
         return idVenta;
     }
 
-    public void setIdVenta(String idVenta) {
+    public void setIdVenta(int idVenta) {
         this.idVenta = idVenta;
     }
 
@@ -67,7 +65,11 @@ public class Pedido {
         this.estado = estado;
     }
 
-    public synchronized boolean agregarPlato(Plato plato, int cantidad){
+    public List<DetallePedido> getDetalles() {
+        return detalles;
+    }
+
+    public synchronized boolean agregarPlato(Plato plato, int cantidad) {
         if (estado != EstadoPedido.RECIBIDO || plato == null || cantidad < 1) {
             return false;
         } else {
@@ -91,7 +93,7 @@ public class Pedido {
 
     private DetallePedido buscarDetalle(Plato plato) {
         for (DetallePedido d : detalles) {
-            if (d.getPlato().getIdPlato().equals(plato.getIdPlato())) {
+            if (d.getPlato().getIdPlato() == plato.getIdPlato()) {
                 return d;
             }
         }

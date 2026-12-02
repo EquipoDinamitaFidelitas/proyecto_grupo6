@@ -9,14 +9,14 @@ import java.util.List;
  * @author Jorge Luis
  */
 public class Plato {
-    private String idPlato;
+    private int idPlato;
     private String nombre;
     private double precio;
     private Categoria categoria;
     private boolean disponible;
     private List<Receta> recetas = new ArrayList<>();
 
-    public Plato(String idPlato, String nombre, double precio,
+    public Plato(int idPlato, String nombre, double precio,
                  Categoria categoria, boolean disponible) {
         this.idPlato = idPlato;
         this.nombre = nombre;
@@ -25,11 +25,11 @@ public class Plato {
         this.disponible = disponible;
     }
 
-    public String getIdPlato() {
+    public int getIdPlato() {
         return idPlato;
     }
 
-    public void setIdPlato(String idPlato) {
+    public void setIdPlato(int idPlato) {
         this.idPlato = idPlato;
     }
 

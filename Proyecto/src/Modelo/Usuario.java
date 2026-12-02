@@ -7,14 +7,14 @@ package Modelo;
  */
 public class Usuario {
 
-    private String idPersonal;
+    private int idPersonal;
     private String nombreCompleto;
     private String usuario;
     private String contrasena;
     private Rol rol;
     private boolean activo;
 
-    public Usuario(String idPersonal, String nombreCompleto,
+    public Usuario(int idPersonal, String nombreCompleto,
                    String usuario, String contrasena,
                    Rol rol, boolean activo) {
         this.idPersonal = idPersonal;
@@ -25,11 +25,11 @@ public class Usuario {
         this.activo = activo;
     }
 
-    public String getIdPersonal() {
+    public int getIdPersonal() {
         return idPersonal;
     }
 
-    public void setIdPersonal(String idPersonal) {
+    public void setIdPersonal(int idPersonal) {
         this.idPersonal = idPersonal;
     }
 
