@@ -13,13 +13,11 @@ import Modelo.Plato;
 import Modelo.Categoria;
 import Modelo.EstadoMesa;
 import Modelo.Receta;
-        
 
 /**
  *
  * @author Jorge Luis
  */
-
 public class Catalogo {
 
     //Codigos error MySQL
@@ -57,6 +55,50 @@ public class Catalogo {
         }
     }
 
+    public boolean modificarMesa(Mesa m) {
+        if (m.getCapacidad() <= 0) {
+            ultimoError = "La capacidad debe ser mayor a 0";
+            return false;
+        }
+        String sql = "UPDATE mesa SET capacidad = ? WHERE numero_mesa = ?";
+        try (Connection con = BaseDatos.conectar(); PreparedStatement ps = prepararSiHayConexion(con, sql)) {
+            if (ps == null) {
+                return false;
+            }
+            ps.setInt(1, m.getCapacidad());
+            ps.setInt(2, m.getNumeroMesa());
+            if (ps.executeUpdate() == 0) {
+                ultimoError = "No existe la mesa número " + m.getNumeroMesa();
+                return false;
+            }
+            return true;
+        } catch (SQLException e) {
+            ultimoError = "Error al modificar la mesa: " + e.getMessage();
+            return false;
+        }
+    }
+
+    public Mesa buscarMesa(int numeroMesa) {
+        String sql = "SELECT numero_mesa, capacidad, estado FROM mesa WHERE numero_mesa = ?";
+        try (Connection con = BaseDatos.conectar(); PreparedStatement ps = prepararSiHayConexion(con, sql)) {
+            if (ps == null) {
+                return null;
+            }
+            ps.setInt(1, numeroMesa);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new Mesa(rs.getInt("numero_mesa"), rs.getInt("capacidad"),
+                            EstadoMesa.valueOf(rs.getString("estado")));
+                }
+                ultimoError = "No existe la mesa número " + numeroMesa;
+                return null;
+            }
+        } catch (SQLException e) {
+            ultimoError = "Error al buscar la mesa: " + e.getMessage();
+            return null;
+        }
+    }
+
     public List<Mesa> listarMesas() {
         List<Mesa> mesas = new ArrayList<>();
         String sql = "SELECT numero_mesa, capacidad, estado FROM mesa ORDER BY numero_mesa";
@@ -74,6 +116,28 @@ public class Catalogo {
             ultimoError = "Error al consultar las mesas: " + e.getMessage();
         }
         return mesas;
+    }
+
+    public boolean eliminarMesa(int numeroMesa) {
+        String sql = "DELETE FROM mesa WHERE numero_mesa = ?";
+        try (Connection con = BaseDatos.conectar(); PreparedStatement ps = prepararSiHayConexion(con, sql)) {
+            if (ps == null) {
+                return false;
+            }
+            ps.setInt(1, numeroMesa);
+            if (ps.executeUpdate() == 0) {
+                ultimoError = "No existe la mesa número " + numeroMesa;
+                return false;
+            }
+            return true;
+        } catch (SQLException e) {
+            if (e.getErrorCode() == TIENE_DEPENDIENTES) {
+                ultimoError = "No se puede eliminar: la mesa tiene ventas registradas";
+            } else {
+                ultimoError = "Error al eliminar la mesa: " + e.getMessage();
+            }
+            return false;
+        }
     }
 
     //CATEGORIAS------------------------------------------------------------------------
@@ -220,9 +284,8 @@ public class Catalogo {
         }
         return platos;
     }
-    
-    //AUXILIARES------------------------------------------------------------------------------------
 
+    //AUXILIARES------------------------------------------------------------------------------------
     private PreparedStatement prepararSiHayConexion(Connection con, String sql) throws SQLException {
         if (con == null) {
             ultimoError = "No hay conexión con la base de datos";
