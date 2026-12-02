@@ -13,6 +13,7 @@ import Modelo.Plato;
 import Modelo.Categoria;
 import Modelo.EstadoMesa;
 import Modelo.Receta;
+import Modelo.Ingrediente;
 
 /**
  *
@@ -309,7 +310,57 @@ public class Catalogo {
             cerrar(con);
         }
     }
-
+    
+    public boolean modificarPlato(Plato p) {
+        if (estaVacio(p.getNombre()) || p.getPrecio() <= 0) {
+            ultimoError = "El nombre es obligatorio y el precio debe ser mayor a 0";
+            return false;
+        }
+        String sql = "UPDATE plato SET id_categoria = ?, nombre = ?, precio = ?, disponible = ? WHERE id_plato = ?";
+        try (Connection con = BaseDatos.conectar(); PreparedStatement ps = prepararSiHayConexion(con, sql)) {
+            if (ps == null) {
+                return false;
+            }
+            ps.setInt(1, p.getCategoria().getId());
+            ps.setString(2, p.getNombre().trim());
+            ps.setDouble(3, p.getPrecio());
+            ps.setBoolean(4, p.isDisponible());
+            ps.setString(5, p.getIdPlato());
+            if (ps.executeUpdate() == 0) {
+                ultimoError = "No existe el plato con código " + p.getIdPlato();
+                return false;
+            }
+            return true;
+        } catch (SQLException e) {
+            ultimoError = "Error al modificar el plato: " + e.getMessage();
+            return false;
+        }
+    }
+    
+    public Plato buscarPlato(String idPlato) {
+        String sql = "SELECT p.id_plato, p.nombre, p.precio, p.disponible, c.id_categoria, c.nombre AS categoria "
+                + "FROM plato p JOIN categoria c ON p.id_categoria = c.id_categoria WHERE p.id_plato = ?";
+        try (Connection con = BaseDatos.conectar(); PreparedStatement ps = prepararSiHayConexion(con, sql)) {
+            if (ps == null) {
+                return null;
+            }
+            ps.setString(1, idPlato);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Categoria cat = new Categoria(rs.getInt("id_categoria"), rs.getString("categoria"));
+                    return new Plato(rs.getString("id_plato"), rs.getString("nombre"),
+                            rs.getDouble("precio"), cat, rs.getBoolean("disponible"));
+                }
+                ultimoError = "No existe el plato con código " + idPlato;
+                return null;
+            }
+        } catch (SQLException e) {
+            ultimoError = "Error al buscar el plato: " + e.getMessage();
+            return null;
+        }
+    }
+    
+    
     public List<Plato> listarPlatos() {
         List<Plato> platos = new ArrayList<>();
         String sql = "SELECT p.id_plato, p.nombre, p.precio, p.disponible, c.id_categoria, "
@@ -331,6 +382,29 @@ public class Catalogo {
         }
         return platos;
     }
+    
+    public boolean eliminarPlato(String idPlato) {
+        String sql = "DELETE FROM plato WHERE id_plato = ?";
+        try (Connection con = BaseDatos.conectar(); PreparedStatement ps = prepararSiHayConexion(con, sql)) {
+            if (ps == null) {
+                return false;
+            }
+            ps.setString(1, idPlato);
+            if (ps.executeUpdate() == 0) {
+                ultimoError = "No existe el plato con código " + idPlato;
+                return false;
+            }
+            return true;
+        } catch (SQLException e) {
+            if (e.getErrorCode() == TIENE_DEPENDIENTES) {
+                ultimoError = "No se puede eliminar: el plato aparece en pedidos registrados";
+            } else {
+                ultimoError = "Error al eliminar el plato: " + e.getMessage();
+            }
+            return false;
+        }
+    }
+    
 
     //AUXILIARES------------------------------------------------------------------------------------
     private PreparedStatement prepararSiHayConexion(Connection con, String sql) throws SQLException {
