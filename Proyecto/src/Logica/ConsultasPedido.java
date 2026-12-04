@@ -25,7 +25,7 @@ public class ConsultasPedido {
             + "JOIN personal pe ON v.id_personal = pe.id_personal";
 
     // Registrar
-    public boolean registrar(Pedido p) {
+    public boolean registrarPedido(Pedido p) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -50,7 +50,7 @@ public class ConsultasPedido {
     }
 
     // Modificar
-    public boolean modificar(Pedido p) {
+    public boolean modificarPedido(Pedido p) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -76,7 +76,7 @@ public class ConsultasPedido {
     }
 
     // Eliminar
-    public boolean eliminar(Pedido p) {
+    public boolean eliminarPedido(Pedido p) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -94,7 +94,7 @@ public class ConsultasPedido {
     }
 
     // Buscar
-    public boolean buscar(Pedido p) {
+    public boolean buscarPedido(Pedido p) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -135,7 +135,7 @@ public class ConsultasPedido {
     }
 
     // Listar por estado
-    public List<Pedido> listarPorEstado(EstadoPedido estado) {
+    public List<Pedido> listarPedidosPorEstado(EstadoPedido estado) {
         List<Pedido> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
         if (con == null) {
@@ -188,12 +188,12 @@ public class ConsultasPedido {
 
     // Descontar stock
     public boolean descontarStock(Pedido p) {
-        return moverStock(p, "-");
+        return ajustarStock(p, "-");
     }
 
     // Reintegrar stock
     public boolean reintegrarStock(Pedido p) {
-        return moverStock(p, "+");
+        return ajustarStock(p, "+");
     }
 
     //AUXILIARES------------------------------------------------------------------
@@ -238,7 +238,7 @@ public class ConsultasPedido {
     }
 
     // Mover stock
-    private boolean moverStock(Pedido p, String signo) {
+    private boolean ajustarStock(Pedido p, String signo) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
