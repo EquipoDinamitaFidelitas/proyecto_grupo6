@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 
 public class Factura {
 
-    public static final double IVA = 0.013;
+    public static final double IVA = 0.13;
 
     private int idFactura;
     private Pedido pedido;

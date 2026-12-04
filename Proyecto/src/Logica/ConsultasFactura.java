@@ -17,7 +17,7 @@ import java.util.List;
 public class ConsultasFactura {
 
     // Registrar
-    public boolean registrar(Factura f) {
+    public boolean registrarFactura(Factura f) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -54,7 +54,7 @@ public class ConsultasFactura {
     }
 
     // Modificar
-    public boolean modificar(Factura f) {
+    public boolean modificarFactura(Factura f) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -85,7 +85,7 @@ public class ConsultasFactura {
     }
 
     // Eliminar
-    public boolean eliminar(Factura f) {
+    public boolean eliminarFactura(Factura f) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -104,7 +104,7 @@ public class ConsultasFactura {
     }
 
     // Buscar
-    public boolean buscar(Factura f) {
+    public boolean buscarFactura(Factura f) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -128,7 +128,7 @@ public class ConsultasFactura {
     }
 
     // Listar
-    public List<Factura> listar() {
+    public List<Factura> listarFacturas() {
         List<Factura> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
         if (con == null) {
