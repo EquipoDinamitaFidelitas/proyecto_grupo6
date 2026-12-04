@@ -12,7 +12,7 @@ import java.util.List;
 public class ConsultasPromocion {
 
     // Registrar
-    public boolean registrar(Promocion p) {
+    public boolean registrarPromocion(Promocion p) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -34,7 +34,7 @@ public class ConsultasPromocion {
     }
 
     // Modificar
-    public boolean modificar(Promocion p) {
+    public boolean modificarPromocion(Promocion p) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -56,7 +56,7 @@ public class ConsultasPromocion {
     }
 
     // Eliminar
-    public boolean eliminar(Promocion p) {
+    public boolean eliminarPromocion(Promocion p) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -75,7 +75,7 @@ public class ConsultasPromocion {
     }
 
     // Buscar
-    public boolean buscar(Promocion p) {
+    public boolean buscarPromocion(Promocion p) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -101,7 +101,7 @@ public class ConsultasPromocion {
     }
 
     // Listar
-    public List<Promocion> listar() {
+    public List<Promocion> listarPromociones() {
         List<Promocion> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
         if (con == null) {
@@ -124,7 +124,7 @@ public class ConsultasPromocion {
     }
 
     // Listar activas
-    public List<Promocion> listarActivas() {
+    public List<Promocion> listarPromocionesActivas() {
         List<Promocion> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
         if (con == null) {

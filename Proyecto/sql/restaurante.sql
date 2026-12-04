@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 02, 2026 at 03:39 AM
+-- Generation Time: Dec 04, 2026 at 01:58 AM
 -- Server version: 10.11.16-MariaDB
 -- PHP Version: 8.3.36
 
@@ -103,7 +103,7 @@ CREATE TABLE `personal` (
   `id_rol` int(11) NOT NULL,
   `nombre_completo` varchar(120) NOT NULL,
   `usuario` varchar(50) NOT NULL,
-  `contrasena` varchar(50) NOT NULL,
+  `contrasena` varchar(64) NOT NULL,
   `activo` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -112,7 +112,7 @@ CREATE TABLE `personal` (
 --
 
 INSERT INTO `personal` (`id_personal`, `id_rol`, `nombre_completo`, `usuario`, `contrasena`, `activo`) VALUES
-(1, 1, 'Administrador', 'admin', 'admin123', 1);
+(1, 1, 'Administrador', 'admin', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 1);
 
 -- --------------------------------------------------------
 

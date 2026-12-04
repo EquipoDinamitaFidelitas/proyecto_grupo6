@@ -14,7 +14,7 @@ import java.util.List;
 public class ConsultasPlato {
 
     // Registrar
-    public boolean registrar(Plato p) {
+    public boolean registrarPlato(Plato p) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -38,7 +38,7 @@ public class ConsultasPlato {
     }
 
     // Modificar
-    public boolean modificar(Plato p) {
+    public boolean modificarPlato(Plato p) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -61,7 +61,7 @@ public class ConsultasPlato {
     }
 
     // Eliminar
-    public boolean eliminar(Plato p) {
+    public boolean eliminarPlato(Plato p) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -80,7 +80,7 @@ public class ConsultasPlato {
     }
 
     // Buscar
-    public boolean buscar(Plato p) {
+    public boolean buscarPlato(Plato p) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -108,7 +108,7 @@ public class ConsultasPlato {
     }
 
     // Listar
-    public List<Plato> listar() {
+    public List<Plato> listarPlatos() {
         List<Plato> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
         if (con == null) {

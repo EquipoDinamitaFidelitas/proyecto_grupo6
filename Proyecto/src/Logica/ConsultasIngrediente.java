@@ -12,7 +12,7 @@ import java.util.List;
 public class ConsultasIngrediente {
 
     // Registrar
-    public boolean registrar(Ingrediente i) {
+    public boolean registrarIngrediente(Ingrediente i) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -34,7 +34,7 @@ public class ConsultasIngrediente {
     }
 
     // Modificar
-    public boolean modificar(Ingrediente i) {
+    public boolean modificarIngrediente(Ingrediente i) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -56,7 +56,7 @@ public class ConsultasIngrediente {
     }
 
     // Eliminar
-    public boolean eliminar(Ingrediente i) {
+    public boolean eliminarIngrediente(Ingrediente i) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -75,7 +75,7 @@ public class ConsultasIngrediente {
     }
 
     // Buscar
-    public boolean buscar(Ingrediente i) {
+    public boolean buscarIngrediente(Ingrediente i) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -101,7 +101,7 @@ public class ConsultasIngrediente {
     }
 
     // Listar
-    public List<Ingrediente> listar() {
+    public List<Ingrediente> listarIngredientes() {
         List<Ingrediente> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
         if (con == null) {

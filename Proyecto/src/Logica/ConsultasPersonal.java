@@ -13,7 +13,7 @@ import java.util.List;
 public class ConsultasPersonal {
 
     // Registrar
-    public boolean registrar(Usuario u) {
+    public boolean registrarUsuario(Usuario u) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -38,7 +38,7 @@ public class ConsultasPersonal {
     }
 
     // Modificar
-    public boolean modificar(Usuario u) {
+    public boolean modificarUsuario(Usuario u) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -82,7 +82,7 @@ public class ConsultasPersonal {
     }
 
     // Eliminar
-    public boolean eliminar(Usuario u) {
+    public boolean eliminarUsuario(Usuario u) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -101,7 +101,7 @@ public class ConsultasPersonal {
     }
 
     // Buscar
-    public boolean buscar(Usuario u) {
+    public boolean buscarUsuario(Usuario u) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -129,7 +129,7 @@ public class ConsultasPersonal {
     }
 
     // Listar
-    public List<Usuario> listar() {
+    public List<Usuario> listarUsuarios() {
         List<Usuario> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
         if (con == null) {

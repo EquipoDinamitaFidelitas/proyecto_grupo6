@@ -13,7 +13,7 @@ import java.util.List;
 public class ConsultasMesa {
 
     // Registrar
-    public boolean registrar(Mesa m) {
+    public boolean registrarMesa(Mesa m) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -35,7 +35,7 @@ public class ConsultasMesa {
     }
 
     // Modificar
-    public boolean modificar(Mesa m) {
+    public boolean modificarMesa(Mesa m) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -56,7 +56,7 @@ public class ConsultasMesa {
     }
 
     // Eliminar
-    public boolean eliminar(Mesa m) {
+    public boolean eliminarMesa(Mesa m) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -75,7 +75,7 @@ public class ConsultasMesa {
     }
 
     // Buscar
-    public boolean buscar(Mesa m) {
+    public boolean buscarMesa(Mesa m) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -100,7 +100,7 @@ public class ConsultasMesa {
     }
 
     // Listar
-    public List<Mesa> listar() {
+    public List<Mesa> listarMesas() {
         List<Mesa> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
         if (con == null) {

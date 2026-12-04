@@ -12,7 +12,7 @@ import java.util.List;
 public class ConsultasCategoria {
 
     // Registrar
-    public boolean registrar(Categoria c) {
+    public boolean registrarCategoria(Categoria c) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -32,7 +32,7 @@ public class ConsultasCategoria {
     }
 
     // Modificar
-    public boolean modificar(Categoria c) {
+    public boolean modificarCategoria(Categoria c) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -52,7 +52,7 @@ public class ConsultasCategoria {
     }
 
     // Eliminar
-    public boolean eliminar(Categoria c) {
+    public boolean eliminarCategoria(Categoria c) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -71,7 +71,7 @@ public class ConsultasCategoria {
     }
 
     // Buscar
-    public boolean buscar(Categoria c) {
+    public boolean buscarCategoria(Categoria c) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
             return false;
@@ -95,7 +95,7 @@ public class ConsultasCategoria {
     }
 
     // Listar
-    public List<Categoria> listar() {
+    public List<Categoria> listarCategorias() {
         List<Categoria> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
         if (con == null) {

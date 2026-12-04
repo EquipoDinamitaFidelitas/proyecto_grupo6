@@ -11,7 +11,7 @@ public class Factura {
 
     public static final double IVA = 0.013;
 
-    private String idFactura;
+    private int idFactura;
     private Pedido pedido;
     private Promocion promocion;
     private LocalDateTime fechaEmision;
@@ -23,18 +23,18 @@ public class Factura {
     private String estado;
 
 
-    public Factura(String idFactura, Pedido pedido) {
+    public Factura(int idFactura, Pedido pedido) {
         this.idFactura = idFactura;
         this.pedido = pedido;
         this.estado = "PENDIENTE";
         calcularTotales();
     }
 
-    public String getIdFactura() {
+    public int getIdFactura() {
         return idFactura;
     }
 
-    public void setIdFactura(String idFactura) {
+    public void setIdFactura(int idFactura) {
         this.idFactura = idFactura;
     }
 
