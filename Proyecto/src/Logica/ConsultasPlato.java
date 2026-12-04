@@ -8,6 +8,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,25 +16,32 @@ public class ConsultasPlato {
 
     // Registrar
     public boolean registrarPlato(Plato p) {
-        Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return false;
-        }
-        String sql = "INSERT INTO plato (id_categoria, nombre, precio, disponible) VALUES (?, ?, ?, ?)";
-        try {
-            PreparedStatement ps = con.prepareStatement(sql);
-            ps.setInt(1, p.getCategoria().getId());
-            ps.setString(2, p.getNombre());
-            ps.setDouble(3, p.getPrecio());
-            ps.setBoolean(4, p.isDisponible());
-            ps.execute();
-            p.setIdPlato(ultimoId(con));
+        try (Connection con = BaseDatos.conectar()) {
+            if (con == null) {
+                return false;
+            }
+            p.setIdPlato(registrarPlato(con, p));
             return true;
         } catch (SQLException e) {
             System.err.println(e);
             return false;
-        } finally {
-            cerrar(con);
+        }
+    }
+
+    int registrarPlato(Connection con, Plato p) throws SQLException {
+        String sql = "INSERT INTO plato (id_categoria, nombre, precio, disponible) VALUES (?, ?, ?, ?)";
+        try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setInt(1, p.getCategoria().getId());
+            ps.setString(2, p.getNombre());
+            ps.setDouble(3, p.getPrecio());
+            ps.setBoolean(4, p.isDisponible());
+            ps.executeUpdate();
+            try (ResultSet ids = ps.getGeneratedKeys()) {
+                if (!ids.next()) {
+                    throw new SQLException("No se obtuvo el identificador del plato.");
+                }
+                return ids.getInt(1);
+            }
         }
     }
 
@@ -136,23 +144,25 @@ public class ConsultasPlato {
 
     // Agregar ingrediente
     public boolean agregarIngrediente(Plato p, Ingrediente i, double cantidadPorPlato) {
-        Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return false;
-        }
-        String sql = "INSERT INTO plato_ingrediente (id_plato, id_ingrediente, cantidad_por_plato) VALUES (?, ?, ?)";
-        try {
-            PreparedStatement ps = con.prepareStatement(sql);
-            ps.setInt(1, p.getIdPlato());
-            ps.setInt(2, i.getIdIngrediente());
-            ps.setDouble(3, cantidadPorPlato);
-            ps.execute();
+        try (Connection con = BaseDatos.conectar()) {
+            if (con == null) {
+                return false;
+            }
+            agregarIngrediente(con, p.getIdPlato(), i.getIdIngrediente(), cantidadPorPlato);
             return true;
         } catch (SQLException e) {
             System.err.println(e);
             return false;
-        } finally {
-            cerrar(con);
+        }
+    }
+
+    void agregarIngrediente(Connection con, int plato, int ingrediente, double cantidad) throws SQLException {
+        String sql = "INSERT INTO plato_ingrediente (id_plato, id_ingrediente, cantidad_por_plato) VALUES (?, ?, ?)";
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, plato);
+            ps.setInt(2, ingrediente);
+            ps.setDouble(3, cantidad);
+            ps.executeUpdate();
         }
     }
 
@@ -204,19 +214,6 @@ public class ConsultasPlato {
     }
 
     //AUXILIARES------------------------------------------------------------------
-
-    // Último id
-    private int ultimoId(Connection con) throws SQLException {
-        PreparedStatement ps = con.prepareStatement("SELECT id_plato FROM plato");
-        ResultSet rs = ps.executeQuery();
-        int mayor = 0;
-        while (rs.next()) {
-            if (rs.getInt("id_plato") > mayor) {
-                mayor = rs.getInt("id_plato");
-            }
-        }
-        return mayor;
-    }
 
     // Cerrar
     private void cerrar(Connection con) {

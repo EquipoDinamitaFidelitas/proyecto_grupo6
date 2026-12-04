@@ -12,6 +12,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,27 +27,34 @@ public class ConsultasPedido {
 
     // Registrar
     public boolean registrarPedido(Pedido p) {
-        Connection con = BaseDatos.conectar();
-        if (con == null) {
+        try {
+            int id = OperacionesRestaurante.transaccion(con -> registrarPedido(con, p));
+            p.setIdVenta(id);
+            return true;
+        } catch (IllegalStateException e) {
+            System.err.println(e);
             return false;
         }
-        String sqlVenta = "INSERT INTO venta (numero_mesa, id_personal, fecha_hora, estado) VALUES (?, ?, ?, ?)";
-        try {
-            PreparedStatement ps = con.prepareStatement(sqlVenta);
+    }
+
+    int registrarPedido(Connection con, Pedido p) throws SQLException {
+        String sql = "INSERT INTO venta (numero_mesa, id_personal, fecha_hora, estado) VALUES (?, ?, ?, ?)";
+        int id;
+        try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1, p.getMesa().getNumeroMesa());
             ps.setInt(2, p.getMesero().getIdPersonal());
             ps.setTimestamp(3, Timestamp.valueOf(p.getFechaHora()));
             ps.setString(4, p.getEstado().name());
-            ps.execute();
-            p.setIdVenta(ultimoId(con));
-            guardarDetalles(con, p);
-            return true;
-        } catch (SQLException e) {
-            System.err.println(e);
-            return false;
-        } finally {
-            cerrar(con);
+            ps.executeUpdate();
+            try (ResultSet ids = ps.getGeneratedKeys()) {
+                if (!ids.next()) {
+                    throw new SQLException("No se obtuvo el identificador del pedido.");
+                }
+                id = ids.getInt(1);
+            }
         }
+        guardarDetalles(con, p, id);
+        return id;
     }
 
     // Modificar
@@ -65,7 +73,7 @@ public class ConsultasPedido {
             PreparedStatement borrar = con.prepareStatement("DELETE FROM detalle_venta WHERE id_venta = ?");
             borrar.setInt(1, p.getIdVenta());
             borrar.executeUpdate();
-            guardarDetalles(con, p);
+            guardarDetalles(con, p, p.getIdVenta());
             return true;
         } catch (SQLException e) {
             System.err.println(e);
@@ -100,38 +108,45 @@ public class ConsultasPedido {
             return false;
         }
         try {
-            PreparedStatement ps = con.prepareStatement(SELECT_PEDIDO + " WHERE v.id_venta = ?");
-            ps.setInt(1, p.getIdVenta());
-            ResultSet rs = ps.executeQuery();
-            if (!rs.next()) {
-                return false;
-            }
-            Pedido encontrado = armarPedido(rs);
-            p.setMesa(encontrado.getMesa());
-            p.setMesero(encontrado.getMesero());
-            p.setFechaHora(encontrado.getFechaHora());
-            p.setEstado(encontrado.getEstado());
-
-            PreparedStatement psDet = con.prepareStatement(
-                    "SELECT d.*, pl.nombre FROM detalle_venta d JOIN plato pl ON d.id_plato = pl.id_plato "
-                    + "WHERE d.id_venta = ? ORDER BY d.numero_linea");
-            psDet.setInt(1, p.getIdVenta());
-            ResultSet rsDet = psDet.executeQuery();
-            p.getDetalles().clear();
-            while (rsDet.next()) {
-                Plato plato = new Plato(rsDet.getInt("id_plato"), rsDet.getString("nombre"),
-                        rsDet.getDouble("precio_unitario"), null, true);
-                DetallePedido d = new DetallePedido(rsDet.getInt("numero_linea"), plato, rsDet.getInt("cantidad"));
-                d.setPrecioUnitario(rsDet.getDouble("precio_unitario"));
-                p.getDetalles().add(d);
-            }
-            return true;
+            return buscarPedido(con, p);
         } catch (SQLException e) {
             System.err.println(e);
             return false;
         } finally {
             cerrar(con);
         }
+    }
+
+    boolean buscarPedido(Connection con, Pedido p) throws SQLException {
+        try (PreparedStatement ps = con.prepareStatement(SELECT_PEDIDO + " WHERE v.id_venta = ?")) {
+            ps.setInt(1, p.getIdVenta());
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    return false;
+                }
+                Pedido encontrado = armarPedido(rs);
+                p.setMesa(encontrado.getMesa());
+                p.setMesero(encontrado.getMesero());
+                p.setFechaHora(encontrado.getFechaHora());
+                p.setEstado(encontrado.getEstado());
+            }
+        }
+        String sql = "SELECT d.*, pl.nombre FROM detalle_venta d JOIN plato pl ON d.id_plato = pl.id_plato "
+                + "WHERE d.id_venta = ? ORDER BY d.numero_linea";
+        try (PreparedStatement psDet = con.prepareStatement(sql)) {
+            psDet.setInt(1, p.getIdVenta());
+            try (ResultSet rsDet = psDet.executeQuery()) {
+                p.getDetalles().clear();
+                while (rsDet.next()) {
+                    Plato plato = new Plato(rsDet.getInt("id_plato"), rsDet.getString("nombre"),
+                            rsDet.getDouble("precio_unitario"), null, true);
+                    DetallePedido d = new DetallePedido(rsDet.getInt("numero_linea"), plato, rsDet.getInt("cantidad"));
+                    d.setPrecioUnitario(rsDet.getDouble("precio_unitario"));
+                    p.getDetalles().add(d);
+                }
+            }
+        }
+        return true;
     }
 
     // Listar por estado
@@ -210,30 +225,28 @@ public class ConsultasPedido {
         return p;
     }
 
-    // Último id
-    private int ultimoId(Connection con) throws SQLException {
-        PreparedStatement ps = con.prepareStatement("SELECT id_venta FROM venta");
-        ResultSet rs = ps.executeQuery();
-        int mayor = 0;
-        while (rs.next()) {
-            if (rs.getInt("id_venta") > mayor) {
-                mayor = rs.getInt("id_venta");
+    void modificarEstado(Connection con, Pedido pedido) throws SQLException {
+        try (PreparedStatement ps = con.prepareStatement("UPDATE venta SET estado = ? WHERE id_venta = ?")) {
+            ps.setString(1, pedido.getEstado().name());
+            ps.setInt(2, pedido.getIdVenta());
+            if (ps.executeUpdate() != 1) {
+                throw new SQLException("No se actualizó el pedido.");
             }
         }
-        return mayor;
     }
 
     // Guardar detalles
-    private void guardarDetalles(Connection con, Pedido p) throws SQLException {
+    private void guardarDetalles(Connection con, Pedido p, int idVenta) throws SQLException {
         String sql = "INSERT INTO detalle_venta (id_venta, numero_linea, id_plato, cantidad, precio_unitario) VALUES (?, ?, ?, ?, ?)";
-        PreparedStatement ps = con.prepareStatement(sql);
-        for (DetallePedido d : p.getDetalles()) {
-            ps.setInt(1, p.getIdVenta());
-            ps.setInt(2, d.getNumeroLinea());
-            ps.setInt(3, d.getPlato().getIdPlato());
-            ps.setInt(4, d.getCantidad());
-            ps.setDouble(5, d.getPrecioUnitario());
-            ps.execute();
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            for (DetallePedido d : p.getDetalles()) {
+                ps.setInt(1, idVenta);
+                ps.setInt(2, d.getNumeroLinea());
+                ps.setInt(3, d.getPlato().getIdPlato());
+                ps.setInt(4, d.getCantidad());
+                ps.setDouble(5, d.getPrecioUnitario());
+                ps.executeUpdate();
+            }
         }
     }
 
