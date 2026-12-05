@@ -4,6 +4,7 @@ package Datos;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.Properties;
 
 /**
  *
@@ -12,18 +13,20 @@ import java.sql.SQLException;
 public class BaseDatos {
 
     
-    private static final String URL = "jdbc:mysql://localhost:3306/restaurante"
+    private static final String URL_LOCAL = "jdbc:mysql://127.0.0.1:3306/restaurante"
             + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Costa_Rica";
-    private static final String USUARIO = "root";
-    private static final String CLAVE = "";
 
     
     public static Connection conectar() {
         try {
-            return DriverManager.getConnection(URL, USUARIO, CLAVE);
-        } catch (SQLException e) {
-            System.out.println("No se pudo conectar a la base de datos: " + e.getMessage());
-            return null;
+            Properties opciones = new Properties();
+            opciones.setProperty("user", System.getenv().getOrDefault("RESTAURANTE_DB_USUARIO", "root"));
+            opciones.setProperty("password", System.getenv().getOrDefault("RESTAURANTE_DB_CLAVE", ""));
+            opciones.setProperty("connectTimeout", "3000");
+            opciones.setProperty("socketTimeout", "8000");
+            return DriverManager.getConnection(System.getenv().getOrDefault("RESTAURANTE_DB_URL", URL_LOCAL), opciones);
+        } catch (SQLException error) {
+            throw new IllegalStateException("No se pudo conectar a MySQL. Revisa el servicio y la configuración.", error);
         }
     }
 }

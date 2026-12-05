@@ -3,6 +3,7 @@ package Formularios;
 import Modelo.DetallePedido;
 import Modelo.EstadoPedido;
 import Modelo.Pedido;
+import Red.AvisoPedido;
 import java.util.List;
 import javax.swing.JOptionPane;
 
@@ -18,12 +19,14 @@ public class VentanaCocina extends javax.swing.JFrame {
     VentanaCocina(FormulariosRestaurante datos) {
         this();
         this.datos = datos;
+        btnPreparar.setEnabled(false);
+        btnListo.setEnabled(false);
         tblPedidos.getSelectionModel().addListSelectionListener(evento -> {
             if (!evento.getValueIsAdjusting()) {
-                cargarDetalle();
+                FormulariosRestaurante.mostrarErrorEn(lblEstado, this::cargarDetalle);
             }
         });
-        cargarPedidos();
+        FormulariosRestaurante.mostrarErrorEn(lblEstado, this::cargarPedidos);
     }
 
     private void cargarPedidos() {
@@ -45,17 +48,26 @@ public class VentanaCocina extends javax.swing.JFrame {
 
     private void cargarDetalle() {
         Pedido pedido = FormulariosRestaurante.seleccionado(tblPedidos, lista);
-        boolean cargado = pedido != null && datos.cargarDetalle(pedido);
-        List<DetallePedido> detalles = cargado ? pedido.getDetalles() : List.of();
-        FormulariosRestaurante.llenarTabla(tblDetalle, detalles,
-                d -> new Object[]{d.getPlato().getNombre(), d.getCantidad()}, "Plato", "Cantidad");
-        btnPreparar.setEnabled(!detalles.isEmpty() && pedido.getEstado() == EstadoPedido.RECIBIDO);
-        btnListo.setEnabled(!detalles.isEmpty() && pedido.getEstado() == EstadoPedido.EN_PREPARACION);
+        btnPreparar.setEnabled(false);
+        btnListo.setEnabled(false);
+        List<DetallePedido> detalles = List.of();
+        try {
+            if (pedido != null && datos.cargarDetalle(pedido)) {
+                detalles = pedido.getDetalles();
+                btnPreparar.setEnabled(!detalles.isEmpty() && pedido.getEstado().puedeCambiarA(EstadoPedido.EN_PREPARACION));
+                btnListo.setEnabled(!detalles.isEmpty() && pedido.getEstado().puedeCambiarA(EstadoPedido.LISTO));
+            }
+        } finally {
+            FormulariosRestaurante.llenarTabla(tblDetalle, detalles,
+                    d -> new Object[]{d.getPlato().getNombre(), d.getCantidad()}, "Plato", "Cantidad");
+        }
     }
 
-    void recibirAviso(String mensaje) {
-        if (AvisosRestaurante.NUEVO_PEDIDO.equals(mensaje) || AvisosRestaurante.PEDIDO_CANCELADO.equals(mensaje)) {
-            cargarPedidos();
+    void recibirAviso(AvisoPedido aviso) {
+        switch (aviso) {
+            case NUEVO_PEDIDO, PEDIDO_CANCELADO, PEDIDO_EN_PREPARACION, PEDIDO_LISTO ->
+                FormulariosRestaurante.mostrarErrorEn(lblEstado, this::cargarPedidos);
+            default -> { }
         }
     }
 
@@ -69,15 +81,16 @@ public class VentanaCocina extends javax.swing.JFrame {
             cargarPedidos();
             lblEstado.setText(destino == EstadoPedido.LISTO ? "Pedido listo para entregar." : "Preparación iniciada.");
         } catch (IllegalArgumentException | IllegalStateException error) {
-            cargarPedidos();
             lblEstado.setText(error.getMessage());
             JOptionPane.showMessageDialog(this, error.getMessage(), "Cocina", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
-        cargarPedidos();
-        lblEstado.setText("Lista actualizada.");
+        FormulariosRestaurante.mostrarErrorEn(lblEstado, () -> {
+            cargarPedidos();
+            lblEstado.setText("Lista actualizada.");
+        });
     }//GEN-LAST:event_btnActualizarActionPerformed
 
     private void btnPrepararActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrepararActionPerformed

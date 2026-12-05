@@ -23,9 +23,6 @@ public class ConsultasFactura {
             f.setFechaEmision(LocalDateTime.now());
         }
         try (Connection con = BaseDatos.conectar()) {
-            if (con == null) {
-                return false;
-            }
             f.setIdFactura(registrarFactura(con, f));
             return true;
         } catch (SQLException e) {
@@ -64,9 +61,6 @@ public class ConsultasFactura {
     // Modificar
     public boolean modificarFactura(Factura f) {
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return false;
-        }
         String sql = "UPDATE factura SET id_promocion = ?, monto_bruto = ?, descuento = ?, subtotal = ?, "
                 + "impuesto = ?, total_neto = ?, estado = ? WHERE id_factura = ?";
         try {
@@ -95,9 +89,6 @@ public class ConsultasFactura {
     // Eliminar
     public boolean eliminarFactura(Factura f) {
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return false;
-        }
         String sql = "DELETE FROM factura WHERE id_factura = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -114,9 +105,6 @@ public class ConsultasFactura {
     // Buscar
     public boolean buscarFactura(Factura f) {
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return false;
-        }
         String sql = "SELECT * FROM factura WHERE id_factura = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -139,9 +127,6 @@ public class ConsultasFactura {
     public List<Factura> listarFacturas() {
         List<Factura> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return lista;
-        }
         String sql = "SELECT * FROM factura ORDER BY fecha_emision";
         try {
             PreparedStatement ps = con.prepareStatement(sql);

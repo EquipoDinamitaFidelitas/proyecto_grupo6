@@ -2,10 +2,12 @@ package Formularios;
 
 import Modelo.Rol;
 import Modelo.Usuario;
+import Red.AvisoPedido;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.List;
 import java.util.function.Consumer;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 
 public class VentanaPrincipal extends javax.swing.JFrame {
@@ -25,6 +27,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             setTitle("Restaurante - Vista previa");
             lblSesion.setText("Vista previa con datos de ejemplo");
             FormulariosRestaurante.llenar(cmbRol, List.of(Rol.values()));
+            btnSalir.setText("Volver al inicio");
         } else {
             lblRol.setVisible(false);
             cmbRol.setVisible(false);
@@ -49,14 +52,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void aplicarRol() {
         Rol rol = rolActual();
         boolean administrador = rol == Rol.ADMINISTRADOR;
-        btnRegistros.setEnabled(administrador);
-        btnPedido.setEnabled(administrador || rol == Rol.MESERO);
-        btnCocina.setEnabled(administrador || rol == Rol.COCINERO);
-        btnCaja.setEnabled(administrador || rol == Rol.CAJERO);
-        btnConsultas.setEnabled(administrador || rol == Rol.COCINERO || rol == Rol.CAJERO);
+        habilitarVista(btnRegistros, administrador);
+        habilitarVista(btnPedido, administrador || rol == Rol.MESERO);
+        habilitarVista(btnCocina, administrador || rol == Rol.COCINERO);
+        habilitarVista(btnCaja, administrador || rol == Rol.CAJERO);
+        habilitarVista(btnConsultas, administrador || rol == Rol.COCINERO || rol == Rol.CAJERO);
     }
 
-    private void abrir(JFrame ventana, Consumer<String> receptor) {
+    private void habilitarVista(JButton boton, boolean permitida) {
+        boton.setEnabled(permitida);
+        boton.setVisible(permitida);
+    }
+
+    private void abrir(JFrame ventana, Consumer<AvisoPedido> receptor) {
         datos.recibirEn(receptor);
         ventana.addWindowListener(new WindowAdapter() {
             @Override
@@ -74,6 +82,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void cmbRolActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbRolActionPerformed
         if (datos != null) {
             aplicarRol();
+            pack();
         }
     }//GEN-LAST:event_cmbRolActionPerformed
 
@@ -102,9 +111,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
         datos.desconectarAvisos();
-        if (!datos.esVistaPrevia()) {
-            new VentanaInicioSesion().setVisible(true);
-        }
+        new VentanaInicioSesion().setVisible(true);
         dispose();
     }//GEN-LAST:event_btnSalirActionPerformed
 

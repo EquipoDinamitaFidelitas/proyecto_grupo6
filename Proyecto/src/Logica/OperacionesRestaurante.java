@@ -353,9 +353,6 @@ public class OperacionesRestaurante {
 
     static <T> T transaccion(Trabajo<T> trabajo) {
         try (Connection con = BaseDatos.conectar()) {
-            if (con == null) {
-                throw new IllegalStateException("No hay conexión con la base de datos.");
-            }
             con.setAutoCommit(false);
             try {
                 T resultado = trabajo.ejecutar(con);

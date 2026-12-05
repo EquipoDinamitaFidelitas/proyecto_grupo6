@@ -17,9 +17,6 @@ public class ConsultasPlato {
     // Registrar
     public boolean registrarPlato(Plato p) {
         try (Connection con = BaseDatos.conectar()) {
-            if (con == null) {
-                return false;
-            }
             p.setIdPlato(registrarPlato(con, p));
             return true;
         } catch (SQLException e) {
@@ -48,9 +45,6 @@ public class ConsultasPlato {
     // Modificar
     public boolean modificarPlato(Plato p) {
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return false;
-        }
         String sql = "UPDATE plato SET id_categoria = ?, nombre = ?, precio = ?, disponible = ? WHERE id_plato = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -71,9 +65,6 @@ public class ConsultasPlato {
     // Eliminar
     public boolean eliminarPlato(Plato p) {
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return false;
-        }
         String sql = "DELETE FROM plato WHERE id_plato = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -90,9 +81,6 @@ public class ConsultasPlato {
     // Buscar
     public boolean buscarPlato(Plato p) {
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return false;
-        }
         String sql = "SELECT p.*, c.nombre AS categoria FROM plato p "
                 + "JOIN categoria c ON p.id_categoria = c.id_categoria WHERE p.id_plato = ?";
         try {
@@ -119,9 +107,6 @@ public class ConsultasPlato {
     public List<Plato> listarPlatos() {
         List<Plato> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return lista;
-        }
         String sql = "SELECT p.*, c.nombre AS categoria FROM plato p "
                 + "JOIN categoria c ON p.id_categoria = c.id_categoria ORDER BY p.nombre";
         try {
@@ -133,7 +118,7 @@ public class ConsultasPlato {
                         rs.getDouble("precio"), cat, rs.getBoolean("disponible")));
             }
         } catch (SQLException e) {
-            System.err.println(e);
+            throw new IllegalStateException("No se pudo cargar el menú.", e);
         } finally {
             cerrar(con);
         }
@@ -145,9 +130,6 @@ public class ConsultasPlato {
     // Agregar ingrediente
     public boolean agregarIngrediente(Plato p, Ingrediente i, double cantidadPorPlato) {
         try (Connection con = BaseDatos.conectar()) {
-            if (con == null) {
-                return false;
-            }
             agregarIngrediente(con, p.getIdPlato(), i.getIdIngrediente(), cantidadPorPlato);
             return true;
         } catch (SQLException e) {
@@ -169,9 +151,6 @@ public class ConsultasPlato {
     // Quitar ingrediente
     public boolean quitarIngrediente(Plato p, Ingrediente i) {
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return false;
-        }
         String sql = "DELETE FROM plato_ingrediente WHERE id_plato = ? AND id_ingrediente = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -189,9 +168,6 @@ public class ConsultasPlato {
     // Buscar receta
     public boolean buscarReceta(Plato p) {
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return false;
-        }
         String sql = "SELECT i.*, pi.cantidad_por_plato FROM plato_ingrediente pi "
                 + "JOIN ingrediente i ON pi.id_ingrediente = i.id_ingrediente WHERE pi.id_plato = ?";
         try {

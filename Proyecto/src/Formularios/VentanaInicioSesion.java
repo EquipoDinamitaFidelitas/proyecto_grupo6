@@ -43,7 +43,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
             protected Acceso doInBackground() {
                 Usuario usuario;
                 try {
-                    usuario = datos.autenticar(nombre, new String(clave));
+                    usuario = datos.autenticar(nombre, clave);
                 } finally {
                     Arrays.fill(clave, '\0');
                 }
@@ -61,7 +61,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
                 try {
                     Acceso acceso = get();
                     if (acceso.usuario() == null) {
-                        lblEstado.setText("Revisa el usuario, la contraseña y la conexión.");
+                        lblEstado.setText("Usuario o contraseña incorrectos, o cuenta inactiva.");
                         return;
                     }
                     if (!acceso.avisosConectados()) {
@@ -76,7 +76,8 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
                     lblEstado.setText("Se interrumpió el inicio de sesión.");
                 } catch (ExecutionException error) {
                     datos.desconectarAvisos();
-                    lblEstado.setText("No se pudo consultar el usuario.");
+                    lblEstado.setText(error.getCause() instanceof IllegalStateException causa
+                            ? causa.getMessage() : "No se pudo consultar el usuario.");
                 }
             }
         }.execute();

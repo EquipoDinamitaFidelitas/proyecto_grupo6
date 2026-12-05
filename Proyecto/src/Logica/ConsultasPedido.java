@@ -15,6 +15,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class ConsultasPedido {
@@ -60,9 +61,6 @@ public class ConsultasPedido {
     // Modificar
     public boolean modificarPedido(Pedido p) {
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return false;
-        }
         try {
             PreparedStatement ps = con.prepareStatement("UPDATE venta SET estado = ? WHERE id_venta = ?");
             ps.setString(1, p.getEstado().name());
@@ -86,9 +84,6 @@ public class ConsultasPedido {
     // Eliminar
     public boolean eliminarPedido(Pedido p) {
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return false;
-        }
         try {
             PreparedStatement ps = con.prepareStatement("DELETE FROM venta WHERE id_venta = ?");
             ps.setInt(1, p.getIdVenta());
@@ -103,17 +98,10 @@ public class ConsultasPedido {
 
     // Buscar
     public boolean buscarPedido(Pedido p) {
-        Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return false;
-        }
-        try {
+        try (Connection con = BaseDatos.conectar()) {
             return buscarPedido(con, p);
-        } catch (SQLException e) {
-            System.err.println(e);
-            return false;
-        } finally {
-            cerrar(con);
+        } catch (SQLException error) {
+            throw new IllegalStateException("No se pudo consultar el detalle del pedido.", error);
         }
     }
 
@@ -150,23 +138,24 @@ public class ConsultasPedido {
     }
 
     // Listar por estado
-    public List<Pedido> listarPedidosPorEstado(EstadoPedido estado) {
-        List<Pedido> lista = new ArrayList<>();
-        Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return lista;
+    public List<Pedido> listarPedidosPorEstado(EstadoPedido... estados) {
+        if (estados.length == 0) {
+            return List.of();
         }
-        try {
-            PreparedStatement ps = con.prepareStatement(SELECT_PEDIDO + " WHERE v.estado = ? ORDER BY v.fecha_hora");
-            ps.setString(1, estado.name());
-            ResultSet rs = ps.executeQuery();
-            while (rs.next()) {
-                lista.add(armarPedido(rs));
+        String parametros = String.join(", ", Collections.nCopies(estados.length, "?"));
+        String sql = SELECT_PEDIDO + " WHERE v.estado IN (" + parametros + ") ORDER BY v.fecha_hora, v.id_venta";
+        List<Pedido> lista = new ArrayList<>();
+        try (Connection con = BaseDatos.conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+            for (int i = 0; i < estados.length; i++) {
+                ps.setString(i + 1, estados[i].name());
             }
-        } catch (SQLException e) {
-            System.err.println(e);
-        } finally {
-            cerrar(con);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(armarPedido(rs));
+                }
+            }
+        } catch (SQLException error) {
+            throw new IllegalStateException("No se pudo cargar la lista de pedidos.", error);
         }
         return lista;
     }
@@ -176,9 +165,6 @@ public class ConsultasPedido {
     // Hay stock
     public boolean hayStock(Pedido p) {
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return false;
-        }
         String sql = "SELECT COUNT(*) FROM plato_ingrediente pi JOIN ingrediente i ON pi.id_ingrediente = i.id_ingrediente "
                 + "WHERE pi.id_plato = ? AND i.cantidad_stock < pi.cantidad_por_plato * ?";
         try {
@@ -217,7 +203,7 @@ public class ConsultasPedido {
     private Pedido armarPedido(ResultSet rs) throws SQLException {
         Mesa mesa = new Mesa(rs.getInt("numero_mesa"), rs.getInt("capacidad"),
                 EstadoMesa.valueOf(rs.getString("estado_mesa")));
-        Usuario mesero = new Usuario(rs.getInt("id_personal"), rs.getString("nombre_completo"),
+        Usuario mesero = new Usuario(rs.getInt("id_personal"), Seguridad.leerNombre(rs.getString("nombre_completo")),
                 rs.getString("usuario"), "", null, true);
         Pedido p = new Pedido(rs.getInt("id_venta"), mesa, mesero);
         p.setFechaHora(rs.getTimestamp("fecha_hora").toLocalDateTime());
@@ -253,9 +239,6 @@ public class ConsultasPedido {
     // Mover stock
     private boolean ajustarStock(Pedido p, String signo) {
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return false;
-        }
         String sql = "UPDATE ingrediente i JOIN plato_ingrediente pi ON i.id_ingrediente = pi.id_ingrediente "
                 + "SET i.cantidad_stock = i.cantidad_stock " + signo + " pi.cantidad_por_plato * ? "
                 + "WHERE pi.id_plato = ?";

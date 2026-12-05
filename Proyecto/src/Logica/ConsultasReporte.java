@@ -19,9 +19,6 @@ public class ConsultasReporte {
     // Total del día
     public double totalDelDia(LocalDate fecha) {
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return 0;
-        }
         String sql = "SELECT SUM(total_neto) AS total FROM factura WHERE estado = 'PAGADA' AND DATE(fecha_emision) = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -43,9 +40,6 @@ public class ConsultasReporte {
     public List<Factura> ventasDelDia(LocalDate fecha) {
         List<Factura> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return lista;
-        }
         String sql = "SELECT * FROM factura WHERE estado = 'PAGADA' AND DATE(fecha_emision) = ? ORDER BY fecha_emision";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -63,7 +57,7 @@ public class ConsultasReporte {
                 lista.add(f);
             }
         } catch (SQLException e) {
-            System.err.println(e);
+            throw new IllegalStateException("No se pudieron cargar las ventas de la fecha elegida.", e);
         } finally {
             cerrar(con);
         }
@@ -74,9 +68,6 @@ public class ConsultasReporte {
     public List<DetallePedido> platosVendidos() {
         List<DetallePedido> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
-        if (con == null) {
-            return lista;
-        }
         String sql = "SELECT pl.id_plato, pl.nombre, pl.precio, SUM(d.cantidad) AS vendidos "
                 + "FROM detalle_venta d "
                 + "JOIN venta v ON d.id_venta = v.id_venta "
@@ -93,7 +84,7 @@ public class ConsultasReporte {
                 posicion++;
             }
         } catch (SQLException e) {
-            System.err.println(e);
+            throw new IllegalStateException("No se pudo cargar el reporte de platos vendidos.", e);
         } finally {
             cerrar(con);
         }

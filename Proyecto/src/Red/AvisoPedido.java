@@ -1,0 +1,11 @@
+package Red;
+
+public enum AvisoPedido {
+    NUEVO_PEDIDO,
+    PEDIDO_CANCELADO,
+    PEDIDO_EN_PREPARACION,
+    PEDIDO_LISTO,
+    PEDIDO_ENTREGADO,
+    PEDIDO_PAGADO,
+    MESA_LIBERADA
+}

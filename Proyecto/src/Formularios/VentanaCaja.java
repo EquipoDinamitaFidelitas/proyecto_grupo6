@@ -6,6 +6,7 @@ import Modelo.Factura;
 import Modelo.Mesa;
 import Modelo.Pedido;
 import Modelo.Promocion;
+import Red.AvisoPedido;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -30,10 +31,15 @@ public class VentanaCaja extends javax.swing.JFrame {
         this.datos = datos;
         tblEntregados.getSelectionModel().addListSelectionListener(evento -> {
             if (!evento.getValueIsAdjusting()) {
-                mostrarPedidoSeleccionado();
+                FormulariosRestaurante.mostrarErrorEn(lblEstado, this::mostrarPedidoSeleccionado);
             }
         });
+        FormulariosRestaurante.mostrarErrorEn(lblEstado, this::actualizarListas);
+    }
+
+    private void actualizarListas() {
         promociones = datos.listarPromociones();
+        cmbPromocion.removeAllItems();
         cmbPromocion.addItem("Sin promoción");
         for (Promocion promocion : promociones) {
             cmbPromocion.addItem(promocion.toString());
@@ -42,10 +48,17 @@ public class VentanaCaja extends javax.swing.JFrame {
         cargarEntregados();
     }
 
-    void recibirAviso(String mensaje) {
-        if (AvisosRestaurante.PEDIDO_ENTREGADO.equals(mensaje)) {
-            cargarEntregados();
-        }
+    void recibirAviso(AvisoPedido aviso) {
+        FormulariosRestaurante.mostrarErrorEn(lblEstado, () -> {
+            switch (aviso) {
+                case PEDIDO_ENTREGADO, PEDIDO_PAGADO -> cargarEntregados();
+                case MESA_LIBERADA -> {
+                    cargarMesas();
+                    cargarEntregados();
+                }
+                default -> { }
+            }
+        });
     }
 
     private void cargarMesas() {
@@ -72,6 +85,7 @@ public class VentanaCaja extends javax.swing.JFrame {
     }
 
     private void mostrarPedidoSeleccionado() {
+        mostrarDetalle(List.of());
         Pedido pedido = FormulariosRestaurante.seleccionado(tblEntregados, entregados);
         if (pedido != null && datos.cargarDetalle(pedido)) {
             mostrarDetalle(List.of(pedido));
@@ -153,15 +167,16 @@ public class VentanaCaja extends javax.swing.JFrame {
 
     private void cmbMesaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbMesaActionPerformed
         if (datos != null) {
-            cargarEntregados();
             lblEstado.setText(" ");
+            FormulariosRestaurante.mostrarErrorEn(lblEstado, this::cargarEntregados);
         }
     }//GEN-LAST:event_cmbMesaActionPerformed
 
     private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
-        cargarMesas();
-        cargarEntregados();
-        lblEstado.setText("Listas actualizadas.");
+        FormulariosRestaurante.mostrarErrorEn(lblEstado, () -> {
+            actualizarListas();
+            lblEstado.setText("Listas actualizadas.");
+        });
     }//GEN-LAST:event_btnActualizarActionPerformed
 
     private void btnCalcularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCalcularActionPerformed

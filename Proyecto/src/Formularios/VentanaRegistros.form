@@ -7,10 +7,16 @@
   </Properties>
   <SyntheticProperties>
     <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
+    <SyntheticProperty name="generateCenter" type="boolean" value="false"/>
   </SyntheticProperties>
   <AuxValues>
-    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
     <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3"/>
     <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
     <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
   </AuxValues>
@@ -18,33 +24,34 @@
   <Layout>
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
-        <Group type="102" attributes="0">
-          <EmptySpace min="18" pref="18" max="18" attributes="0"/>
-          <Group type="103" groupAlignment="0" attributes="0">
-            <Component id="pestanas" min="0" pref="710" max="32767" attributes="0"/>
-            <Component id="btnListas" min="-2" max="-2" attributes="0"/>
-            <Component id="lblEstado" min="0" pref="710" max="32767" attributes="0"/>
+          <Group type="102" attributes="0">
+              <EmptySpace min="18" pref="18" max="18" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="pestanas" min="0" max="32767" attributes="0"/>
+                  <Component id="btnListas" min="-2" max="-2" attributes="0"/>
+                  <Component id="lblEstado" min="0" max="32767" attributes="0"/>
+              </Group>
+              <EmptySpace min="18" pref="18" max="18" attributes="0"/>
           </Group>
-          <EmptySpace min="18" pref="18" max="18" attributes="0"/>
-        </Group>
       </Group>
     </DimensionLayout>
     <DimensionLayout dim="1">
       <Group type="103" groupAlignment="0" attributes="0">
-        <Group type="102" attributes="0">
-          <EmptySpace min="16" pref="16" max="16" attributes="0"/>
-          <Component id="pestanas" min="0" pref="418" max="32767" attributes="0"/>
-          <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-          <Component id="btnListas" min="-2" max="-2" attributes="0"/>
-          <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-          <Component id="lblEstado" min="-2" max="-2" attributes="0"/>
-          <EmptySpace min="16" pref="16" max="16" attributes="0"/>
-        </Group>
+          <Group type="102" attributes="0">
+              <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+              <Component id="pestanas" min="0" pref="418" max="32767" attributes="0"/>
+              <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+              <Component id="btnListas" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+              <Component id="lblEstado" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+          </Group>
       </Group>
     </DimensionLayout>
   </Layout>
   <SubComponents>
     <Container class="javax.swing.JTabbedPane" name="pestanas">
+
       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout"/>
       <SubComponents>
         <Container class="javax.swing.JPanel" name="panelMesas">
@@ -55,65 +62,68 @@
               </JTabbedPaneConstraints>
             </Constraint>
           </Constraints>
+
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                <Group type="102" attributes="0">
-                  <EmptySpace min="18" pref="18" max="18" attributes="0"/>
-                  <Group type="103" groupAlignment="0" attributes="0">
-                    <Group type="102" attributes="0">
-                      <Component id="lblNumero" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtNumero" min="-2" pref="77" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="lblCapacidad" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtCapacidad" min="-2" pref="77" max="-2" attributes="0"/>
-                    </Group>
-                    <Group type="102" attributes="0">
-                      <Component id="btnGuardarMesa" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnModificarMesa" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnEliminarMesa" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnBuscarMesa" min="-2" max="-2" attributes="0"/>
-                    </Group>
-                    <Component id="scrollMesas" min="0" pref="660" max="32767" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <EmptySpace min="18" pref="18" max="18" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" attributes="0">
+                              <Component id="lblNumero" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtNumero" min="-2" pref="77" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="lblCapacidad" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtCapacidad" min="-2" pref="77" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" attributes="0">
+                              <Component id="btnGuardarMesa" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnModificarMesa" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnEliminarMesa" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnBuscarMesa" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <Component id="scrollMesas" min="0" pref="660" max="32767" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="18" pref="18" max="18" attributes="0"/>
                   </Group>
-                  <EmptySpace min="18" pref="18" max="18" attributes="0"/>
-                </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
-                <Group type="102" attributes="0">
-                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="lblNumero" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtNumero" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="lblCapacidad" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtCapacidad" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblNumero" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtNumero" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblCapacidad" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtCapacidad" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="btnGuardarMesa" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnModificarMesa" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnEliminarMesa" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnBuscarMesa" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Component id="scrollMesas" min="0" pref="270" max="32767" attributes="0"/>
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
                   </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="btnGuardarMesa" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnModificarMesa" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnEliminarMesa" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnBuscarMesa" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Component id="scrollMesas" min="0" pref="270" max="32767" attributes="0"/>
-                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
-                </Group>
               </Group>
             </DimensionLayout>
           </Layout>
           <SubComponents>
             <Component class="javax.swing.JLabel" name="lblNumero">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Número de mesa"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtNumero"/></Property>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtNumero"/>
+                </Property>
+                <Property name="text" type="java.lang.String" value="N&#xfa;mero de mesa"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtNumero">
@@ -123,8 +133,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblCapacidad">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtCapacidad"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Capacidad"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtCapacidad"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtCapacidad">
@@ -165,11 +177,18 @@
               </Events>
             </Component>
             <Container class="javax.swing.JScrollPane" name="scrollMesas">
+
               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
               <SubComponents>
                 <Component class="javax.swing.JTable" name="tblMesas">
                   <Properties>
-                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor"><Table columnCount="3" rowCount="0"><Column editable="false" title="Mesa" type="java.lang.Object"/><Column editable="false" title="Capacidad" type="java.lang.Object"/><Column editable="false" title="Estado" type="java.lang.Object"/></Table></Property>
+                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                      <Table columnCount="3" rowCount="0">
+                        <Column editable="false" title="Mesa" type="java.lang.Object"/>
+                        <Column editable="false" title="Capacidad" type="java.lang.Object"/>
+                        <Column editable="false" title="Estado" type="java.lang.Object"/>
+                      </Table>
+                    </Property>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -179,70 +198,73 @@
         <Container class="javax.swing.JPanel" name="panelCategorias">
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
-              <JTabbedPaneConstraints tabName="Categorías">
-                <Property name="tabTitle" type="java.lang.String" value="Categorías"/>
+              <JTabbedPaneConstraints tabName="Categor&#xed;as">
+                <Property name="tabTitle" type="java.lang.String" value="Categor&#xed;as"/>
               </JTabbedPaneConstraints>
             </Constraint>
           </Constraints>
+
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                <Group type="102" attributes="0">
-                  <EmptySpace min="18" pref="18" max="18" attributes="0"/>
-                  <Group type="103" groupAlignment="0" attributes="0">
-                    <Group type="102" attributes="0">
-                      <Component id="lblIdCategoria" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtIdCategoria" min="-2" pref="68" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="lblCategoria" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtCategoria" min="0" pref="262" max="32767" attributes="0"/>
-                    </Group>
-                    <Group type="102" attributes="0">
-                      <Component id="btnGuardarCategoria" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnModificarCategoria" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnEliminarCategoria" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnBuscarCategoria" min="-2" max="-2" attributes="0"/>
-                    </Group>
-                    <Component id="scrollCategorias" min="0" pref="660" max="32767" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <EmptySpace min="18" pref="18" max="18" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" attributes="0">
+                              <Component id="lblIdCategoria" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtIdCategoria" min="-2" pref="68" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="lblCategoria" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtCategoria" min="0" pref="262" max="32767" attributes="0"/>
+                          </Group>
+                          <Group type="102" attributes="0">
+                              <Component id="btnGuardarCategoria" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnModificarCategoria" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnEliminarCategoria" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnBuscarCategoria" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <Component id="scrollCategorias" min="0" pref="660" max="32767" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="18" pref="18" max="18" attributes="0"/>
                   </Group>
-                  <EmptySpace min="18" pref="18" max="18" attributes="0"/>
-                </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
-                <Group type="102" attributes="0">
-                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="lblIdCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtIdCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="lblCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblIdCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtIdCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="btnGuardarCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnModificarCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnEliminarCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnBuscarCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Component id="scrollCategorias" min="0" pref="270" max="32767" attributes="0"/>
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
                   </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="btnGuardarCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnModificarCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnEliminarCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnBuscarCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Component id="scrollCategorias" min="0" pref="270" max="32767" attributes="0"/>
-                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
-                </Group>
               </Group>
             </DimensionLayout>
           </Layout>
           <SubComponents>
             <Component class="javax.swing.JLabel" name="lblIdCategoria">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtIdCategoria"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="ID"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtIdCategoria"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtIdCategoria">
@@ -252,8 +274,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblCategoria">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtCategoria"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Nombre"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtCategoria"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtCategoria">
@@ -294,11 +318,17 @@
               </Events>
             </Component>
             <Container class="javax.swing.JScrollPane" name="scrollCategorias">
+
               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
               <SubComponents>
                 <Component class="javax.swing.JTable" name="tblCategorias">
                   <Properties>
-                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor"><Table columnCount="2" rowCount="0"><Column editable="false" title="ID" type="java.lang.Object"/><Column editable="false" title="Categoría" type="java.lang.Object"/></Table></Property>
+                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                      <Table columnCount="2" rowCount="0">
+                        <Column editable="false" title="ID" type="java.lang.Object"/>
+                        <Column editable="false" title="Categor&#xed;a" type="java.lang.Object"/>
+                      </Table>
+                    </Property>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -313,112 +343,115 @@
               </JTabbedPaneConstraints>
             </Constraint>
           </Constraints>
+
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                <Group type="102" attributes="0">
-                  <EmptySpace min="18" pref="18" max="18" attributes="0"/>
-                  <Group type="103" groupAlignment="0" attributes="0">
-                    <Group type="102" attributes="0">
-                      <Component id="lblIdPlato" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtIdPlato" min="-2" pref="67" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="lblPlato" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtPlato" min="0" pref="305" max="32767" attributes="0"/>
-                    </Group>
-                    <Group type="102" attributes="0">
-                      <Component id="lblPrecio" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtPrecio" min="-2" pref="88" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="lblCategoriaPlato" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="cmbCategoria" min="0" pref="175" max="32767" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="chkDisponible" min="-2" max="-2" attributes="0"/>
-                    </Group>
-                    <Group type="102" attributes="0">
-                      <Component id="lblRecetaIngrediente" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="cmbRecetaIngrediente" min="0" pref="175" max="32767" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="lblPorcion" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtPorcion" min="-2" pref="65" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnAgregarReceta" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnQuitarReceta" min="-2" max="-2" attributes="0"/>
-                    </Group>
-                    <Component id="scrollReceta" min="0" pref="660" max="32767" attributes="0"/>
-                    <Group type="102" attributes="0">
-                      <Component id="btnGuardarPlato" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnModificarPlato" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnEliminarPlato" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnBuscarPlato" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnGuardarReceta" min="-2" max="-2" attributes="0"/>
-                    </Group>
-                    <Component id="scrollPlatos" min="0" pref="660" max="32767" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <EmptySpace min="18" pref="18" max="18" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" attributes="0">
+                              <Component id="lblIdPlato" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtIdPlato" min="-2" pref="67" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="lblPlato" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtPlato" min="0" pref="305" max="32767" attributes="0"/>
+                          </Group>
+                          <Group type="102" attributes="0">
+                              <Component id="lblPrecio" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtPrecio" min="-2" pref="88" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="lblCategoriaPlato" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="cmbCategoria" min="0" pref="175" max="32767" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="chkDisponible" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" attributes="0">
+                              <Component id="lblRecetaIngrediente" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="cmbRecetaIngrediente" min="0" pref="175" max="32767" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="lblPorcion" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtPorcion" min="-2" pref="65" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnAgregarReceta" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnQuitarReceta" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <Component id="scrollReceta" min="0" pref="660" max="32767" attributes="0"/>
+                          <Group type="102" attributes="0">
+                              <Component id="btnGuardarPlato" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnModificarPlato" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnEliminarPlato" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnBuscarPlato" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnGuardarReceta" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <Component id="scrollPlatos" min="0" pref="660" max="32767" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="18" pref="18" max="18" attributes="0"/>
                   </Group>
-                  <EmptySpace min="18" pref="18" max="18" attributes="0"/>
-                </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
-                <Group type="102" attributes="0">
-                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="lblIdPlato" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtIdPlato" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="lblPlato" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtPlato" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblIdPlato" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtIdPlato" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblPlato" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtPlato" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblPrecio" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtPrecio" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblCategoriaPlato" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="cmbCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="chkDisponible" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblRecetaIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="cmbRecetaIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblPorcion" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtPorcion" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnAgregarReceta" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnQuitarReceta" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Component id="scrollReceta" min="0" pref="108" max="32767" attributes="0"/>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="btnGuardarPlato" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnModificarPlato" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnEliminarPlato" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnBuscarPlato" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnGuardarReceta" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Component id="scrollPlatos" min="0" pref="155" max="32767" attributes="0"/>
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
                   </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="lblPrecio" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtPrecio" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="lblCategoriaPlato" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="cmbCategoria" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="chkDisponible" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="lblRecetaIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="cmbRecetaIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="lblPorcion" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtPorcion" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnAgregarReceta" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnQuitarReceta" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Component id="scrollReceta" min="0" pref="108" max="32767" attributes="0"/>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="btnGuardarPlato" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnModificarPlato" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnEliminarPlato" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnBuscarPlato" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnGuardarReceta" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Component id="scrollPlatos" min="0" pref="155" max="32767" attributes="0"/>
-                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
-                </Group>
               </Group>
             </DimensionLayout>
           </Layout>
           <SubComponents>
             <Component class="javax.swing.JLabel" name="lblIdPlato">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtIdPlato"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="ID"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtIdPlato"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtIdPlato">
@@ -428,8 +461,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblPlato">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtPlato"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Nombre"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtPlato"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtPlato">
@@ -439,8 +474,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblPrecio">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtPrecio"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Precio"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtPrecio"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtPrecio">
@@ -450,8 +487,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblCategoriaPlato">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Categoría"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="cmbCategoria"/></Property>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="cmbCategoria"/>
+                </Property>
+                <Property name="text" type="java.lang.String" value="Categor&#xed;a"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JComboBox" name="cmbCategoria">
@@ -461,8 +500,8 @@
             </Component>
             <Component class="javax.swing.JCheckBox" name="chkDisponible">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Disponible"/>
                 <Property name="selected" type="boolean" value="true"/>
+                <Property name="text" type="java.lang.String" value="Disponible"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JButton" name="btnGuardarPlato">
@@ -499,8 +538,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblRecetaIngrediente">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="cmbRecetaIngrediente"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Ingrediente"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="cmbRecetaIngrediente"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JComboBox" name="cmbRecetaIngrediente">
@@ -510,8 +551,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblPorcion">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtPorcion"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Cantidad"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtPorcion"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtPorcion">
@@ -544,21 +587,37 @@
               </Events>
             </Component>
             <Container class="javax.swing.JScrollPane" name="scrollReceta">
+
               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
               <SubComponents>
                 <Component class="javax.swing.JTable" name="tblReceta">
                   <Properties>
-                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor"><Table columnCount="3" rowCount="0"><Column editable="false" title="Ingrediente" type="java.lang.Object"/><Column editable="false" title="Cantidad por plato" type="java.lang.Object"/><Column editable="false" title="Estado" type="java.lang.Object"/></Table></Property>
+                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                      <Table columnCount="3" rowCount="0">
+                        <Column editable="false" title="Ingrediente" type="java.lang.Object"/>
+                        <Column editable="false" title="Cantidad por plato" type="java.lang.Object"/>
+                        <Column editable="false" title="Estado" type="java.lang.Object"/>
+                      </Table>
+                    </Property>
                   </Properties>
                 </Component>
               </SubComponents>
             </Container>
             <Container class="javax.swing.JScrollPane" name="scrollPlatos">
+
               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
               <SubComponents>
                 <Component class="javax.swing.JTable" name="tblPlatos">
                   <Properties>
-                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor"><Table columnCount="5" rowCount="0"><Column editable="false" title="ID" type="java.lang.Object"/><Column editable="false" title="Plato" type="java.lang.Object"/><Column editable="false" title="Categoría" type="java.lang.Object"/><Column editable="false" title="Precio" type="java.lang.Object"/><Column editable="false" title="Disponible" type="java.lang.Object"/></Table></Property>
+                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                      <Table columnCount="5" rowCount="0">
+                        <Column editable="false" title="ID" type="java.lang.Object"/>
+                        <Column editable="false" title="Plato" type="java.lang.Object"/>
+                        <Column editable="false" title="Categor&#xed;a" type="java.lang.Object"/>
+                        <Column editable="false" title="Precio" type="java.lang.Object"/>
+                        <Column editable="false" title="Disponible" type="java.lang.Object"/>
+                      </Table>
+                    </Property>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -573,91 +632,102 @@
               </JTabbedPaneConstraints>
             </Constraint>
           </Constraints>
+
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                <Group type="102" attributes="0">
-                  <EmptySpace min="18" pref="18" max="18" attributes="0"/>
-                  <Group type="103" groupAlignment="0" attributes="0">
-                    <Group type="102" attributes="0">
-                      <Component id="lblIdIngrediente" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtIdIngrediente" min="-2" pref="65" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="lblIngrediente" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtIngrediente" min="0" pref="220" max="32767" attributes="0"/>
-                    </Group>
-                    <Group type="102" attributes="0">
-                      <Component id="lblUnidad" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtUnidad" min="-2" pref="110" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="lblStock" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtStock" min="-2" pref="105" max="-2" attributes="0"/>
-                    </Group>
-                    <Group type="102" attributes="0">
-                      <Component id="btnGuardarIngrediente" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnEliminarIngrediente" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnBuscarIngrediente" min="-2" max="-2" attributes="0"/>
-                    </Group>
-                    <Group type="102" attributes="0">
-                      <Component id="lblAumento" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtAumento" min="-2" pref="92" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnStock" min="-2" max="-2" attributes="0"/>
-                    </Group>
-                    <Component id="scrollIngredientes" min="0" pref="660" max="32767" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <EmptySpace min="18" pref="18" max="18" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" attributes="0">
+                              <Component id="lblIdIngrediente" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtIdIngrediente" min="-2" pref="65" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="lblIngrediente" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtIngrediente" min="0" pref="220" max="32767" attributes="0"/>
+                          </Group>
+                          <Component id="scrollIngredientes" min="0" pref="674" max="32767" attributes="0"/>
+                          <Group type="102" attributes="0">
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Group type="102" attributes="0">
+                                      <Component id="lblUnidad" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                                      <Component id="txtUnidad" min="-2" pref="110" max="-2" attributes="0"/>
+                                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                                      <Component id="lblStock" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                                      <Component id="txtStock" min="-2" pref="105" max="-2" attributes="0"/>
+                                  </Group>
+                                  <Group type="102" attributes="0">
+                                      <Component id="btnGuardarIngrediente" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                                      <Component id="btnEliminarIngrediente" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                                      <Component id="btnBuscarIngrediente" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                      <Component id="btnModificarIngrediente" min="-2" max="-2" attributes="0"/>
+                                  </Group>
+                                  <Group type="102" attributes="0">
+                                      <Component id="lblAumento" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                                      <Component id="txtAumento" min="-2" pref="92" max="-2" attributes="0"/>
+                                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                                      <Component id="btnStock" min="-2" max="-2" attributes="0"/>
+                                  </Group>
+                              </Group>
+                              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                          </Group>
+                      </Group>
+                      <EmptySpace min="18" pref="18" max="18" attributes="0"/>
                   </Group>
-                  <EmptySpace min="18" pref="18" max="18" attributes="0"/>
-                </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
-                <Group type="102" attributes="0">
-                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="lblIdIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtIdIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="lblIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblIdIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtIdIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblUnidad" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtUnidad" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblStock" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtStock" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="btnGuardarIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnEliminarIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnBuscarIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnModificarIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblAumento" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtAumento" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnStock" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Component id="scrollIngredientes" min="0" pref="210" max="32767" attributes="0"/>
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
                   </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="lblUnidad" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtUnidad" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="lblStock" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtStock" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="btnGuardarIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnEliminarIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnBuscarIngrediente" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="lblAumento" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtAumento" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnStock" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Component id="scrollIngredientes" min="0" pref="210" max="32767" attributes="0"/>
-                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
-                </Group>
               </Group>
             </DimensionLayout>
           </Layout>
           <SubComponents>
             <Component class="javax.swing.JLabel" name="lblIdIngrediente">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtIdIngrediente"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="ID"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtIdIngrediente"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtIdIngrediente">
@@ -667,8 +737,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblIngrediente">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtIngrediente"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Nombre"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtIngrediente"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtIngrediente">
@@ -678,8 +750,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblUnidad">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtUnidad"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Unidad"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtUnidad"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtUnidad">
@@ -689,8 +763,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblStock">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtStock"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Stock inicial"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtStock"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtStock">
@@ -701,8 +777,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblAumento">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtAumento"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Cantidad a agregar"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtAumento"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtAumento">
@@ -743,15 +821,31 @@
               </Events>
             </Component>
             <Container class="javax.swing.JScrollPane" name="scrollIngredientes">
+
               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
               <SubComponents>
                 <Component class="javax.swing.JTable" name="tblIngredientes">
                   <Properties>
-                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor"><Table columnCount="4" rowCount="0"><Column editable="false" title="ID" type="java.lang.Object"/><Column editable="false" title="Ingrediente" type="java.lang.Object"/><Column editable="false" title="Unidad" type="java.lang.Object"/><Column editable="false" title="Stock" type="java.lang.Object"/></Table></Property>
+                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                      <Table columnCount="4" rowCount="0">
+                        <Column editable="false" title="ID" type="java.lang.Object"/>
+                        <Column editable="false" title="Ingrediente" type="java.lang.Object"/>
+                        <Column editable="false" title="Unidad" type="java.lang.Object"/>
+                        <Column editable="false" title="Stock" type="java.lang.Object"/>
+                      </Table>
+                    </Property>
                   </Properties>
                 </Component>
               </SubComponents>
             </Container>
+            <Component class="javax.swing.JButton" name="btnModificarIngrediente">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Modificar"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnModificarIngredienteActionPerformed"/>
+              </Events>
+            </Component>
           </SubComponents>
         </Container>
         <Container class="javax.swing.JPanel" name="panelPersonal">
@@ -762,103 +856,110 @@
               </JTabbedPaneConstraints>
             </Constraint>
           </Constraints>
+
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                <Group type="102" attributes="0">
-                  <EmptySpace min="18" pref="18" max="18" attributes="0"/>
-                  <Group type="103" groupAlignment="0" attributes="0">
-                    <Group type="102" attributes="0">
-                      <Component id="lblIdUsuario" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtIdUsuario" min="-2" pref="67" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="lblPersona" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtPersona" min="0" pref="245" max="32767" attributes="0"/>
-                    </Group>
-                    <Group type="102" attributes="0">
-                      <Component id="lblUsuario" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtUsuario" min="0" pref="155" max="32767" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="lblRol" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="cmbRol" min="-2" pref="155" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="chkActivo" min="-2" max="-2" attributes="0"/>
-                    </Group>
-                    <Group type="102" attributes="0">
-                      <Component id="lblClave" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtClave" min="0" pref="115" max="32767" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="lblConfirmar" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtConfirmar" min="0" pref="115" max="32767" attributes="0"/>
-                    </Group>
-                    <Group type="102" attributes="0">
-                      <Component id="btnGuardarPersonal" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnModificarPersonal" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnEliminarPersonal" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnBuscarPersonal" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnClave" min="-2" max="-2" attributes="0"/>
-                    </Group>
-                    <Component id="scrollPersonal" min="0" pref="660" max="32767" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <EmptySpace min="18" pref="18" max="18" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" attributes="0">
+                              <Component id="lblIdUsuario" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtIdUsuario" min="-2" pref="67" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="lblPersona" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtPersona" min="0" pref="245" max="32767" attributes="0"/>
+                          </Group>
+                          <Group type="102" attributes="0">
+                              <Component id="lblUsuario" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtUsuario" min="0" pref="155" max="32767" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="lblRol" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="cmbRol" min="-2" pref="155" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="chkActivo" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" attributes="0">
+                              <Component id="lblClave" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtClave" min="0" pref="231" max="32767" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="lblConfirmar" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtConfirmar" min="0" pref="232" max="32767" attributes="0"/>
+                          </Group>
+                          <Group type="102" attributes="0">
+                              <Component id="btnGuardarPersonal" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnModificarPersonal" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnEliminarPersonal" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnBuscarPersonal" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnClave" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                              <Component id="btnCifrarNombres" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                          </Group>
+                          <Component id="scrollPersonal" min="0" pref="660" max="32767" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="18" pref="18" max="18" attributes="0"/>
                   </Group>
-                  <EmptySpace min="18" pref="18" max="18" attributes="0"/>
-                </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
-                <Group type="102" attributes="0">
-                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="lblIdUsuario" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtIdUsuario" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="lblPersona" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtPersona" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblIdUsuario" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtIdUsuario" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblPersona" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtPersona" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblUsuario" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtUsuario" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblRol" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="cmbRol" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="chkActivo" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblClave" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtClave" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblConfirmar" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtConfirmar" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="btnGuardarPersonal" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnModificarPersonal" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnEliminarPersonal" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnBuscarPersonal" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnClave" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnCifrarNombres" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Component id="scrollPersonal" min="0" pref="204" max="32767" attributes="0"/>
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
                   </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="lblUsuario" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtUsuario" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="lblRol" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="cmbRol" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="chkActivo" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="lblClave" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtClave" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="lblConfirmar" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtConfirmar" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="btnGuardarPersonal" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnModificarPersonal" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnEliminarPersonal" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnBuscarPersonal" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnClave" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Component id="scrollPersonal" min="0" pref="204" max="32767" attributes="0"/>
-                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
-                </Group>
               </Group>
             </DimensionLayout>
           </Layout>
           <SubComponents>
             <Component class="javax.swing.JLabel" name="lblIdUsuario">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtIdUsuario"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="ID"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtIdUsuario"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtIdUsuario">
@@ -868,8 +969,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblPersona">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtPersona"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Nombre completo"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtPersona"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtPersona">
@@ -879,8 +982,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblUsuario">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtUsuario"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Usuario"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtUsuario"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtUsuario">
@@ -890,8 +995,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblRol">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="cmbRol"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Rol"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="cmbRol"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JComboBox" name="cmbRol">
@@ -901,14 +1008,16 @@
             </Component>
             <Component class="javax.swing.JCheckBox" name="chkActivo">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Activo"/>
                 <Property name="selected" type="boolean" value="true"/>
+                <Property name="text" type="java.lang.String" value="Activo"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="lblClave">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Contraseña"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtClave"/></Property>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtClave"/>
+                </Property>
+                <Property name="text" type="java.lang.String" value="Contrase&#xf1;a"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JPasswordField" name="txtClave">
@@ -918,8 +1027,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblConfirmar">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Confirmar contraseña"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtConfirmar"/></Property>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtConfirmar"/>
+                </Property>
+                <Property name="text" type="java.lang.String" value="Confirmar contrase&#xf1;a"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JPasswordField" name="txtConfirmar">
@@ -961,22 +1072,39 @@
             </Component>
             <Component class="javax.swing.JButton" name="btnClave">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Cambiar contraseña"/>
+                <Property name="text" type="java.lang.String" value="Cambiar contrase&#xf1;a"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnClaveActionPerformed"/>
               </Events>
             </Component>
             <Container class="javax.swing.JScrollPane" name="scrollPersonal">
+
               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
               <SubComponents>
                 <Component class="javax.swing.JTable" name="tblPersonal">
                   <Properties>
-                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor"><Table columnCount="5" rowCount="0"><Column editable="false" title="ID" type="java.lang.Object"/><Column editable="false" title="Nombre" type="java.lang.Object"/><Column editable="false" title="Usuario" type="java.lang.Object"/><Column editable="false" title="Rol" type="java.lang.Object"/><Column editable="false" title="Activo" type="java.lang.Object"/></Table></Property>
+                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                      <Table columnCount="5" rowCount="0">
+                        <Column editable="false" title="ID" type="java.lang.Object"/>
+                        <Column editable="false" title="Nombre" type="java.lang.Object"/>
+                        <Column editable="false" title="Usuario" type="java.lang.Object"/>
+                        <Column editable="false" title="Rol" type="java.lang.Object"/>
+                        <Column editable="false" title="Activo" type="java.lang.Object"/>
+                      </Table>
+                    </Property>
                   </Properties>
                 </Component>
               </SubComponents>
             </Container>
+            <Component class="javax.swing.JButton" name="btnCifrarNombres">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Cifrar nombres"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCifrarNombresActionPerformed"/>
+              </Events>
+            </Component>
           </SubComponents>
         </Container>
         <Container class="javax.swing.JPanel" name="panelPromociones">
@@ -987,78 +1115,81 @@
               </JTabbedPaneConstraints>
             </Constraint>
           </Constraints>
+
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                <Group type="102" attributes="0">
-                  <EmptySpace min="18" pref="18" max="18" attributes="0"/>
-                  <Group type="103" groupAlignment="0" attributes="0">
-                    <Group type="102" attributes="0">
-                      <Component id="lblIdPromocion" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtIdPromocion" min="-2" pref="68" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="lblPromocion" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtPromocion" min="0" pref="260" max="32767" attributes="0"/>
-                    </Group>
-                    <Group type="102" attributes="0">
-                      <Component id="lblPorcentaje" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="txtPorcentaje" min="-2" pref="90" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="chkActiva" min="-2" max="-2" attributes="0"/>
-                    </Group>
-                    <Group type="102" attributes="0">
-                      <Component id="btnGuardarPromocion" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnModificarPromocion" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnEliminarPromocion" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                      <Component id="btnBuscarPromocion" min="-2" max="-2" attributes="0"/>
-                    </Group>
-                    <Component id="scrollPromociones" min="0" pref="660" max="32767" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <EmptySpace min="18" pref="18" max="18" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" attributes="0">
+                              <Component id="lblIdPromocion" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtIdPromocion" min="-2" pref="68" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="lblPromocion" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtPromocion" min="0" pref="260" max="32767" attributes="0"/>
+                          </Group>
+                          <Group type="102" attributes="0">
+                              <Component id="lblPorcentaje" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="txtPorcentaje" min="-2" pref="90" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="chkActiva" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" attributes="0">
+                              <Component id="btnGuardarPromocion" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnModificarPromocion" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnEliminarPromocion" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                              <Component id="btnBuscarPromocion" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <Component id="scrollPromociones" min="0" pref="660" max="32767" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="18" pref="18" max="18" attributes="0"/>
                   </Group>
-                  <EmptySpace min="18" pref="18" max="18" attributes="0"/>
-                </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
-                <Group type="102" attributes="0">
-                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="lblIdPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtIdPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="lblPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblIdPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtIdPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblPorcentaje" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtPorcentaje" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="chkActiva" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="btnGuardarPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnModificarPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnEliminarPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnBuscarPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
+                      <Component id="scrollPromociones" min="0" pref="250" max="32767" attributes="0"/>
+                      <EmptySpace min="16" pref="16" max="16" attributes="0"/>
                   </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="lblPorcentaje" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="txtPorcentaje" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="chkActiva" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                    <Component id="btnGuardarPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnModificarPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnEliminarPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
-                    <Component id="btnBuscarPromocion" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
-                  <Component id="scrollPromociones" min="0" pref="250" max="32767" attributes="0"/>
-                  <EmptySpace min="16" pref="16" max="16" attributes="0"/>
-                </Group>
               </Group>
             </DimensionLayout>
           </Layout>
           <SubComponents>
             <Component class="javax.swing.JLabel" name="lblIdPromocion">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtIdPromocion"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="ID"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtIdPromocion"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtIdPromocion">
@@ -1068,8 +1199,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblPromocion">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtPromocion"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Nombre"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtPromocion"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtPromocion">
@@ -1079,8 +1212,10 @@
             </Component>
             <Component class="javax.swing.JLabel" name="lblPorcentaje">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="txtPorcentaje"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Descuento (%)"/>
-                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor"><ComponentRef name="txtPorcentaje"/></Property>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtPorcentaje">
@@ -1090,8 +1225,8 @@
             </Component>
             <Component class="javax.swing.JCheckBox" name="chkActiva">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Activa"/>
                 <Property name="selected" type="boolean" value="true"/>
+                <Property name="text" type="java.lang.String" value="Activa"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JButton" name="btnGuardarPromocion">
@@ -1127,11 +1262,19 @@
               </Events>
             </Component>
             <Container class="javax.swing.JScrollPane" name="scrollPromociones">
+
               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
               <SubComponents>
                 <Component class="javax.swing.JTable" name="tblPromociones">
                   <Properties>
-                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor"><Table columnCount="4" rowCount="0"><Column editable="false" title="ID" type="java.lang.Object"/><Column editable="false" title="Promoción" type="java.lang.Object"/><Column editable="false" title="Descuento (%)" type="java.lang.Object"/><Column editable="false" title="Activa" type="java.lang.Object"/></Table></Property>
+                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                      <Table columnCount="4" rowCount="0">
+                        <Column editable="false" title="ID" type="java.lang.Object"/>
+                        <Column editable="false" title="Promoci&#xf3;n" type="java.lang.Object"/>
+                        <Column editable="false" title="Descuento (%)" type="java.lang.Object"/>
+                        <Column editable="false" title="Activa" type="java.lang.Object"/>
+                      </Table>
+                    </Property>
                   </Properties>
                 </Component>
               </SubComponents>

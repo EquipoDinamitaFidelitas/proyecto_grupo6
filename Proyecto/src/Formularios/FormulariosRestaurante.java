@@ -21,9 +21,9 @@ import Modelo.Promocion;
 import Modelo.Receta;
 import Modelo.Rol;
 import Modelo.Usuario;
+import Red.AvisoPedido;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
@@ -31,6 +31,7 @@ import java.util.function.Function;
 import java.util.function.ToIntFunction;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
+import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
@@ -46,8 +47,7 @@ final class FormulariosRestaurante {
     private final ConsultasReporte reportes = new ConsultasReporte();
     private final OperacionesRestaurante operaciones = new OperacionesRestaurante();
     private final VistaPreviaFormularios ejemplo;
-    private final AvisosRestaurante avisos;
-    private volatile boolean conexionDeEsteAcceso;
+    private final AvisosRestaurante avisos = new AvisosRestaurante();
 
     FormulariosRestaurante() {
         this(null);
@@ -55,31 +55,25 @@ final class FormulariosRestaurante {
 
     FormulariosRestaurante(VistaPreviaFormularios ejemplo) {
         this.ejemplo = ejemplo;
-        avisos = ejemplo == null ? AvisosRestaurante.REAL : new AvisosRestaurante(true);
     }
 
     boolean esVistaPrevia() {
         return ejemplo != null;
     }
 
-    Usuario autenticar(String nombre, String clave) {
-        Usuario usuario = new Usuario(0, "", nombre, clave, null, false);
-        return personal.login(usuario) ? usuario : null;
+    Usuario autenticar(String nombre, char[] clave) {
+        return personal.login(nombre, clave);
     }
 
     boolean conectarAvisos() {
-        conexionDeEsteAcceso = !esVistaPrevia() && avisos.conectar();
-        return conexionDeEsteAcceso;
+        return !esVistaPrevia() && avisos.conectar();
     }
 
     void desconectarAvisos() {
-        if (conexionDeEsteAcceso) {
-            conexionDeEsteAcceso = false;
-            avisos.desconectar();
-        }
+        avisos.desconectar();
     }
 
-    void recibirEn(Consumer<String> receptor) {
+    void recibirEn(Consumer<AvisoPedido> receptor) {
         avisos.recibirEn(receptor);
     }
 
@@ -193,6 +187,19 @@ final class FormulariosRestaurante {
         return ejemplo.ingredientes.add(ingrediente);
     }
 
+    boolean modificarIngrediente(Ingrediente cambios) {
+        if (!esVistaPrevia()) {
+            return ingredientes.modificarIngrediente(cambios);
+        }
+        Ingrediente ingrediente = buscarIngrediente(cambios.getIdIngrediente());
+        if (ingrediente == null) {
+            return false;
+        }
+        ingrediente.setNombre(cambios.getNombre());
+        ingrediente.setUnidadMedida(cambios.getUnidadMedida());
+        return true;
+    }
+
     Ingrediente buscarIngrediente(int id) {
         if (esVistaPrevia()) {
             return porId(ejemplo.ingredientes, Ingrediente::getIdIngrediente, id);
@@ -273,6 +280,10 @@ final class FormulariosRestaurante {
 
     boolean registrarUsuario(Usuario usuario) {
         return esVistaPrevia() ? ejemplo.registrarUsuario(usuario) : personal.registrarUsuario(usuario);
+    }
+
+    int cifrarNombresGuardados() {
+        return personal.cifrarNombresGuardados();
     }
 
     Usuario buscarUsuario(int id) {
@@ -356,20 +367,16 @@ final class FormulariosRestaurante {
         } else {
             operaciones.enviarPedido(pedido);
         }
-        avisos.enviar(AvisosRestaurante.NUEVO_PEDIDO);
+        avisos.enviar(AvisoPedido.NUEVO_PEDIDO);
     }
 
     List<Pedido> listarPedidos(EstadoPedido... estados) {
-        List<Pedido> encontrados = new ArrayList<>();
-        for (EstadoPedido estado : estados) {
-            if (esVistaPrevia()) {
-                ejemplo.pedidos.stream().filter(pedido -> pedido.getEstado() == estado).forEach(encontrados::add);
-            } else {
-                encontrados.addAll(pedidos.listarPedidosPorEstado(estado));
-            }
+        if (!esVistaPrevia()) {
+            return pedidos.listarPedidosPorEstado(estados);
         }
-        encontrados.sort(Comparator.comparing(Pedido::getFechaHora));
-        return encontrados;
+        List<EstadoPedido> filtro = List.of(estados);
+        return ejemplo.pedidos.stream().filter(pedido -> filtro.contains(pedido.getEstado()))
+                .sorted(Comparator.comparing(Pedido::getFechaHora).thenComparingInt(Pedido::getIdVenta)).toList();
     }
 
     boolean cargarDetalle(Pedido pedido) {
@@ -383,20 +390,16 @@ final class FormulariosRestaurante {
             operaciones.cambiarEstado(pedido.getIdVenta(), destino);
         }
         switch (destino) {
-            case CANCELADO -> avisos.enviar(AvisosRestaurante.PEDIDO_CANCELADO);
-            case LISTO -> avisos.enviar(AvisosRestaurante.PEDIDO_LISTO);
-            case ENTREGADO -> avisos.enviar(AvisosRestaurante.PEDIDO_ENTREGADO);
+            case EN_PREPARACION -> avisos.enviar(AvisoPedido.PEDIDO_EN_PREPARACION);
+            case CANCELADO -> avisos.enviar(AvisoPedido.PEDIDO_CANCELADO);
+            case LISTO -> avisos.enviar(AvisoPedido.PEDIDO_LISTO);
+            case ENTREGADO -> avisos.enviar(AvisoPedido.PEDIDO_ENTREGADO);
             default -> { }
         }
     }
 
     List<Factura> ventasDelDia(LocalDate fecha) {
         return esVistaPrevia() ? ejemplo.ventasDelDia(fecha) : reportes.ventasDelDia(fecha);
-    }
-
-    double totalDelDia(LocalDate fecha) {
-        return esVistaPrevia() ? ejemplo.ventasDelDia(fecha).stream().mapToDouble(Factura::getTotalNeto).sum()
-                : reportes.totalDelDia(fecha);
     }
 
     List<DetallePedido> platosVendidos() {
@@ -411,7 +414,7 @@ final class FormulariosRestaurante {
         } else {
             pagadas = operaciones.cobrarMesa(mesa.getNumeroMesa(), cuenta);
         }
-        avisos.enviar(AvisosRestaurante.PEDIDO_PAGADO);
+        avisos.enviar(AvisoPedido.PEDIDO_PAGADO);
         return pagadas;
     }
 
@@ -426,6 +429,7 @@ final class FormulariosRestaurante {
         } else {
             operaciones.liberarMesa(mesa.getNumeroMesa());
         }
+        avisos.enviar(AvisoPedido.MESA_LIBERADA);
     }
 
     private static <T> T porId(List<T> lista, ToIntFunction<T> clave, int id) {
@@ -456,6 +460,14 @@ final class FormulariosRestaurante {
         }
         int modelo = tabla.convertRowIndexToModel(indice);
         return modelo < filas.size() ? filas.get(modelo) : null;
+    }
+
+    static void mostrarErrorEn(JLabel estado, Runnable accion) {
+        try {
+            accion.run();
+        } catch (IllegalArgumentException | IllegalStateException error) {
+            estado.setText(error.getMessage());
+        }
     }
 
     static String rol(Rol rol) {

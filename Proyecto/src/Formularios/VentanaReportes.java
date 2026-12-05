@@ -27,7 +27,7 @@ public class VentanaReportes extends javax.swing.JFrame {
             btnVentas.setVisible(false);
             btnPlatos.setVisible(false);
             setTitle("Inventario de ingredientes");
-            mostrarInventario();
+            FormulariosRestaurante.mostrarErrorEn(lblEstado, this::mostrarInventario);
             pack();
         }
     }
@@ -55,23 +55,28 @@ public class VentanaReportes extends javax.swing.JFrame {
                         f.getMontoBruto(), f.getDescuento(), f.getImpuesto(), f.getTotalNeto()},
                     "Factura", "Pedido", "Fecha", "Monto bruto", "Descuento", "IVA", "Total");
             mostrarTitulo("Ventas diarias · " + fecha, ventas.isEmpty());
-            lblTotal.setText(String.format("Facturas pagadas: %d   Total del día: %,.2f", ventas.size(), datos.totalDelDia(fecha)));
+            double total = ventas.stream().mapToDouble(Factura::getTotalNeto).sum();
+            lblTotal.setText(String.format("Facturas pagadas: %d   Total del día: %,.2f", ventas.size(), total));
         } catch (DateTimeParseException error) {
             lblEstado.setText("Escribe una fecha válida con el formato AAAA-MM-DD.");
             JOptionPane.showMessageDialog(this, lblEstado.getText(), "Fecha inválida", JOptionPane.ERROR_MESSAGE);
+        } catch (IllegalStateException error) {
+            lblEstado.setText(error.getMessage());
         }
     }//GEN-LAST:event_btnVentasActionPerformed
 
     private void btnPlatosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPlatosActionPerformed
-        List<DetallePedido> platos = datos.platosVendidos();
-        FormulariosRestaurante.llenarTabla(tblResultados, platos,
-                d -> new Object[]{d.getPlato().getNombre(), d.getCantidad()}, "Plato", "Unidades vendidas");
-        mostrarTitulo("Platos vendidos", platos.isEmpty());
-        lblTotal.setText(" ");
+        FormulariosRestaurante.mostrarErrorEn(lblEstado, () -> {
+            List<DetallePedido> platos = datos.platosVendidos();
+            FormulariosRestaurante.llenarTabla(tblResultados, platos,
+                    d -> new Object[]{d.getPlato().getNombre(), d.getCantidad()}, "Plato", "Unidades vendidas");
+            mostrarTitulo("Platos vendidos", platos.isEmpty());
+            lblTotal.setText(" ");
+        });
     }//GEN-LAST:event_btnPlatosActionPerformed
 
     private void btnInventarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventarioActionPerformed
-        mostrarInventario();
+        FormulariosRestaurante.mostrarErrorEn(lblEstado, this::mostrarInventario);
     }//GEN-LAST:event_btnInventarioActionPerformed
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents

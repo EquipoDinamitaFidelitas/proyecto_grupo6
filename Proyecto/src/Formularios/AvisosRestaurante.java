@@ -1,97 +1,85 @@
 package Formularios;
 
+import Red.AvisoPedido;
 import Red.ConexionServidor;
+import java.io.IOException;
 import java.util.function.Consumer;
 import javax.swing.SwingUtilities;
 
 final class AvisosRestaurante {
 
-    static final String NUEVO_PEDIDO = "NUEVO_PEDIDO";
-    static final String PEDIDO_CANCELADO = "PEDIDO_CANCELADO";
-    static final String PEDIDO_LISTO = "PEDIDO_LISTO";
-    static final String PEDIDO_ENTREGADO = "PEDIDO_ENTREGADO";
-    static final String PEDIDO_PAGADO = "PEDIDO_PAGADO";
-    static final AvisosRestaurante REAL = new AvisosRestaurante(false);
-
-    private final boolean vistaPrevia;
-    private Consumer<String> receptor;
-    private volatile int sesion;
-    private Thread escucha;
-    private boolean conectado;
-
-    AvisosRestaurante(boolean vistaPrevia) {
-        this.vistaPrevia = vistaPrevia;
-    }
+    private ConexionServidor conexion;
+    private Consumer<AvisoPedido> receptor;
 
     synchronized boolean conectar() {
-        if (conectado && escucha != null && escucha.isAlive()) {
+        if (conexion != null) {
             return true;
         }
-        if (escucha != null) {
-            try {
-                escucha.join(1500);
-            } catch (InterruptedException error) {
-                Thread.currentThread().interrupt();
-                return false;
-            }
-            if (escucha.isAlive()) {
-                return false;
-            }
-        }
-        if (!ConexionServidor.conectar()) {
+        try {
+            ConexionServidor abierta = ConexionServidor.conectar();
+            conexion = abierta;
+            Thread escucha = new Thread(() -> escuchar(abierta), "Avisos del restaurante");
+            escucha.setDaemon(true);
+            escucha.start();
+            return true;
+        } catch (IOException | IllegalArgumentException error) {
             return false;
         }
-        conectado = true;
-        int actual = ++sesion;
-        escucha = new Thread(() -> escuchar(actual), "Avisos del restaurante");
-        escucha.setDaemon(true);
-        escucha.start();
-        return true;
     }
 
     synchronized void desconectar() {
         receptor = null;
-        sesion++;
-        if (conectado) {
-            conectado = false;
-            ConexionServidor.desconectar();
+        if (conexion != null) {
+            cerrar(conexion);
         }
     }
 
-    void recibirEn(Consumer<String> receptor) {
+    synchronized void recibirEn(Consumer<AvisoPedido> receptor) {
         this.receptor = receptor;
     }
 
-    synchronized void enviar(String mensaje) {
-        if (vistaPrevia) {
-            entregar(mensaje);
-        } else if (conectado && escucha.isAlive()) {
-            ConexionServidor.enviar(mensaje);
-        }
-    }
-
-    private void escuchar(int actual) {
-        try {
-            while (sesion == actual) {
-                String mensaje = ConexionServidor.recibir();
-                if (mensaje == null) {
-                    break;
-                }
-                SwingUtilities.invokeLater(() -> {
-                    if (sesion == actual) {
-                        entregar(mensaje);
-                    }
-                });
+    synchronized void enviar(AvisoPedido aviso) {
+        if (conexion != null) {
+            try {
+                conexion.enviar(aviso);
+            } catch (IOException error) {
+                cerrar(conexion);
             }
-        } finally {
-            // La siguiente conexión espera a que esta hebra termine antes de reemplazar los flujos.
-            ConexionServidor.desconectar();
         }
     }
 
-    private void entregar(String mensaje) {
-        if (receptor != null) {
-            receptor.accept(mensaje);
+    private void escuchar(ConexionServidor abierta) {
+        try {
+            while (true) {
+                AvisoPedido aviso = abierta.recibir();
+                SwingUtilities.invokeLater(() -> entregar(abierta, aviso));
+            }
+        } catch (IOException | IllegalArgumentException error) {
+            cerrar(abierta);
+        }
+    }
+
+    private void entregar(ConexionServidor abierta, AvisoPedido aviso) {
+        Consumer<AvisoPedido> destino;
+        synchronized (this) {
+            if (conexion != abierta) {
+                return;
+            }
+            destino = receptor;
+        }
+        if (destino != null) {
+            destino.accept(aviso);
+        }
+    }
+
+    private synchronized void cerrar(ConexionServidor abierta) {
+        if (conexion == abierta) {
+            conexion = null;
+        }
+        try {
+            abierta.close();
+        } catch (IOException error) {
+            System.err.println("No se pudo cerrar la conexión de avisos.");
         }
     }
 }

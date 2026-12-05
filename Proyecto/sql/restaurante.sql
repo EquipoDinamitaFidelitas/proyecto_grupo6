@@ -101,7 +101,7 @@ CREATE TABLE `mesa` (
 CREATE TABLE `personal` (
   `id_personal` int(11) NOT NULL,
   `id_rol` int(11) NOT NULL,
-  `nombre_completo` varchar(120) NOT NULL,
+  `nombre_completo` varchar(700) NOT NULL,
   `usuario` varchar(50) NOT NULL,
   `contrasena` varchar(64) NOT NULL,
   `activo` tinyint(1) NOT NULL DEFAULT 1
