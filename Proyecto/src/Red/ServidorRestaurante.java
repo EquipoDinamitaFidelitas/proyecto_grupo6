@@ -1,31 +1,34 @@
+
 package Red;
 
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.ArrayList;
+import java.util.concurrent.Semaphore;
 
-public final class ServidorRestaurante {
-
-    static final List<HiloAtencionCliente> clientes = new CopyOnWriteArrayList<>();
-
-    private ServidorRestaurante() {
-    }
-
+public class ServidorRestaurante {
+    static ArrayList<HiloAtencionCliente> clientes = new ArrayList<>();
+    static Semaphore semaforo = new Semaphore(1);
+    
     public static void main(String[] args) {
-        try (ServerSocket servidor = new ServerSocket(ConexionServidor.puerto())) {
-            System.out.println("Servidor de avisos en el puerto " + servidor.getLocalPort());
+        int puerto = 5000;
+        try {
+            ServerSocket serverSocket = new ServerSocket(puerto);
+            System.out.println("Servidor iniciado en el puerto " + puerto);
             while (true) {
-                Socket cliente = servidor.accept();
-                try {
-                    new HiloAtencionCliente(cliente).start();
-                } catch (IOException error) {
-                    cliente.close();
-                }
+                Socket socketCliente = serverSocket.accept();
+                System.out.println("Cliente conectado: " + socketCliente.getInetAddress());
+                HiloAtencionCliente hilo = new HiloAtencionCliente(socketCliente);
+                semaforo.acquire();
+                clientes.add(hilo);
+                semaforo.release();
+                hilo.start();
             }
-        } catch (IOException | IllegalArgumentException error) {
-            System.err.println("No se pudo mantener el servidor de avisos: " + error.getMessage());
+        } catch (IOException e) {
+            e.printStackTrace();
+        } catch (InterruptedException e) {
+            System.out.println("El servidor se ha interrumpido.");
         }
-    }
+    }   
 }

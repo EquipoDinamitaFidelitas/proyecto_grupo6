@@ -14,6 +14,9 @@ public class ConsultasIngrediente {
     // Registrar
     public boolean registrarIngrediente(Ingrediente i) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "INSERT INTO ingrediente (nombre, unidad_medida, cantidad_stock) VALUES (?, ?, ?)";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -32,20 +35,32 @@ public class ConsultasIngrediente {
 
     // Modificar
     public boolean modificarIngrediente(Ingrediente i) {
-        String sql = "UPDATE ingrediente SET nombre = ?, unidad_medida = ? WHERE id_ingrediente = ?";
-        try (Connection con = BaseDatos.conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+        Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
+        String sql = "UPDATE ingrediente SET nombre = ?, unidad_medida = ?, cantidad_stock = ? WHERE id_ingrediente = ?";
+        try {
+            PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, i.getNombre());
             ps.setString(2, i.getUnidadMedida());
-            ps.setInt(3, i.getIdIngrediente());
+            ps.setDouble(3, i.getCantidadStock());
+            ps.setInt(4, i.getIdIngrediente());
             return ps.executeUpdate() > 0;
-        } catch (SQLException error) {
-            throw new IllegalStateException("No se pudo modificar el ingrediente.", error);
+        } catch (SQLException e) {
+            System.err.println(e);
+            return false;
+        } finally {
+            cerrar(con);
         }
     }
 
     // Eliminar
     public boolean eliminarIngrediente(Ingrediente i) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "DELETE FROM ingrediente WHERE id_ingrediente = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -62,6 +77,9 @@ public class ConsultasIngrediente {
     // Buscar
     public boolean buscarIngrediente(Ingrediente i) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "SELECT * FROM ingrediente WHERE id_ingrediente = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -86,6 +104,9 @@ public class ConsultasIngrediente {
     public List<Ingrediente> listarIngredientes() {
         List<Ingrediente> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return lista;
+        }
         String sql = "SELECT * FROM ingrediente ORDER BY nombre";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -95,7 +116,7 @@ public class ConsultasIngrediente {
                         rs.getString("unidad_medida"), rs.getDouble("cantidad_stock")));
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudo cargar el inventario.", e);
+            System.err.println(e);
         } finally {
             cerrar(con);
         }

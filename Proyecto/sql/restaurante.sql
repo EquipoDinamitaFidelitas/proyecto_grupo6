@@ -101,7 +101,7 @@ CREATE TABLE `mesa` (
 CREATE TABLE `personal` (
   `id_personal` int(11) NOT NULL,
   `id_rol` int(11) NOT NULL,
-  `nombre_completo` varchar(700) NOT NULL,
+  `nombre_completo` varchar(120) NOT NULL,
   `usuario` varchar(50) NOT NULL,
   `contrasena` varchar(64) NOT NULL,
   `activo` tinyint(1) NOT NULL DEFAULT 1
@@ -365,15 +365,6 @@ ALTER TABLE `plato_ingrediente`
 ALTER TABLE `venta`
   ADD CONSTRAINT `fk_venta_mesa` FOREIGN KEY (`numero_mesa`) REFERENCES `mesa` (`numero_mesa`),
   ADD CONSTRAINT `fk_venta_personal` FOREIGN KEY (`id_personal`) REFERENCES `personal` (`id_personal`);
-CREATE TABLE IF NOT EXISTS `reserva_ingrediente` (
-  `id_venta` int(11) NOT NULL,
-  `id_ingrediente` int(11) NOT NULL,
-  `cantidad` decimal(12,3) NOT NULL,
-  PRIMARY KEY (`id_venta`, `id_ingrediente`),
-  CONSTRAINT `fk_reserva_venta` FOREIGN KEY (`id_venta`) REFERENCES `venta` (`id_venta`),
-  CONSTRAINT `fk_reserva_ingrediente` FOREIGN KEY (`id_ingrediente`) REFERENCES `ingrediente` (`id_ingrediente`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

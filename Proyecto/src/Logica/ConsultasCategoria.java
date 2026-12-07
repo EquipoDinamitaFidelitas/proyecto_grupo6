@@ -14,6 +14,9 @@ public class ConsultasCategoria {
     // Registrar
     public boolean registrarCategoria(Categoria c) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "INSERT INTO categoria (nombre) VALUES (?)";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -31,6 +34,9 @@ public class ConsultasCategoria {
     // Modificar
     public boolean modificarCategoria(Categoria c) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "UPDATE categoria SET nombre = ? WHERE id_categoria = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -48,6 +54,9 @@ public class ConsultasCategoria {
     // Eliminar
     public boolean eliminarCategoria(Categoria c) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "DELETE FROM categoria WHERE id_categoria = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -64,6 +73,9 @@ public class ConsultasCategoria {
     // Buscar
     public boolean buscarCategoria(Categoria c) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "SELECT * FROM categoria WHERE id_categoria = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -86,6 +98,9 @@ public class ConsultasCategoria {
     public List<Categoria> listarCategorias() {
         List<Categoria> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return lista;
+        }
         String sql = "SELECT * FROM categoria ORDER BY nombre";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -94,7 +109,7 @@ public class ConsultasCategoria {
                 lista.add(new Categoria(rs.getInt("id_categoria"), rs.getString("nombre")));
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudo cargar la lista de categorías.", e);
+            System.err.println(e);
         } finally {
             cerrar(con);
         }

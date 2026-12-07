@@ -8,7 +8,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.sql.Timestamp;
 import java.sql.Types;
 import java.time.LocalDateTime;
@@ -19,22 +18,17 @@ public class ConsultasFactura {
 
     // Registrar
     public boolean registrarFactura(Factura f) {
+        Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         if (f.getFechaEmision() == null) {
             f.setFechaEmision(LocalDateTime.now());
         }
-        try (Connection con = BaseDatos.conectar()) {
-            f.setIdFactura(registrarFactura(con, f));
-            return true;
-        } catch (SQLException e) {
-            System.err.println(e);
-            return false;
-        }
-    }
-
-    int registrarFactura(Connection con, Factura f) throws SQLException {
         String sql = "INSERT INTO factura (id_venta, id_promocion, fecha_emision, monto_bruto, descuento, "
                 + "subtotal, impuesto, total_neto, estado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try {
+            PreparedStatement ps = con.prepareStatement(sql);
             ps.setInt(1, f.getPedido().getIdVenta());
             if (f.getPromocion() == null) {
                 ps.setNull(2, Types.INTEGER);
@@ -48,19 +42,23 @@ public class ConsultasFactura {
             ps.setDouble(7, f.getImpuesto());
             ps.setDouble(8, f.getTotalNeto());
             ps.setString(9, f.getEstado());
-            ps.executeUpdate();
-            try (ResultSet ids = ps.getGeneratedKeys()) {
-                if (!ids.next()) {
-                    throw new SQLException("No se obtuvo el identificador de la factura.");
-                }
-                return ids.getInt(1);
-            }
+            ps.execute();
+            f.setIdFactura(ultimoId(con));
+            return true;
+        } catch (SQLException e) {
+            System.err.println(e);
+            return false;
+        } finally {
+            cerrar(con);
         }
     }
 
     // Modificar
     public boolean modificarFactura(Factura f) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "UPDATE factura SET id_promocion = ?, monto_bruto = ?, descuento = ?, subtotal = ?, "
                 + "impuesto = ?, total_neto = ?, estado = ? WHERE id_factura = ?";
         try {
@@ -89,6 +87,9 @@ public class ConsultasFactura {
     // Eliminar
     public boolean eliminarFactura(Factura f) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "DELETE FROM factura WHERE id_factura = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -105,6 +106,9 @@ public class ConsultasFactura {
     // Buscar
     public boolean buscarFactura(Factura f) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "SELECT * FROM factura WHERE id_factura = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -127,6 +131,9 @@ public class ConsultasFactura {
     public List<Factura> listarFacturas() {
         List<Factura> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return lista;
+        }
         String sql = "SELECT * FROM factura ORDER BY fecha_emision";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -160,6 +167,19 @@ public class ConsultasFactura {
         f.setImpuesto(rs.getDouble("impuesto"));
         f.setTotalNeto(rs.getDouble("total_neto"));
         f.setEstado(rs.getString("estado"));
+    }
+
+    // Último id
+    private int ultimoId(Connection con) throws SQLException {
+        PreparedStatement ps = con.prepareStatement("SELECT id_factura FROM factura");
+        ResultSet rs = ps.executeQuery();
+        int mayor = 0;
+        while (rs.next()) {
+            if (rs.getInt("id_factura") > mayor) {
+                mayor = rs.getInt("id_factura");
+            }
+        }
+        return mayor;
     }
 
     // Cerrar

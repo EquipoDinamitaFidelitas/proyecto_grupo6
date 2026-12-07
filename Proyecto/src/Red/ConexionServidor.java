@@ -1,54 +1,56 @@
+
 package Red;
 
-import java.io.Closeable;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
-import java.net.InetSocketAddress;
 import java.net.Socket;
 
-public final class ConexionServidor implements Closeable {
-
-    private final Socket socket;
-    private final DataInputStream entrada;
-    private final DataOutputStream salida;
-
-    private ConexionServidor(Socket socket) throws IOException {
-        this.socket = socket;
-        entrada = new DataInputStream(socket.getInputStream());
-        salida = new DataOutputStream(socket.getOutputStream());
-    }
-
-    public static ConexionServidor conectar() throws IOException {
-        String host = System.getenv().getOrDefault("RESTAURANTE_AVISOS_HOST", "127.0.0.1");
-        Socket socket = new Socket();
+public class ConexionServidor {
+    static Socket socket;
+    static DataInputStream entrada;
+    static DataOutputStream salida;
+    
+    public static boolean conectar() {
         try {
-            socket.connect(new InetSocketAddress(host, puerto()), 1500);
-            return new ConexionServidor(socket);
-        } catch (IOException | IllegalArgumentException error) {
-            try {
-                socket.close();
-            } catch (IOException cierre) {
-                error.addSuppressed(cierre);
-            }
-            throw error;
+            socket = new Socket("127.0.0.1", 5000);
+            entrada = new DataInputStream(socket.getInputStream());
+            salida = new DataOutputStream(socket.getOutputStream());
+            return true;
+        } catch (IOException e) {
+            System.out.println("No se pudo conectar con el servidor");
+            return false;
         }
     }
-
-    static int puerto() {
-        return Integer.parseInt(System.getenv().getOrDefault("RESTAURANTE_AVISOS_PUERTO", "5000"));
+    
+    public static void enviar(String mensaje) {
+        try {
+            if (salida != null) {
+                salida.writeUTF(mensaje);
+            }
+        } catch (IOException e) {
+            System.out.println("No se pudo enviar el mensaje");
+        }
     }
-
-    public void enviar(AvisoPedido aviso) throws IOException {
-        salida.writeUTF(aviso.name());
+    
+    public static String recibir() {
+        try {
+            return entrada.readUTF();
+        } catch (IOException e) {
+            System.out.println("Se perdió la conexión con el servidor");
+            return null;
+        }
     }
-
-    public AvisoPedido recibir() throws IOException {
-        return AvisoPedido.valueOf(entrada.readUTF());
-    }
-
-    @Override
-    public void close() throws IOException {
-        socket.close();
+    
+     public static void desconectar() {
+        try {
+            if (socket != null) {
+                socket.close();
+            }
+        } catch (IOException e) {
+            System.out.println("Error al desconectar");
+        }
     }
 }
+
+
