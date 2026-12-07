@@ -15,6 +15,9 @@ public class ConsultasMesa {
     // Registrar
     public boolean registrarMesa(Mesa m) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "INSERT INTO mesa (numero_mesa, capacidad, estado) VALUES (?, ?, ?)";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -34,6 +37,9 @@ public class ConsultasMesa {
     // Modificar
     public boolean modificarMesa(Mesa m) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "UPDATE mesa SET capacidad = ?, estado = ? WHERE numero_mesa = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -52,6 +58,9 @@ public class ConsultasMesa {
     // Eliminar
     public boolean eliminarMesa(Mesa m) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "DELETE FROM mesa WHERE numero_mesa = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -68,6 +77,9 @@ public class ConsultasMesa {
     // Buscar
     public boolean buscarMesa(Mesa m) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "SELECT * FROM mesa WHERE numero_mesa = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -91,6 +103,9 @@ public class ConsultasMesa {
     public List<Mesa> listarMesas() {
         List<Mesa> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return lista;
+        }
         String sql = "SELECT * FROM mesa ORDER BY numero_mesa";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -100,7 +115,7 @@ public class ConsultasMesa {
                         EstadoMesa.valueOf(rs.getString("estado"))));
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudo cargar la lista de mesas.", e);
+            System.err.println(e);
         } finally {
             cerrar(con);
         }

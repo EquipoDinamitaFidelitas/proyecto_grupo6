@@ -14,6 +14,9 @@ public class ConsultasPromocion {
     // Registrar
     public boolean registrarPromocion(Promocion p) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "INSERT INTO promocion (nombre, porcentaje_descuento, activa) VALUES (?, ?, ?)";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -33,6 +36,9 @@ public class ConsultasPromocion {
     // Modificar
     public boolean modificarPromocion(Promocion p) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "UPDATE promocion SET nombre = ?, porcentaje_descuento = ?, activa = ? WHERE id_promocion = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -52,6 +58,9 @@ public class ConsultasPromocion {
     // Eliminar
     public boolean eliminarPromocion(Promocion p) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "DELETE FROM promocion WHERE id_promocion = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -68,6 +77,9 @@ public class ConsultasPromocion {
     // Buscar
     public boolean buscarPromocion(Promocion p) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "SELECT * FROM promocion WHERE id_promocion = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -92,6 +104,9 @@ public class ConsultasPromocion {
     public List<Promocion> listarPromociones() {
         List<Promocion> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return lista;
+        }
         String sql = "SELECT * FROM promocion ORDER BY nombre";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -101,7 +116,7 @@ public class ConsultasPromocion {
                         rs.getDouble("porcentaje_descuento"), rs.getBoolean("activa")));
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudo cargar la lista de promociones.", e);
+            System.err.println(e);
         } finally {
             cerrar(con);
         }
@@ -112,6 +127,9 @@ public class ConsultasPromocion {
     public List<Promocion> listarPromocionesActivas() {
         List<Promocion> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return lista;
+        }
         String sql = "SELECT * FROM promocion WHERE activa = 1 ORDER BY nombre";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -121,7 +139,7 @@ public class ConsultasPromocion {
                         rs.getDouble("porcentaje_descuento"), rs.getBoolean("activa")));
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudieron cargar las promociones activas.", e);
+            System.err.println(e);
         } finally {
             cerrar(con);
         }

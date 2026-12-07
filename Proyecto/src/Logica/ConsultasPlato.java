@@ -8,7 +8,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,35 +15,34 @@ public class ConsultasPlato {
 
     // Registrar
     public boolean registrarPlato(Plato p) {
-        try (Connection con = BaseDatos.conectar()) {
-            p.setIdPlato(registrarPlato(con, p));
-            return true;
-        } catch (SQLException e) {
-            System.err.println(e);
+        Connection con = BaseDatos.conectar();
+        if (con == null) {
             return false;
         }
-    }
-
-    int registrarPlato(Connection con, Plato p) throws SQLException {
         String sql = "INSERT INTO plato (id_categoria, nombre, precio, disponible) VALUES (?, ?, ?, ?)";
-        try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try {
+            PreparedStatement ps = con.prepareStatement(sql);
             ps.setInt(1, p.getCategoria().getId());
             ps.setString(2, p.getNombre());
             ps.setDouble(3, p.getPrecio());
             ps.setBoolean(4, p.isDisponible());
-            ps.executeUpdate();
-            try (ResultSet ids = ps.getGeneratedKeys()) {
-                if (!ids.next()) {
-                    throw new SQLException("No se obtuvo el identificador del plato.");
-                }
-                return ids.getInt(1);
-            }
+            ps.execute();
+            p.setIdPlato(ultimoId(con));
+            return true;
+        } catch (SQLException e) {
+            System.err.println(e);
+            return false;
+        } finally {
+            cerrar(con);
         }
     }
 
     // Modificar
     public boolean modificarPlato(Plato p) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "UPDATE plato SET id_categoria = ?, nombre = ?, precio = ?, disponible = ? WHERE id_plato = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -65,6 +63,9 @@ public class ConsultasPlato {
     // Eliminar
     public boolean eliminarPlato(Plato p) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "DELETE FROM plato WHERE id_plato = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -81,6 +82,9 @@ public class ConsultasPlato {
     // Buscar
     public boolean buscarPlato(Plato p) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "SELECT p.*, c.nombre AS categoria FROM plato p "
                 + "JOIN categoria c ON p.id_categoria = c.id_categoria WHERE p.id_plato = ?";
         try {
@@ -107,6 +111,9 @@ public class ConsultasPlato {
     public List<Plato> listarPlatos() {
         List<Plato> lista = new ArrayList<>();
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return lista;
+        }
         String sql = "SELECT p.*, c.nombre AS categoria FROM plato p "
                 + "JOIN categoria c ON p.id_categoria = c.id_categoria ORDER BY p.nombre";
         try {
@@ -118,7 +125,7 @@ public class ConsultasPlato {
                         rs.getDouble("precio"), cat, rs.getBoolean("disponible")));
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudo cargar el menú.", e);
+            System.err.println(e);
         } finally {
             cerrar(con);
         }
@@ -129,28 +136,32 @@ public class ConsultasPlato {
 
     // Agregar ingrediente
     public boolean agregarIngrediente(Plato p, Ingrediente i, double cantidadPorPlato) {
-        try (Connection con = BaseDatos.conectar()) {
-            agregarIngrediente(con, p.getIdPlato(), i.getIdIngrediente(), cantidadPorPlato);
+        Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
+        String sql = "INSERT INTO plato_ingrediente (id_plato, id_ingrediente, cantidad_por_plato) VALUES (?, ?, ?)";
+        try {
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setInt(1, p.getIdPlato());
+            ps.setInt(2, i.getIdIngrediente());
+            ps.setDouble(3, cantidadPorPlato);
+            ps.execute();
             return true;
         } catch (SQLException e) {
             System.err.println(e);
             return false;
-        }
-    }
-
-    void agregarIngrediente(Connection con, int plato, int ingrediente, double cantidad) throws SQLException {
-        String sql = "INSERT INTO plato_ingrediente (id_plato, id_ingrediente, cantidad_por_plato) VALUES (?, ?, ?)";
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, plato);
-            ps.setInt(2, ingrediente);
-            ps.setDouble(3, cantidad);
-            ps.executeUpdate();
+        } finally {
+            cerrar(con);
         }
     }
 
     // Quitar ingrediente
     public boolean quitarIngrediente(Plato p, Ingrediente i) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "DELETE FROM plato_ingrediente WHERE id_plato = ? AND id_ingrediente = ?";
         try {
             PreparedStatement ps = con.prepareStatement(sql);
@@ -168,6 +179,9 @@ public class ConsultasPlato {
     // Buscar receta
     public boolean buscarReceta(Plato p) {
         Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
         String sql = "SELECT i.*, pi.cantidad_por_plato FROM plato_ingrediente pi "
                 + "JOIN ingrediente i ON pi.id_ingrediente = i.id_ingrediente WHERE pi.id_plato = ?";
         try {
@@ -190,6 +204,19 @@ public class ConsultasPlato {
     }
 
     //AUXILIARES------------------------------------------------------------------
+
+    // Último id
+    private int ultimoId(Connection con) throws SQLException {
+        PreparedStatement ps = con.prepareStatement("SELECT id_plato FROM plato");
+        ResultSet rs = ps.executeQuery();
+        int mayor = 0;
+        while (rs.next()) {
+            if (rs.getInt("id_plato") > mayor) {
+                mayor = rs.getInt("id_plato");
+            }
+        }
+        return mayor;
+    }
 
     // Cerrar
     private void cerrar(Connection con) {

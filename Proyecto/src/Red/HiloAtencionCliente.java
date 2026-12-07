@@ -1,3 +1,4 @@
+
 package Red;
 
 import java.io.DataInputStream;
@@ -5,51 +6,67 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 import java.net.Socket;
 
-public final class HiloAtencionCliente extends Thread {
-
-    private final Socket socket;
-    private final DataInputStream entrada;
-    private final DataOutputStream salida;
-
-    public HiloAtencionCliente(Socket socket) throws IOException {
-        this.socket = socket;
-        entrada = new DataInputStream(socket.getInputStream());
-        salida = new DataOutputStream(socket.getOutputStream());
+public class HiloAtencionCliente extends Thread {
+    
+    private Socket socketCliente;
+    private DataOutputStream salida;
+    
+    public HiloAtencionCliente(Socket socketCliente) {
+        this.socketCliente = socketCliente;
     }
-
-    private synchronized void enviar(AvisoPedido aviso) {
+    
+    //Enviar a este cliente
+    public void enviar(String mensaje) {
         try {
-            salida.writeUTF(aviso.name());
-        } catch (IOException error) {
-            cerrar();
+            if (salida != null) {
+                salida.writeUTF(mensaje);
+            }
+        } catch (IOException e) {
+            System.out.println("No se pudo enviar el mensaje a un cliente");
         }
     }
-
+    
     @Override
     public void run() {
-        ServidorRestaurante.clientes.add(this);
         try {
-            while (!socket.isClosed()) {
-                AvisoPedido aviso = AvisoPedido.valueOf(entrada.readUTF());
-                for (HiloAtencionCliente cliente : ServidorRestaurante.clientes) {
-                    if (cliente != this) {
-                        cliente.enviar(aviso);
-                    }
-                }
+            DataInputStream entrada = new DataInputStream(socketCliente.getInputStream());
+            salida = new DataOutputStream(socketCliente.getOutputStream());
+            while (true) {
+                String mensaje = entrada.readUTF();
+                System.out.println("Mensaje recibido: " + mensaje);
+                avisarATodos(mensaje);
             }
-        } catch (IOException | IllegalArgumentException error) {
-            // Una desconexión o un aviso desconocido terminan solamente esta conexión.
+        } catch (IOException e) {
+            System.out.println("Cliente desconactado.");
         } finally {
-            ServidorRestaurante.clientes.remove(this);
-            cerrar();
+            quitarDeLaLista();
+            try {
+                socketCliente.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
     }
-
-    private void cerrar() {
+    
+    private void avisarATodos(String mensaje) {
         try {
-            socket.close();
-        } catch (IOException error) {
-            System.err.println("No se pudo cerrar la conexión de avisos.");
+            ServidorRestaurante.semaforo.acquire();
+            for (HiloAtencionCliente cliente: ServidorRestaurante.clientes) {
+                cliente.enviar(mensaje);
+            }
+        } catch (InterruptedException e) {
+            System.out.println("El hilo se ha interrumpido");
         }
+        ServidorRestaurante.semaforo.release();
     }
+    
+    private void quitarDeLaLista() {
+        try {
+            ServidorRestaurante.semaforo.acquire();
+            ServidorRestaurante.clientes.remove(this);
+        } catch (InterruptedException e) {
+            System.out.println("El hilo se ha interrumpido");
+        }
+        ServidorRestaurante.semaforo.release();
+    }    
 }
