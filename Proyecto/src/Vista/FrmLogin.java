@@ -1,22 +1,43 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+
 package Vista;
 
-/**
- *
- * @author clari
- */
+
+import Logica.ConsultasPersonal;
+import Modelo.Usuario;
+import Red.ConexionServidor;
+import javax.swing.JOptionPane;
+
+
 public class FrmLogin extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmLogin.class.getName());
+    private ConsultasPersonal consultasPersonal = new ConsultasPersonal();
 
     /**
      * Creates new form FrmLogin
      */
     public FrmLogin() {
         initComponents();
+    }
+    
+    private void ingresar(){
+        String usuario = txtUsuario.getText();
+        String contrasena = pwdContrasena.getText();
+        if (usuario.isEmpty() || contrasena.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Ingrese usuario y/o contraseña", "Campos en blanco.", JOptionPane.WARNING_MESSAGE);
+        } else {
+            Usuario u = new Usuario(0, "", usuario, contrasena, null, false);
+            if (consultasPersonal.login(u)) {
+                if(!ConexionServidor.conectar()) {
+                    JOptionPane.showMessageDialog(this, "No hay conexion con el Servidor", "No hay conexion", JOptionPane.ERROR_MESSAGE);
+                }
+                new FrmMenuPrincipal(u).setVisible(true);
+                dispose();
+            } else {
+                JOptionPane.showMessageDialog(null, "Usuario o contrasena incorrectos", "Error", JOptionPane.ERROR_MESSAGE);
+                pwdContrasena.setText("");
+            }
+        }
     }
 
     /**
@@ -28,21 +49,120 @@ public class FrmLogin extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        lblContrasena = new javax.swing.JLabel();
+        lblUsuario = new javax.swing.JLabel();
+        lblInicioSesion = new javax.swing.JLabel();
+        txtUsuario = new javax.swing.JTextField();
+        btnIngresar = new javax.swing.JButton();
+        btnSalir = new javax.swing.JButton();
+        pwdContrasena = new javax.swing.JPasswordField();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Inicio de Sesión");
+        setBackground(new java.awt.Color(245, 237, 227));
+        setResizable(false);
+
+        jPanel1.setBackground(new java.awt.Color(61, 43, 34));
+
+        lblContrasena.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        lblContrasena.setForeground(new java.awt.Color(243, 231, 218));
+        lblContrasena.setText("Contraseña");
+
+        lblUsuario.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        lblUsuario.setForeground(new java.awt.Color(243, 231, 218));
+        lblUsuario.setText("Usuario");
+
+        lblInicioSesion.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
+        lblInicioSesion.setForeground(new java.awt.Color(255, 179, 71));
+        lblInicioSesion.setText("Inicio de Sesión");
+
+        txtUsuario.setBackground(new java.awt.Color(255, 248, 239));
+        txtUsuario.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        txtUsuario.setForeground(new java.awt.Color(42, 29, 23));
+
+        btnIngresar.setBackground(new java.awt.Color(255, 122, 47));
+        btnIngresar.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        btnIngresar.setForeground(new java.awt.Color(42, 29, 23));
+        btnIngresar.setText("Ingresar");
+        btnIngresar.addActionListener(this::btnIngresarActionPerformed);
+
+        btnSalir.setBackground(new java.awt.Color(229, 56, 59));
+        btnSalir.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        btnSalir.setForeground(new java.awt.Color(255, 255, 255));
+        btnSalir.setText("Salir");
+        btnSalir.addActionListener(this::btnSalirActionPerformed);
+
+        pwdContrasena.setBackground(new java.awt.Color(255, 248, 239));
+        pwdContrasena.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        pwdContrasena.setForeground(new java.awt.Color(42, 29, 23));
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(60, 60, 60)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lblContrasena)
+                            .addComponent(lblUsuario))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(txtUsuario)
+                            .addComponent(pwdContrasena, javax.swing.GroupLayout.DEFAULT_SIZE, 282, Short.MAX_VALUE)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(190, 190, 190)
+                        .addComponent(lblInicioSesion))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(245, 245, 245)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btnIngresar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnSalir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addContainerGap(150, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(29, 29, 29)
+                .addComponent(lblInicioSesion)
+                .addGap(72, 72, 72)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblUsuario)
+                    .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblContrasena)
+                    .addComponent(pwdContrasena, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(btnIngresar)
+                .addGap(18, 18, 18)
+                .addComponent(btnSalir)
+                .addContainerGap(11, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresarActionPerformed
+        ingresar();
+    }//GEN-LAST:event_btnIngresarActionPerformed
+
+    private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_btnSalirActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +190,13 @@ public class FrmLogin extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnIngresar;
+    private javax.swing.JButton btnSalir;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel lblContrasena;
+    private javax.swing.JLabel lblInicioSesion;
+    private javax.swing.JLabel lblUsuario;
+    private javax.swing.JPasswordField pwdContrasena;
+    private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables
 }
