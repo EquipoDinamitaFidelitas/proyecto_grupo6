@@ -1,7 +1,10 @@
 
 package Vista;
 
-import Modelo.Usuario;  
+import Modelo.Rol;
+import Modelo.Usuario;
+import Red.ConexionServidor;
+import javax.swing.JOptionPane;
 
 public class FrmMenuPrincipal extends javax.swing.JFrame {
 
@@ -20,6 +23,23 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
     public FrmMenuPrincipal(Usuario usuario) {
         initComponents();
         this.usuario = usuario;
+        lblBienvenida.setText("Bienvenid@, " + usuario.getNombreCompleto() + " (" + usuario.getRol() + ")");
+        aplicarPermisos();
+        
+    }
+    
+    private void aplicarPermisos() {
+        boolean admin = usuario.getRol() == Rol.ADMINISTRADOR;
+        btnMesas.setEnabled(admin);
+        btnCategorias.setEnabled(admin);
+        btnPlatos.setEnabled(admin);
+        btnInventario.setEnabled(admin);
+        btnPersonal.setEnabled(admin);
+        btnPromociones.setEnabled(admin);
+        btnReportes.setEnabled(admin);
+        btnMesero.setEnabled(usuario.getRol() == Rol.MESERO);
+        btnCocina.setEnabled(usuario.getRol() == Rol.COCINERO);
+        btnCaja.setEnabled(usuario.getRol() == Rol.CAJERO);
     }
     
 
@@ -32,21 +52,285 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        lblBienvenida = new javax.swing.JLabel();
+        jToolBar1 = new javax.swing.JToolBar();
+        jToolBar2 = new javax.swing.JToolBar();
+        btnMesas = new javax.swing.JButton();
+        btnCategorias = new javax.swing.JButton();
+        btnPlatos = new javax.swing.JButton();
+        btnInventario = new javax.swing.JButton();
+        btnPersonal = new javax.swing.JButton();
+        btnPromociones = new javax.swing.JButton();
+        btnReportes = new javax.swing.JButton();
+        jToolBar3 = new javax.swing.JToolBar();
+        jToolBar4 = new javax.swing.JToolBar();
+        filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(32767, 32767));
+        btnMesero = new javax.swing.JButton();
+        btnCocina = new javax.swing.JButton();
+        btnCaja = new javax.swing.JButton();
+        filler2 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(32767, 32767));
+        btnCerrarSesion = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Menu Principal");
+        setResizable(false);
+
+        jPanel1.setBackground(new java.awt.Color(42, 29, 23));
+
+        lblBienvenida.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        lblBienvenida.setForeground(new java.awt.Color(255, 179, 71));
+        lblBienvenida.setText("Bienvenid@ ");
+
+        jToolBar1.setBackground(new java.awt.Color(61, 43, 34));
+        jToolBar1.setRollover(true);
+
+        jToolBar2.setRollover(true);
+        jToolBar1.add(jToolBar2);
+
+        btnMesas.setBackground(new java.awt.Color(255, 201, 113));
+        btnMesas.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnMesas.setForeground(new java.awt.Color(42, 29, 23));
+        btnMesas.setText("Mesas");
+        btnMesas.setFocusable(false);
+        btnMesas.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnMesas.setMaximumSize(new java.awt.Dimension(150, 50));
+        btnMesas.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnMesas.addActionListener(this::btnMesasActionPerformed);
+        jToolBar1.add(btnMesas);
+
+        btnCategorias.setBackground(new java.awt.Color(255, 201, 113));
+        btnCategorias.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnCategorias.setForeground(new java.awt.Color(42, 29, 23));
+        btnCategorias.setText("Categorias de Platos");
+        btnCategorias.setFocusable(false);
+        btnCategorias.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnCategorias.setMaximumSize(new java.awt.Dimension(150, 50));
+        btnCategorias.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnCategorias.addActionListener(this::btnCategoriasActionPerformed);
+        jToolBar1.add(btnCategorias);
+
+        btnPlatos.setBackground(new java.awt.Color(255, 201, 113));
+        btnPlatos.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnPlatos.setForeground(new java.awt.Color(42, 29, 23));
+        btnPlatos.setText("Platos");
+        btnPlatos.setFocusable(false);
+        btnPlatos.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnPlatos.setMaximumSize(new java.awt.Dimension(150, 50));
+        btnPlatos.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnPlatos.addActionListener(this::btnPlatosActionPerformed);
+        jToolBar1.add(btnPlatos);
+
+        btnInventario.setBackground(new java.awt.Color(255, 201, 113));
+        btnInventario.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnInventario.setForeground(new java.awt.Color(42, 29, 23));
+        btnInventario.setText("Inventario");
+        btnInventario.setFocusable(false);
+        btnInventario.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnInventario.setMaximumSize(new java.awt.Dimension(150, 50));
+        btnInventario.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnInventario.addActionListener(this::btnInventarioActionPerformed);
+        jToolBar1.add(btnInventario);
+
+        btnPersonal.setBackground(new java.awt.Color(255, 201, 113));
+        btnPersonal.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnPersonal.setForeground(new java.awt.Color(42, 29, 23));
+        btnPersonal.setText("Personal");
+        btnPersonal.setFocusable(false);
+        btnPersonal.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnPersonal.setMaximumSize(new java.awt.Dimension(150, 50));
+        btnPersonal.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnPersonal.addActionListener(this::btnPersonalActionPerformed);
+        jToolBar1.add(btnPersonal);
+
+        btnPromociones.setBackground(new java.awt.Color(255, 201, 113));
+        btnPromociones.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnPromociones.setForeground(new java.awt.Color(42, 29, 23));
+        btnPromociones.setText("Promociones");
+        btnPromociones.setFocusable(false);
+        btnPromociones.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnPromociones.setMaximumSize(new java.awt.Dimension(150, 50));
+        btnPromociones.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnPromociones.addActionListener(this::btnPromocionesActionPerformed);
+        jToolBar1.add(btnPromociones);
+
+        btnReportes.setBackground(new java.awt.Color(255, 201, 113));
+        btnReportes.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnReportes.setForeground(new java.awt.Color(42, 29, 23));
+        btnReportes.setText("Reportes");
+        btnReportes.setFocusable(false);
+        btnReportes.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnReportes.setMaximumSize(new java.awt.Dimension(150, 50));
+        btnReportes.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnReportes.addActionListener(this::btnReportesActionPerformed);
+        jToolBar1.add(btnReportes);
+
+        jToolBar3.setBackground(new java.awt.Color(61, 43, 34));
+        jToolBar3.setRollover(true);
+
+        jToolBar4.setRollover(true);
+        jToolBar3.add(jToolBar4);
+        jToolBar3.add(filler1);
+
+        btnMesero.setBackground(new java.awt.Color(255, 122, 47));
+        btnMesero.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        btnMesero.setForeground(new java.awt.Color(42, 29, 23));
+        btnMesero.setText("Meseros");
+        btnMesero.setFocusable(false);
+        btnMesero.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnMesero.setMaximumSize(new java.awt.Dimension(150, 50));
+        btnMesero.setMinimumSize(new java.awt.Dimension(150, 50));
+        btnMesero.setPreferredSize(new java.awt.Dimension(150, 50));
+        btnMesero.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnMesero.addActionListener(this::btnMeseroActionPerformed);
+        jToolBar3.add(btnMesero);
+
+        btnCocina.setBackground(new java.awt.Color(255, 122, 47));
+        btnCocina.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        btnCocina.setForeground(new java.awt.Color(42, 29, 23));
+        btnCocina.setText("Cocina");
+        btnCocina.setFocusable(false);
+        btnCocina.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnCocina.setMaximumSize(new java.awt.Dimension(150, 50));
+        btnCocina.setMinimumSize(new java.awt.Dimension(150, 50));
+        btnCocina.setPreferredSize(new java.awt.Dimension(150, 50));
+        btnCocina.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnCocina.addActionListener(this::btnCocinaActionPerformed);
+        jToolBar3.add(btnCocina);
+
+        btnCaja.setBackground(new java.awt.Color(255, 122, 47));
+        btnCaja.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        btnCaja.setForeground(new java.awt.Color(42, 29, 23));
+        btnCaja.setText("Caja");
+        btnCaja.setFocusable(false);
+        btnCaja.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnCaja.setMaximumSize(new java.awt.Dimension(150, 50));
+        btnCaja.setMinimumSize(new java.awt.Dimension(150, 50));
+        btnCaja.setPreferredSize(new java.awt.Dimension(150, 50));
+        btnCaja.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnCaja.addActionListener(this::btnCajaActionPerformed);
+        jToolBar3.add(btnCaja);
+        jToolBar3.add(filler2);
+
+        btnCerrarSesion.setBackground(new java.awt.Color(229, 56, 59));
+        btnCerrarSesion.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnCerrarSesion.setForeground(new java.awt.Color(255, 255, 255));
+        btnCerrarSesion.setText("Cerrar Sesión");
+        btnCerrarSesion.setPreferredSize(new java.awt.Dimension(150, 50));
+        btnCerrarSesion.addActionListener(this::btnCerrarSesionActionPerformed);
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 248, 239));
+        jLabel1.setText("Administrativo");
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 248, 239));
+        jLabel2.setText("Colaboradores");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jToolBar3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jToolBar1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(lblBienvenida, javax.swing.GroupLayout.PREFERRED_SIZE, 604, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 119, Short.MAX_VALUE)
+                        .addComponent(btnCerrarSesion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(23, 23, 23))))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addComponent(jLabel2)
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblBienvenida, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCerrarSesion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 65, Short.MAX_VALUE)
+                .addComponent(jLabel1)
+                .addGap(18, 18, 18)
+                .addComponent(jToolBar1, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(51, 51, 51)
+                .addComponent(jLabel2)
+                .addGap(18, 18, 18)
+                .addComponent(jToolBar3, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(79, 79, 79))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnMesasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMesasActionPerformed
+        new FrmMesas().setVisible(true);
+    }//GEN-LAST:event_btnMesasActionPerformed
+
+    private void btnCategoriasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCategoriasActionPerformed
+        new FrmCategorias().setVisible(true);
+    }//GEN-LAST:event_btnCategoriasActionPerformed
+
+    private void btnPlatosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPlatosActionPerformed
+        new FrmPlatos().setVisible(true);
+    }//GEN-LAST:event_btnPlatosActionPerformed
+
+    private void btnInventarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventarioActionPerformed
+        new FrmInventario().setVisible(true);
+    }//GEN-LAST:event_btnInventarioActionPerformed
+
+    private void btnPersonalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPersonalActionPerformed
+        new FrmPersonal().setVisible(true);
+    }//GEN-LAST:event_btnPersonalActionPerformed
+
+    private void btnPromocionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPromocionesActionPerformed
+        new FrmPromociones().setVisible(true);
+    }//GEN-LAST:event_btnPromocionesActionPerformed
+
+    private void btnReportesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportesActionPerformed
+        new FrmReportes().setVisible(true);
+    }//GEN-LAST:event_btnReportesActionPerformed
+
+    private void btnMeseroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMeseroActionPerformed
+        new FrmPedidos().setVisible(true);
+    }//GEN-LAST:event_btnMeseroActionPerformed
+
+    private void btnCocinaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCocinaActionPerformed
+        new FrmCocina().setVisible(true);
+    }//GEN-LAST:event_btnCocinaActionPerformed
+
+    private void btnCajaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCajaActionPerformed
+        new FrmCaja().setVisible(true);
+    }//GEN-LAST:event_btnCajaActionPerformed
+
+    private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
+        int respuesta = JOptionPane.showConfirmDialog(this, "¿Desea cerrar sesión?", "Cerrar Sesión", JOptionPane.OK_CANCEL_OPTION);
+        if (respuesta == JOptionPane.OK_OPTION) {
+            ConexionServidor.desconectar();
+            new FrmLogin().setVisible(true);
+            dispose();
+        }
+    }//GEN-LAST:event_btnCerrarSesionActionPerformed
 
     /**
      * @param args the command line arguments
@@ -74,5 +358,26 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCaja;
+    private javax.swing.JButton btnCategorias;
+    private javax.swing.JButton btnCerrarSesion;
+    private javax.swing.JButton btnCocina;
+    private javax.swing.JButton btnInventario;
+    private javax.swing.JButton btnMesas;
+    private javax.swing.JButton btnMesero;
+    private javax.swing.JButton btnPersonal;
+    private javax.swing.JButton btnPlatos;
+    private javax.swing.JButton btnPromociones;
+    private javax.swing.JButton btnReportes;
+    private javax.swing.Box.Filler filler1;
+    private javax.swing.Box.Filler filler2;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JToolBar jToolBar1;
+    private javax.swing.JToolBar jToolBar2;
+    private javax.swing.JToolBar jToolBar3;
+    private javax.swing.JToolBar jToolBar4;
+    private javax.swing.JLabel lblBienvenida;
     // End of variables declaration//GEN-END:variables
 }
