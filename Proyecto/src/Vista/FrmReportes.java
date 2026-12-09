@@ -74,23 +74,26 @@ public class FrmReportes extends javax.swing.JFrame {
         setTitle("Menu de Reportes");
         setResizable(false);
 
-        jPanel1.setBackground(new java.awt.Color(43, 30, 25));
+        jPanel1.setBackground(new java.awt.Color(250, 246, 240));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(217, 160, 102));
+        jLabel1.setForeground(new java.awt.Color(91, 107, 58));
         jLabel1.setText("Reportes");
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(43, 37, 34));
         jLabel2.setText("Fecha (AAAA-MM-DD):");
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(43, 37, 34));
         jLabel3.setText("Ventas del día: ");
 
         lblTotal.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        lblTotal.setForeground(new java.awt.Color(43, 37, 34));
         lblTotal.setText("₡0");
 
-        tblPlatos.setBackground(new java.awt.Color(61, 43, 34));
-        tblPlatos.setForeground(new java.awt.Color(255, 179, 71));
+        tblPlatos.setBackground(new java.awt.Color(255, 255, 255));
+        tblPlatos.setForeground(new java.awt.Color(43, 37, 34));
         tblPlatos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null},
@@ -110,13 +113,13 @@ public class FrmReportes extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        tblPlatos.setGridColor(new java.awt.Color(255, 179, 71));
-        tblPlatos.setSelectionBackground(new java.awt.Color(255, 201, 113));
-        tblPlatos.setSelectionForeground(new java.awt.Color(42, 29, 23));
+        tblPlatos.setGridColor(new java.awt.Color(110, 98, 90));
+        tblPlatos.setSelectionBackground(new java.awt.Color(91, 107, 58));
+        tblPlatos.setSelectionForeground(new java.awt.Color(43, 37, 34));
         jScrollPane1.setViewportView(tblPlatos);
 
-        tblVentas.setBackground(new java.awt.Color(61, 43, 34));
-        tblVentas.setForeground(new java.awt.Color(255, 179, 71));
+        tblVentas.setBackground(new java.awt.Color(255, 255, 255));
+        tblVentas.setForeground(new java.awt.Color(43, 37, 34));
         tblVentas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -136,22 +139,23 @@ public class FrmReportes extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        tblVentas.setGridColor(new java.awt.Color(255, 179, 71));
-        tblVentas.setSelectionBackground(new java.awt.Color(255, 201, 113));
-        tblVentas.setSelectionForeground(new java.awt.Color(42, 29, 23));
+        tblVentas.setGridColor(new java.awt.Color(110, 98, 90));
+        tblVentas.setSelectionBackground(new java.awt.Color(91, 107, 58));
+        tblVentas.setSelectionForeground(new java.awt.Color(43, 37, 34));
         jScrollPane2.setViewportView(tblVentas);
 
-        txtFecha.setBackground(new java.awt.Color(255, 248, 239));
+        txtFecha.setBackground(new java.awt.Color(255, 255, 255));
         txtFecha.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         txtFecha.setForeground(new java.awt.Color(42, 29, 23));
+        txtFecha.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
 
-        jToolBar1.setBackground(new java.awt.Color(43, 30, 25));
+        jToolBar1.setBackground(new java.awt.Color(250, 246, 240));
         jToolBar1.setRollover(true);
         jToolBar1.add(filler2);
 
-        btnPlatos.setBackground(new java.awt.Color(255, 122, 47));
+        btnPlatos.setBackground(new java.awt.Color(192, 83, 47));
         btnPlatos.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        btnPlatos.setForeground(new java.awt.Color(42, 29, 23));
+        btnPlatos.setForeground(new java.awt.Color(255, 255, 255));
         btnPlatos.setText("Platos Vendidos");
         btnPlatos.setFocusable(false);
         btnPlatos.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -162,9 +166,9 @@ public class FrmReportes extends javax.swing.JFrame {
         jToolBar1.add(btnPlatos);
         jToolBar1.add(filler3);
 
-        btnVentas.setBackground(new java.awt.Color(255, 122, 47));
+        btnVentas.setBackground(new java.awt.Color(192, 83, 47));
         btnVentas.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        btnVentas.setForeground(new java.awt.Color(42, 29, 23));
+        btnVentas.setForeground(new java.awt.Color(255, 255, 255));
         btnVentas.setText("Ventas del Día");
         btnVentas.setFocusable(false);
         btnVentas.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
