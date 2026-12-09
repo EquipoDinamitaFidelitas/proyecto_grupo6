@@ -12,6 +12,8 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMenuPrincipal.class.getName());
     private Usuario usuario;
+    
+    
 
     /**
      * Creates new form FrmMenuPrincipal
@@ -284,50 +286,73 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnMesasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMesasActionPerformed
-        new FrmMesas().setVisible(true);
+        FrmMesas mes = new FrmMesas();
+        mes.setLocationRelativeTo(null);
+        mes.setVisible(rootPaneCheckingEnabled);
+        
     }//GEN-LAST:event_btnMesasActionPerformed
 
     private void btnCategoriasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCategoriasActionPerformed
-        new FrmCategorias().setVisible(true);
+        FrmCategorias cat = new FrmCategorias();
+        cat.setLocationRelativeTo(null);
+        cat.setVisible(true);
     }//GEN-LAST:event_btnCategoriasActionPerformed
 
     private void btnPlatosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPlatosActionPerformed
-        new FrmPlatos().setVisible(true);
+        FrmPlatos pla = new FrmPlatos();
+        pla.setLocationRelativeTo(null);
+        pla.setVisible(true);
     }//GEN-LAST:event_btnPlatosActionPerformed
 
     private void btnInventarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventarioActionPerformed
-        new FrmInventario().setVisible(true);
+        FrmInventario inv = new FrmInventario();
+        inv.setLocationRelativeTo(null);
+        inv.setVisible(true);
     }//GEN-LAST:event_btnInventarioActionPerformed
 
     private void btnPersonalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPersonalActionPerformed
-        new FrmPersonal().setVisible(true);
+        FrmPersonal per = new FrmPersonal();
+        per.setLocationRelativeTo(null);
+        per.setVisible(true);
     }//GEN-LAST:event_btnPersonalActionPerformed
 
     private void btnPromocionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPromocionesActionPerformed
-        new FrmPromociones().setVisible(true);
+        FrmPromociones pro = new FrmPromociones();
+        pro.setLocationRelativeTo(null);
+        pro.setVisible(true);
     }//GEN-LAST:event_btnPromocionesActionPerformed
 
     private void btnReportesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportesActionPerformed
-        new FrmReportes().setVisible(true);
+        FrmReportes rep = new FrmReportes();
+        rep.setLocationRelativeTo(null);
+        rep.setVisible(true);
     }//GEN-LAST:event_btnReportesActionPerformed
 
     private void btnMeseroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMeseroActionPerformed
-        new FrmPedidos().setVisible(true);
+        FrmPedidos ped = new FrmPedidos(usuario);
+        ped.setLocationRelativeTo(null);
+        ped.setVisible(true);
     }//GEN-LAST:event_btnMeseroActionPerformed
 
     private void btnCocinaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCocinaActionPerformed
-        new FrmCocina().setVisible(true);
+        FrmCocina coc = new FrmCocina();
+        coc.setLocationRelativeTo(null);
+        coc.setVisible(true);
     }//GEN-LAST:event_btnCocinaActionPerformed
 
     private void btnCajaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCajaActionPerformed
-        new FrmCaja().setVisible(true);
+        FrmCaja caj = new FrmCaja();
+        caj.setLocationRelativeTo(caj);
+        caj.setVisible(true);
     }//GEN-LAST:event_btnCajaActionPerformed
 
     private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
         int respuesta = JOptionPane.showConfirmDialog(this, "¿Desea cerrar sesión?", "Cerrar Sesión", JOptionPane.OK_CANCEL_OPTION);
         if (respuesta == JOptionPane.OK_OPTION) {
             ConexionServidor.desconectar();
-            new FrmLogin().setVisible(true);
+            FrmLogin log = new FrmLogin();
+            log.setLocationRelativeTo(null);
+            log.setVisible(true);
             dispose();
         }
     }//GEN-LAST:event_btnCerrarSesionActionPerformed

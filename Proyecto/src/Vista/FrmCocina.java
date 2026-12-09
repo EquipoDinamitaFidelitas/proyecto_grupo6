@@ -41,13 +41,15 @@ public class FrmCocina extends javax.swing.JFrame {
     }
 
     private void iniciarEscucha() {
-        Thread hiloEscucha = new Thread(() -> {
-            String mensaje = ConexionServidor.recibir();
-            while (mensaje != null) {
-                if (mensaje.equals("NUEVO_PEDIDO") || mensaje.equals("PEDIDO_CANCELADO")) {
-                    cargarPedidos();
+        Thread hiloEscucha = new Thread(new Runnable() {
+            public void run() {
+                String mensaje = ConexionServidor.recibir();
+                while (mensaje != null) {
+                    if (mensaje.equals("NUEVO_PEDIDO") || mensaje.equals("PEDIDO_CANCELADO")) {
+                        cargarPedidos();
+                    }
+                    mensaje = ConexionServidor.recibir();
                 }
-                mensaje = ConexionServidor.recibir();
             }
         });
         hiloEscucha.start();
@@ -189,9 +191,8 @@ public class FrmCocina extends javax.swing.JFrame {
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(btnActualizar)
-                        .addComponent(btnListo))
+                    .addComponent(btnActualizar)
+                    .addComponent(btnListo)
                     .addComponent(btnPreparar))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
