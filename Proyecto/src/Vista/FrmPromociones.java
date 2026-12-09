@@ -1,15 +1,17 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package Vista;
 
-/**
- *
- * @author clari
- */
+import Logica.ConsultasPromocion;
+import Modelo.Promocion;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 public class FrmPromociones extends javax.swing.JFrame {
-    
+
+    private ConsultasPromocion consultasPromocion = new ConsultasPromocion();
+    private List<Promocion> promociones;
+    private Promocion seleccionada;
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmPromociones.class.getName());
 
     /**
@@ -17,6 +19,37 @@ public class FrmPromociones extends javax.swing.JFrame {
      */
     public FrmPromociones() {
         initComponents();
+        cargarTabla();
+    }
+
+    private void cargarTabla() {
+        DefaultTableModel modelo = (DefaultTableModel) tblPromociones.getModel();
+        modelo.setRowCount(0);
+        promociones = consultasPromocion.listarPromociones();
+        for (Promocion p : promociones) {
+            modelo.addRow(new Object[]{p.getIdPromocion(), p.getNombre(), p.getPorcentajeDescuento(), p.isActiva()});
+        }
+    }
+
+    private double leerPorcentaje() {
+        try {
+            double porcentaje = Double.parseDouble(txtPorcentaje.getText());
+            if (porcentaje > 0 && porcentaje <= 100) {
+                return porcentaje;
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Porcentaje no numérico");
+        }
+        JOptionPane.showMessageDialog(this, "El porcentaje debe ser un número entre 1 y 100");
+        return -1;
+    }
+
+    private void limpiar() {
+        txtNombre.setText("");
+        txtPorcentaje.setText("");
+        chkActiva.setSelected(true);
+        seleccionada = null;
+        tblPromociones.clearSelection();
     }
 
     /**
@@ -28,21 +61,202 @@ public class FrmPromociones extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jPanel1 = new javax.swing.JPanel();
+        lblNombre = new javax.swing.JLabel();
+        txtNombre = new javax.swing.JTextField();
+        lblPorcentaje = new javax.swing.JLabel();
+        txtPorcentaje = new javax.swing.JTextField();
+        chkActiva = new javax.swing.JCheckBox();
+        btnGuardar = new javax.swing.JButton();
+        btnModificar = new javax.swing.JButton();
+        btnEliminar = new javax.swing.JButton();
+        btnLimpiar = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblPromociones = new javax.swing.JTable();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Promociones");
+
+        lblNombre.setText("Nombre");
+
+        txtNombre.addActionListener(this::txtNombreActionPerformed);
+
+        lblPorcentaje.setText("Porcentaje de descuento");
+
+        chkActiva.setSelected(true);
+        chkActiva.setText("Activa");
+        chkActiva.addActionListener(this::chkActivaActionPerformed);
+
+        btnGuardar.setText("Guardar");
+        btnGuardar.addActionListener(this::btnGuardarActionPerformed);
+
+        btnModificar.setText("Modificar");
+        btnModificar.addActionListener(this::btnModificarActionPerformed);
+
+        btnEliminar.setText("Eliminar");
+        btnEliminar.addActionListener(this::btnEliminarActionPerformed);
+
+        btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
+
+        tblPromociones.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Id", "Nombre", "Porcentaje", "Activa"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblPromociones.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblPromocionesMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tblPromociones);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(lblNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblPorcentaje, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(52, 52, 52)
+                                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(49, 49, 49)
+                                .addComponent(txtPorcentaje, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(5, 5, 5)
+                                .addComponent(btnModificar, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(41, 41, 41)
+                                .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(50, 50, 50)
+                                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addComponent(chkActiva, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(69, 69, 69))
+            .addComponent(jScrollPane1)
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblNombre)
+                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(chkActiva))
+                .addGap(24, 24, 24)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblPorcentaje)
+                    .addComponent(txtPorcentaje, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(62, 62, 62)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnGuardar)
+                    .addComponent(btnModificar)
+                    .addComponent(btnEliminar)
+                    .addComponent(btnLimpiar))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 252, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void txtNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNombreActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNombreActionPerformed
+
+    private void chkActivaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkActivaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_chkActivaActionPerformed
+
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+        double porcentaje = leerPorcentaje();
+        if (txtNombre.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Ingrese el nombre");
+        } else if (porcentaje > 0) {
+            if (consultasPromocion.registrarPromocion(new Promocion(0, txtNombre.getText(), porcentaje, chkActiva.isSelected()))) {
+                JOptionPane.showMessageDialog(this, "Promoción registrada");
+                cargarTabla();
+                limpiar();
+            }
+        }
+    }//GEN-LAST:event_btnGuardarActionPerformed
+
+    private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
+        if (seleccionada == null) {
+            JOptionPane.showMessageDialog(this, "Seleccione una promoción de la tabla");
+        } else {
+            double porcentaje = leerPorcentaje();
+            if (porcentaje > 0) {
+                seleccionada.setNombre(txtNombre.getText());
+                seleccionada.setPorcentajeDescuento(porcentaje);
+                seleccionada.setActiva(chkActiva.isSelected());
+                if (consultasPromocion.modificarPromocion(seleccionada)) {
+                    JOptionPane.showMessageDialog(this, "Promoción modificada");
+                    cargarTabla();
+                    limpiar();
+                }
+            }
+        }
+    }//GEN-LAST:event_btnModificarActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        if (seleccionada == null) {
+            JOptionPane.showMessageDialog(this, "Seleccione una promoción de la tabla");
+        } else if (consultasPromocion.eliminarPromocion(seleccionada)) {
+            JOptionPane.showMessageDialog(this, "Promoción eliminada");
+            cargarTabla();
+            limpiar();
+        } else {
+            JOptionPane.showMessageDialog(this, "No se puede eliminar: ya se usó en una factura. Desmarque Activa", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        limpiar();
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void tblPromocionesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblPromocionesMouseClicked
+        int fila = tblPromociones.getSelectedRow();
+        if (fila >= 0) {
+            seleccionada = promociones.get(fila);
+            txtNombre.setText(seleccionada.getNombre());
+            txtPorcentaje.setText("" + seleccionada.getPorcentajeDescuento());
+            chkActiva.setSelected(seleccionada.isActiva());
+        }
+    }//GEN-LAST:event_tblPromocionesMouseClicked
 
     /**
      * @param args the command line arguments
@@ -70,5 +284,17 @@ public class FrmPromociones extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnGuardar;
+    private javax.swing.JButton btnLimpiar;
+    private javax.swing.JButton btnModificar;
+    private javax.swing.JCheckBox chkActiva;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblNombre;
+    private javax.swing.JLabel lblPorcentaje;
+    private javax.swing.JTable tblPromociones;
+    private javax.swing.JTextField txtNombre;
+    private javax.swing.JTextField txtPorcentaje;
     // End of variables declaration//GEN-END:variables
 }
