@@ -1,22 +1,56 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package Vista;
 
-/**
- *
- * @author clari
- */
-public class FrmCocina extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmCocina.class.getName());
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import java.util.List;
+import java.util.ArrayList;
+import Logica.ConsultasPedido;
+import Modelo.DetallePedido;
+import Modelo.EstadoPedido;
+import Modelo.Pedido;
+import Red.ConexionServidor;
 
-    /**
-     * Creates new form FrmCocina
-     */
+public class FrmCocina extends javax.swing.JFrame {
+
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmCocina.class.getName());
+    private final ConsultasPedido consultasPedido = new ConsultasPedido();
+    private final List<Pedido> pedidos = new ArrayList<>();
+    private Pedido seleccionado;
+
     public FrmCocina() {
         initComponents();
+        cargarPedidos();
+        iniciarEscucha();
+    }
+
+    private void cargarPedidos() {
+        DefaultTableModel modelo = (DefaultTableModel) tblPedidos.getModel();
+        modelo.setRowCount(0);
+        pedidos.clear();
+        for (Pedido p : consultasPedido.listarPedidosPorEstado(EstadoPedido.RECIBIDO)) {
+            pedidos.add(p);
+        }
+        for (Pedido p : consultasPedido.listarPedidosPorEstado(EstadoPedido.EN_PREPARACION)) {
+            pedidos.add(p);
+        }
+        for (Pedido p : pedidos) {
+            modelo.addRow(new Object[]{p.getIdVenta(), p.getMesa().getNumeroMesa(), p.getFechaHora().toLocalTime(), p.getEstado()});
+        }
+        seleccionado = null;
+        ((DefaultTableModel) tblDetalle.getModel()).setRowCount(0);
+    }
+
+    private void iniciarEscucha() {
+        Thread hiloEscucha = new Thread(() -> {
+            String mensaje = ConexionServidor.recibir();
+            while (mensaje != null) {
+                if (mensaje.equals("NUEVO_PEDIDO") || mensaje.equals("PEDIDO_CANCELADO")) {
+                    cargarPedidos();
+                }
+                mensaje = ConexionServidor.recibir();
+            }
+        });
+        hiloEscucha.start();
     }
 
     /**
@@ -67,6 +101,11 @@ public class FrmCocina extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tblPedidos.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblPedidosMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tblPedidos);
 
         lblDetalle.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
@@ -98,16 +137,19 @@ public class FrmCocina extends javax.swing.JFrame {
         btnPreparar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnPreparar.setForeground(new java.awt.Color(42, 29, 23));
         btnPreparar.setText("Iniciar preparación");
+        btnPreparar.addActionListener(this::btnPrepararActionPerformed);
 
         btnListo.setBackground(new java.awt.Color(255, 201, 113));
         btnListo.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnListo.setForeground(new java.awt.Color(42, 29, 23));
         btnListo.setText("Marcar listo");
+        btnListo.addActionListener(this::btnListoActionPerformed);
 
         btnActualizar.setBackground(new java.awt.Color(255, 201, 113));
         btnActualizar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnActualizar.setForeground(new java.awt.Color(42, 29, 23));
         btnActualizar.setText("Actualizar");
+        btnActualizar.addActionListener(this::btnActualizarActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -169,6 +211,46 @@ public class FrmCocina extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void tblPedidosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblPedidosMouseClicked
+        int fila = tblPedidos.getSelectedRow();
+        if (fila >= 0) {
+            seleccionado = pedidos.get(fila);
+            consultasPedido.buscarPedido(seleccionado);
+            DefaultTableModel modelo = (DefaultTableModel) tblDetalle.getModel();
+            modelo.setRowCount(0);
+            for (DetallePedido d : seleccionado.getDetalles()) {
+                modelo.addRow(new Object[]{d.getPlato().getNombre(), d.getCantidad()});
+            }
+        }
+    }//GEN-LAST:event_tblPedidosMouseClicked
+
+    private void btnPrepararActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrepararActionPerformed
+        if (seleccionado == null) {
+            JOptionPane.showMessageDialog(this, "Seleccione un pedido");
+        } else if (seleccionado.cambiarEstado(EstadoPedido.EN_PREPARACION)) {
+            consultasPedido.modificarPedido(seleccionado);
+            cargarPedidos();
+        } else {
+            JOptionPane.showMessageDialog(this, "El pedido ya está en preparación");
+        }
+    }//GEN-LAST:event_btnPrepararActionPerformed
+
+    private void btnListoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnListoActionPerformed
+        if (seleccionado == null) {
+            JOptionPane.showMessageDialog(this, "Seleccione un pedido");
+        } else if (seleccionado.cambiarEstado(EstadoPedido.LISTO)) {
+            consultasPedido.modificarPedido(seleccionado);
+            ConexionServidor.enviar("PEDIDO_LISTO");
+            cargarPedidos();
+        } else {
+            JOptionPane.showMessageDialog(this, "Primero inicie la preparación");
+        }
+    }//GEN-LAST:event_btnListoActionPerformed
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+        cargarPedidos();
+    }//GEN-LAST:event_btnActualizarActionPerformed
 
     /**
      * @param args the command line arguments

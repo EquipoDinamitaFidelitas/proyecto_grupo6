@@ -19,13 +19,13 @@ import Red.ConexionServidor;
 public class FrmPedidos extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmPedidos.class.getName());
-    private ConsultasMesa consultasMesa = new ConsultasMesa();
-    private ConsultasPlato consultasPlato = new ConsultasPlato();
-    private ConsultasPedido consultasPedido = new ConsultasPedido();
+    private final ConsultasMesa consultasMesa = new ConsultasMesa();
+    private final ConsultasPlato consultasPlato = new ConsultasPlato();
+    private final ConsultasPedido consultasPedido = new ConsultasPedido();
     private Usuario usuario;
     private List<Mesa> mesas;
-    private List<Plato> platosMenu = new ArrayList<>();
-    private List<Pedido> pedidos = new ArrayList<>();
+    private final List<Plato> platosMenu = new ArrayList<>();
+    private final List<Pedido> pedidos = new ArrayList<>();
     private Pedido pedidoActual;
 
     public FrmPedidos() {
@@ -92,18 +92,16 @@ public class FrmPedidos extends javax.swing.JFrame {
     }
 
     private void iniciarEscucha() {
-        Thread hiloEscucha = new Thread(new Runnable() {
-            public void run() {
-                String mensaje = ConexionServidor.recibir();
-                while (mensaje != null) {
-                    if (mensaje.equals("PEDIDO_LISTO")) {
-                        cargarPedidos();
-                    }
-                    if (mensaje.equals("PEDIDO_PAGADO")) {
-                        cargarMesas();
-                    }
-                    mensaje = ConexionServidor.recibir();
+        Thread hiloEscucha = new Thread(() -> {
+            String mensaje = ConexionServidor.recibir();
+            while (mensaje != null) {
+                if (mensaje.equals("PEDIDO_LISTO")) {
+                    cargarPedidos();
                 }
+                if (mensaje.equals("PEDIDO_PAGADO")) {
+                    cargarMesas();
+                }
+                mensaje = ConexionServidor.recibir();
             }
         });
         hiloEscucha.start();
