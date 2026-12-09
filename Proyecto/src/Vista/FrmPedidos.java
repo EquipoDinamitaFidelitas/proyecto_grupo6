@@ -1,19 +1,112 @@
 package Vista;
 
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import java.util.List;
+import java.util.ArrayList;
+import Logica.ConsultasMesa;
+import Logica.ConsultasPedido;
+import Logica.ConsultasPlato;
+import Modelo.DetallePedido;
+import Modelo.EstadoMesa;
+import Modelo.EstadoPedido;
+import Modelo.Mesa;
+import Modelo.Pedido;
+import Modelo.Plato;
 import Modelo.Usuario;
+import Red.ConexionServidor;
 
 public class FrmPedidos extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmPedidos.class.getName());
+    private ConsultasMesa consultasMesa = new ConsultasMesa();
+    private ConsultasPlato consultasPlato = new ConsultasPlato();
+    private ConsultasPedido consultasPedido = new ConsultasPedido();
     private Usuario usuario;
+    private List<Mesa> mesas;
+    private List<Plato> platosMenu = new ArrayList<>();
+    private List<Pedido> pedidos = new ArrayList<>();
+    private Pedido pedidoActual;
 
     public FrmPedidos() {
         initComponents();
     }
-    
-     public FrmPedidos(Usuario usuario) {
+
+    public FrmPedidos(Usuario usuario) {
         initComponents();
         this.usuario = usuario;
+        cargarMesas();
+        cargarPlatos();
+        cargarPedidos();
+        iniciarEscucha();
+    }
+
+    private void cargarMesas() {
+        cmbMesa.removeAllItems();
+        mesas = consultasMesa.listarMesas();
+        for (Mesa m : mesas) {
+            cmbMesa.addItem("Mesa " + m.getNumeroMesa() + " (" + m.getEstado() + ")");
+        }
+    }
+
+    private void cargarPlatos() {
+        cmbPlato.removeAllItems();
+        platosMenu.clear();
+        for (Plato p : consultasPlato.listarPlatos()) {
+            if (p.isDisponible()) {
+                platosMenu.add(p);
+                cmbPlato.addItem(p.getNombre() + " - ₡" + p.getPrecio());
+            }
+        }
+    }
+
+    private void cargarDetalle() {
+        DefaultTableModel modelo = (DefaultTableModel) tblDetalle.getModel();
+        modelo.setRowCount(0);
+        if (pedidoActual != null) {
+            for (DetallePedido d : pedidoActual.getDetalles()) {
+                modelo.addRow(new Object[]{d.getPlato().getNombre(), d.getCantidad(), d.getPrecioUnitario(), d.calcularSubtotalLinea()});
+            }
+            lblSubtotal.setText("₡" + pedidoActual.calcularSubtotal());
+        } else {
+            lblSubtotal.setText("₡0");
+        }
+    }
+
+    private void cargarPedidos() {
+        DefaultTableModel modelo = (DefaultTableModel) tblPedidos.getModel();
+        modelo.setRowCount(0);
+        pedidos.clear();
+        for (Pedido p : consultasPedido.listarPedidosPorEstado(EstadoPedido.RECIBIDO)) {
+            pedidos.add(p);
+        }
+        for (Pedido p : consultasPedido.listarPedidosPorEstado(EstadoPedido.EN_PREPARACION)) {
+            pedidos.add(p);
+        }
+        for (Pedido p : consultasPedido.listarPedidosPorEstado(EstadoPedido.LISTO)) {
+            pedidos.add(p);
+        }
+        for (Pedido p : pedidos) {
+            modelo.addRow(new Object[]{p.getIdVenta(), p.getMesa().getNumeroMesa(), p.getEstado()});
+        }
+    }
+
+    private void iniciarEscucha() {
+        Thread hiloEscucha = new Thread(new Runnable() {
+            public void run() {
+                String mensaje = ConexionServidor.recibir();
+                while (mensaje != null) {
+                    if (mensaje.equals("PEDIDO_LISTO")) {
+                        cargarPedidos();
+                    }
+                    if (mensaje.equals("PEDIDO_PAGADO")) {
+                        cargarMesas();
+                    }
+                    mensaje = ConexionServidor.recibir();
+                }
+            }
+        });
+        hiloEscucha.start();
     }
 
     /**
@@ -36,7 +129,7 @@ public class FrmPedidos extends javax.swing.JFrame {
         btnEnviarCocina = new javax.swing.JButton();
         btnQuitar = new javax.swing.JButton();
         btnNuevoPedido = new javax.swing.JButton();
-        lblTituloSubtotal = new javax.swing.JLabel();
+        lblSubtotal = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblDetalle = new javax.swing.JTable();
         jSeparator1 = new javax.swing.JSeparator();
@@ -77,25 +170,29 @@ public class FrmPedidos extends javax.swing.JFrame {
         btnAgregar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnAgregar.setForeground(new java.awt.Color(42, 29, 23));
         btnAgregar.setText("Agregar plato");
+        btnAgregar.addActionListener(this::btnAgregarActionPerformed);
 
         btnEnviarCocina.setBackground(new java.awt.Color(255, 201, 113));
         btnEnviarCocina.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnEnviarCocina.setForeground(new java.awt.Color(42, 29, 23));
         btnEnviarCocina.setText("Enviar a cocina");
+        btnEnviarCocina.addActionListener(this::btnEnviarCocinaActionPerformed);
 
         btnQuitar.setBackground(new java.awt.Color(255, 201, 113));
         btnQuitar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnQuitar.setForeground(new java.awt.Color(42, 29, 23));
         btnQuitar.setText("Quitar plato");
+        btnQuitar.addActionListener(this::btnQuitarActionPerformed);
 
         btnNuevoPedido.setBackground(new java.awt.Color(255, 201, 113));
         btnNuevoPedido.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnNuevoPedido.setForeground(new java.awt.Color(42, 29, 23));
         btnNuevoPedido.setText("Nuevo pedido");
+        btnNuevoPedido.addActionListener(this::btnNuevoPedidoActionPerformed);
 
-        lblTituloSubtotal.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        lblTituloSubtotal.setForeground(new java.awt.Color(255, 201, 113));
-        lblTituloSubtotal.setText("Subtotal");
+        lblSubtotal.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblSubtotal.setForeground(new java.awt.Color(255, 201, 113));
+        lblSubtotal.setText("Subtotal");
 
         tblDetalle.setBackground(new java.awt.Color(255, 201, 113));
         tblDetalle.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
@@ -147,11 +244,13 @@ public class FrmPedidos extends javax.swing.JFrame {
         btnCancelar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnCancelar.setForeground(new java.awt.Color(42, 29, 23));
         btnCancelar.setText("Cancelar pedido");
+        btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
         btnEntregar.setBackground(new java.awt.Color(255, 201, 113));
         btnEntregar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnEntregar.setForeground(new java.awt.Color(42, 29, 23));
         btnEntregar.setText("Marcar entregado");
+        btnEntregar.addActionListener(this::btnEntregarActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -185,7 +284,7 @@ public class FrmPedidos extends javax.swing.JFrame {
                                 .addComponent(btnEnviarCocina)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblTituloSubtotal)
+                            .addComponent(lblSubtotal)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 477, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(lblPedidos)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -223,7 +322,7 @@ public class FrmPedidos extends javax.swing.JFrame {
                             .addComponent(btnNuevoPedido, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
-                .addComponent(lblTituloSubtotal)
+                .addComponent(lblSubtotal)
                 .addGap(18, 18, 18)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -231,13 +330,14 @@ public class FrmPedidos extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(18, 18, 18)
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(12, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(30, 30, 30)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnCancelar)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnEntregar)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(103, 103, 103)
+                        .addComponent(btnEntregar)
+                        .addGap(126, 126, 126))))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -255,6 +355,91 @@ public class FrmPedidos extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
+        if (cmbMesa.getSelectedIndex() < 0 || cmbPlato.getSelectedIndex() < 0) {
+            JOptionPane.showMessageDialog(this, "Seleccione mesa y plato");
+        } else {
+            if (pedidoActual == null) {
+                pedidoActual = new Pedido(0, mesas.get(cmbMesa.getSelectedIndex()), usuario);
+            }
+            Plato plato = platosMenu.get(cmbPlato.getSelectedIndex());
+            pedidoActual.agregarPlato(plato, (int) spnCantidad.getValue());
+            cargarDetalle();
+        }
+    }//GEN-LAST:event_btnAgregarActionPerformed
+
+    private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed
+        int fila = tblDetalle.getSelectedRow();
+        if (pedidoActual == null || fila < 0) {
+            JOptionPane.showMessageDialog(this, "Seleccione un plato del pedido");
+        } else {
+            int linea = pedidoActual.getDetalles().get(fila).getNumeroLinea();
+            pedidoActual.quitarPlato(linea);
+            cargarDetalle();
+        }
+    }//GEN-LAST:event_btnQuitarActionPerformed
+
+    private void btnEnviarCocinaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnviarCocinaActionPerformed
+        if (pedidoActual == null || pedidoActual.getDetalles().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Agregue al menos un plato");
+        } else if (!consultasPedido.hayStock(pedidoActual)) {
+            JOptionPane.showMessageDialog(this, "No hay suficiente stock para este pedido", "Error", JOptionPane.ERROR_MESSAGE);
+        } else if (consultasPedido.registrarPedido(pedidoActual)) {
+            consultasPedido.descontarStock(pedidoActual);
+            Mesa mesa = pedidoActual.getMesa();
+            mesa.cambiarEstado(EstadoMesa.OCUPADA);
+            consultasMesa.modificarMesa(mesa);
+            ConexionServidor.enviar("NUEVO_PEDIDO");
+            JOptionPane.showMessageDialog(this, "Pedido #" + pedidoActual.getIdVenta() + " enviado a cocina");
+            pedidoActual = null;
+            cargarDetalle();
+            cargarMesas();
+            cargarPedidos();
+        } else {
+            JOptionPane.showMessageDialog(this, "No se pudo registrar el pedido", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnEnviarCocinaActionPerformed
+
+    private void btnNuevoPedidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoPedidoActionPerformed
+        pedidoActual = null;
+        cargarDetalle();
+    }//GEN-LAST:event_btnNuevoPedidoActionPerformed
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+        int fila = tblPedidos.getSelectedRow();
+        if (fila < 0) {
+            JOptionPane.showMessageDialog(this, "Seleccione un pedido");
+        } else {
+            Pedido p = pedidos.get(fila);
+            consultasPedido.buscarPedido(p);
+            if (p.cambiarEstado(EstadoPedido.CANCELADO)) {
+                consultasPedido.modificarPedido(p);
+                consultasPedido.reintegrarStock(p);
+                ConexionServidor.enviar("PEDIDO_CANCELADO");
+                cargarPedidos();
+            } else {
+                JOptionPane.showMessageDialog(this, "Solo se puede cancelar un pedido recibido");
+            }
+        }
+    }//GEN-LAST:event_btnCancelarActionPerformed
+
+    private void btnEntregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEntregarActionPerformed
+        int fila = tblPedidos.getSelectedRow();
+        if (fila < 0) {
+            JOptionPane.showMessageDialog(this, "Seleccione un pedido");
+        } else {
+            Pedido p = pedidos.get(fila);
+            consultasPedido.buscarPedido(p);
+            if (p.cambiarEstado(EstadoPedido.ENTREGADO)) {
+                consultasPedido.modificarPedido(p);
+                ConexionServidor.enviar("PEDIDO_ENTREGADO");
+                cargarPedidos();
+            } else {
+                JOptionPane.showMessageDialog(this, "Solo se puede entregar un pedido listo");
+            }
+        }
+    }//GEN-LAST:event_btnEntregarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -298,7 +483,7 @@ public class FrmPedidos extends javax.swing.JFrame {
     private javax.swing.JLabel lblMesa;
     private javax.swing.JLabel lblPedidos;
     private javax.swing.JLabel lblPlato;
-    private javax.swing.JLabel lblTituloSubtotal;
+    private javax.swing.JLabel lblSubtotal;
     private javax.swing.JSpinner spnCantidad;
     private javax.swing.JTable tblDetalle;
     private javax.swing.JTable tblPedidos;

@@ -34,7 +34,7 @@ public class FrmCocina extends javax.swing.JFrame {
         tblPedidos = new javax.swing.JTable();
         lblDetalle = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblDetalle = new javax.swing.JTable();
         btnPreparar = new javax.swing.JButton();
         btnListo = new javax.swing.JButton();
         btnActualizar = new javax.swing.JButton();
@@ -73,10 +73,10 @@ public class FrmCocina extends javax.swing.JFrame {
         lblDetalle.setForeground(new java.awt.Color(255, 201, 113));
         lblDetalle.setText("Platos del pedido");
 
-        jTable1.setBackground(new java.awt.Color(255, 201, 113));
-        jTable1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jTable1.setForeground(new java.awt.Color(42, 29, 23));
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblDetalle.setBackground(new java.awt.Color(255, 201, 113));
+        tblDetalle.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tblDetalle.setForeground(new java.awt.Color(42, 29, 23));
+        tblDetalle.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -92,7 +92,7 @@ public class FrmCocina extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane2.setViewportView(jTable1);
+        jScrollPane2.setViewportView(tblDetalle);
 
         btnPreparar.setBackground(new java.awt.Color(255, 201, 113));
         btnPreparar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
@@ -202,9 +202,9 @@ public class FrmCocina extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTable jTable1;
     private javax.swing.JLabel lblDetalle;
     private javax.swing.JLabel lblPedidos;
+    private javax.swing.JTable tblDetalle;
     private javax.swing.JTable tblPedidos;
     // End of variables declaration//GEN-END:variables
 }
