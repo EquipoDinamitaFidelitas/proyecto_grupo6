@@ -1,15 +1,17 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package Vista;
 
-/**
- *
- * @author clari
- */
+import Logica.ConsultasIngrediente;
+import Modelo.Ingrediente;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 public class FrmInventario extends javax.swing.JFrame {
-    
+
+    private ConsultasIngrediente consultasIngrediente = new ConsultasIngrediente();
+    private List<Ingrediente> ingredientes;
+    private Ingrediente seleccionado;
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmInventario.class.getName());
 
     /**
@@ -17,6 +19,24 @@ public class FrmInventario extends javax.swing.JFrame {
      */
     public FrmInventario() {
         initComponents();
+        cargarTabla();
+    }
+
+    private void cargarTabla() {
+        DefaultTableModel modelo = (DefaultTableModel) tblIngredientes.getModel();
+        modelo.setRowCount(0);
+        ingredientes = consultasIngrediente.listarIngredientes();
+        for (Ingrediente i : ingredientes) {
+            modelo.addRow(new Object[]{i.getIdIngrediente(), i.getNombre(), i.getUnidadMedida(), i.getCantidadStock()});
+        }
+    }
+
+    private void limpiar() {
+        txtNombre.setText("");
+        txtCantidad.setText("0");
+        txtAgregar.setText("");
+        seleccionado = null;
+        tblIngredientes.clearSelection();
     }
 
     /**
@@ -28,21 +48,253 @@ public class FrmInventario extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jButton1 = new javax.swing.JButton();
+        jPanel1 = new javax.swing.JPanel();
+        lblNombre = new javax.swing.JLabel();
+        txtNombre = new javax.swing.JTextField();
+        lblUnidad = new javax.swing.JLabel();
+        cmbUnidad = new javax.swing.JComboBox<>();
+        lblCantidad = new javax.swing.JLabel();
+        txtCantidad = new javax.swing.JTextField();
+        btnRegistrar = new javax.swing.JButton();
+        btnModificar = new javax.swing.JButton();
+        btnEliminar = new javax.swing.JButton();
+        btnLimpiar = new javax.swing.JButton();
+        jSeparator1 = new javax.swing.JSeparator();
+        lblAgregar = new javax.swing.JLabel();
+        txtAgregar = new javax.swing.JTextField();
+        btnAgregarStock = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblIngredientes = new javax.swing.JTable();
+
+        jButton1.setText("jButton1");
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Inventario");
+
+        lblNombre.setText("Nombre");
+
+        lblUnidad.setText("Unidad");
+
+        cmbUnidad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "...", "g", "kg", "ml", "l", "unidad" }));
+        cmbUnidad.addActionListener(this::cmbUnidadActionPerformed);
+
+        lblCantidad.setText("Cantidad Inicial");
+
+        txtCantidad.setText("0");
+
+        btnRegistrar.setText("Registrar");
+        btnRegistrar.addActionListener(this::btnRegistrarActionPerformed);
+
+        btnModificar.setText("Modificar");
+        btnModificar.addActionListener(this::btnModificarActionPerformed);
+
+        btnEliminar.setText("Eliminar");
+        btnEliminar.addActionListener(this::btnEliminarActionPerformed);
+
+        btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
+
+        lblAgregar.setText("Cantidad a agregar");
+
+        btnAgregarStock.setText("Agregar stock");
+        btnAgregarStock.addActionListener(this::btnAgregarStockActionPerformed);
+
+        tblIngredientes.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Id", "Nombre", "Unidad", "Stock"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblIngredientes.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblIngredientesMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tblIngredientes);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane1)
+            .addComponent(jSeparator1)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(48, 48, 48)
+                        .addComponent(lblAgregar, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(66, 66, 66)
+                        .addComponent(txtAgregar, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(115, 115, 115)
+                        .addComponent(btnAgregarStock))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(31, 31, 31)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(lblNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 247, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(25, 25, 25))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(btnRegistrar)
+                                .addGap(46, 46, 46)
+                                .addComponent(btnModificar)))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(57, 57, 57)
+                                .addComponent(btnEliminar)
+                                .addGap(64, 64, 64)
+                                .addComponent(btnLimpiar))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(41, 41, 41)
+                                .addComponent(lblUnidad)
+                                .addGap(18, 18, 18)
+                                .addComponent(cmbUnidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(61, 61, 61)
+                                .addComponent(lblCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addContainerGap(24, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblNombre)
+                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblUnidad)
+                    .addComponent(cmbUnidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblCantidad)
+                    .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(33, 33, 33)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnRegistrar)
+                    .addComponent(btnModificar)
+                    .addComponent(btnEliminar)
+                    .addComponent(btnLimpiar))
+                .addGap(18, 18, 18)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtAgregar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnAgregarStock)
+                    .addComponent(lblAgregar))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
+        try {
+            double cantidad = Double.parseDouble(txtCantidad.getText());
+            if (txtNombre.getText().isEmpty() || cantidad < 0) {
+                JOptionPane.showMessageDialog(this, "Revise el nombre y la cantidad");
+            } else {
+                Ingrediente i = new Ingrediente(0, txtNombre.getText(), (String) cmbUnidad.getSelectedItem(), cantidad);
+                if (consultasIngrediente.registrarIngrediente(i)) {
+                    JOptionPane.showMessageDialog(this, "Ingrediente registrado");
+                    cargarTabla();
+                    limpiar();
+                } else {
+                    JOptionPane.showMessageDialog(this, "No se pudo registrar (¿nombre repetido?)", "Error", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "La cantidad debe ser un número");
+        }
+    }//GEN-LAST:event_btnRegistrarActionPerformed
+
+    private void btnAgregarStockActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarStockActionPerformed
+        if (seleccionado == null) {
+            JOptionPane.showMessageDialog(this, "Seleccione un ingrediente de la tabla");
+        } else {
+            try {
+                double cantidad = Double.parseDouble(txtAgregar.getText());
+                if (cantidad <= 0) {
+                    JOptionPane.showMessageDialog(this, "La cantidad debe ser mayor a 0");
+                } else {
+                    seleccionado.setCantidadStock(seleccionado.getCantidadStock() + cantidad);
+                    if (consultasIngrediente.modificarIngrediente(seleccionado)) {
+                        JOptionPane.showMessageDialog(this, "Stock actualizado");
+                        cargarTabla();
+                        limpiar();
+                    }
+                }
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this, "La cantidad debe ser un número");
+            }
+        }
+    }//GEN-LAST:event_btnAgregarStockActionPerformed
+
+    private void cmbUnidadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbUnidadActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbUnidadActionPerformed
+
+    private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
+        if (seleccionado == null) {
+            JOptionPane.showMessageDialog(this, "Seleccione un ingrediente de la tabla");
+        } else {
+            seleccionado.setNombre(txtNombre.getText());
+            seleccionado.setUnidadMedida((String) cmbUnidad.getSelectedItem());
+            if (consultasIngrediente.modificarIngrediente(seleccionado)) {
+                JOptionPane.showMessageDialog(this, "Ingrediente modificado");
+                cargarTabla();
+                limpiar();
+            }
+        }
+    }//GEN-LAST:event_btnModificarActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        if (seleccionado == null) {
+            JOptionPane.showMessageDialog(this, "Seleccione un ingrediente de la tabla");
+        } else if (consultasIngrediente.eliminarIngrediente(seleccionado)) {
+            JOptionPane.showMessageDialog(this, "Ingrediente eliminado");
+            cargarTabla();
+            limpiar();
+        } else {
+            JOptionPane.showMessageDialog(this, "No se puede eliminar: está en la receta de algún plato", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        limpiar();
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void tblIngredientesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblIngredientesMouseClicked
+        int fila = tblIngredientes.getSelectedRow();
+        if (fila >= 0) {
+            seleccionado = ingredientes.get(fila);
+            txtNombre.setText(seleccionado.getNombre());
+            cmbUnidad.setSelectedItem(seleccionado.getUnidadMedida());
+            txtCantidad.setText("" + seleccionado.getCantidadStock());
+        }
+    }//GEN-LAST:event_tblIngredientesMouseClicked
 
     /**
      * @param args the command line arguments
@@ -70,5 +322,23 @@ public class FrmInventario extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAgregarStock;
+    private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnLimpiar;
+    private javax.swing.JButton btnModificar;
+    private javax.swing.JButton btnRegistrar;
+    private javax.swing.JComboBox<String> cmbUnidad;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JLabel lblAgregar;
+    private javax.swing.JLabel lblCantidad;
+    private javax.swing.JLabel lblNombre;
+    private javax.swing.JLabel lblUnidad;
+    private javax.swing.JTable tblIngredientes;
+    private javax.swing.JTextField txtAgregar;
+    private javax.swing.JTextField txtCantidad;
+    private javax.swing.JTextField txtNombre;
     // End of variables declaration//GEN-END:variables
 }
