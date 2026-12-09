@@ -25,17 +25,232 @@ public class FrmPedidos extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jPanel1 = new javax.swing.JPanel();
+        lblMesa = new javax.swing.JLabel();
+        cmbMesa = new javax.swing.JComboBox<>();
+        lblPlato = new javax.swing.JLabel();
+        cmbPlato = new javax.swing.JComboBox<>();
+        lblCantidad = new javax.swing.JLabel();
+        spnCantidad = new javax.swing.JSpinner();
+        btnAgregar = new javax.swing.JButton();
+        btnEnviarCocina = new javax.swing.JButton();
+        btnQuitar = new javax.swing.JButton();
+        btnNuevoPedido = new javax.swing.JButton();
+        lblTituloSubtotal = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblDetalle = new javax.swing.JTable();
+        jSeparator1 = new javax.swing.JSeparator();
+        lblPedidos = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tblPedidos = new javax.swing.JTable();
+        btnCancelar = new javax.swing.JButton();
+        btnEntregar = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Pedidos");
+        setBackground(new java.awt.Color(51, 0, 204));
+
+        jPanel1.setBackground(new java.awt.Color(42, 29, 23));
+
+        lblMesa.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblMesa.setForeground(new java.awt.Color(255, 201, 113));
+        lblMesa.setText("Mesa");
+
+        cmbMesa.setBackground(new java.awt.Color(255, 201, 113));
+        cmbMesa.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+
+        lblPlato.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblPlato.setForeground(new java.awt.Color(255, 201, 113));
+        lblPlato.setText("Plato");
+
+        cmbPlato.setBackground(new java.awt.Color(255, 201, 113));
+        cmbPlato.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+
+        lblCantidad.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblCantidad.setForeground(new java.awt.Color(255, 201, 113));
+        lblCantidad.setText("Cantidad");
+
+        spnCantidad.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        spnCantidad.setModel(new javax.swing.SpinnerNumberModel(1, 1, null, 1));
+
+        btnAgregar.setBackground(new java.awt.Color(255, 201, 113));
+        btnAgregar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnAgregar.setForeground(new java.awt.Color(42, 29, 23));
+        btnAgregar.setText("Agregar plato");
+
+        btnEnviarCocina.setBackground(new java.awt.Color(255, 201, 113));
+        btnEnviarCocina.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnEnviarCocina.setForeground(new java.awt.Color(42, 29, 23));
+        btnEnviarCocina.setText("Enviar a cocina");
+
+        btnQuitar.setBackground(new java.awt.Color(255, 201, 113));
+        btnQuitar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnQuitar.setForeground(new java.awt.Color(42, 29, 23));
+        btnQuitar.setText("Quitar plato");
+
+        btnNuevoPedido.setBackground(new java.awt.Color(255, 201, 113));
+        btnNuevoPedido.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnNuevoPedido.setForeground(new java.awt.Color(42, 29, 23));
+        btnNuevoPedido.setText("Nuevo pedido");
+
+        lblTituloSubtotal.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblTituloSubtotal.setForeground(new java.awt.Color(255, 201, 113));
+        lblTituloSubtotal.setText("Subtotal");
+
+        tblDetalle.setBackground(new java.awt.Color(255, 201, 113));
+        tblDetalle.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tblDetalle.setForeground(new java.awt.Color(42, 29, 23));
+        tblDetalle.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Plato", "Cantidad", "Precio", "Subtotal"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(tblDetalle);
+
+        lblPedidos.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblPedidos.setForeground(new java.awt.Color(255, 201, 113));
+        lblPedidos.setText("Pedidos en curso");
+
+        tblPedidos.setBackground(new java.awt.Color(255, 201, 113));
+        tblPedidos.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tblPedidos.setForeground(new java.awt.Color(42, 29, 23));
+        tblPedidos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Pedido", "Mesa", "Estado"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane2.setViewportView(tblPedidos);
+
+        btnCancelar.setBackground(new java.awt.Color(255, 201, 113));
+        btnCancelar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnCancelar.setForeground(new java.awt.Color(42, 29, 23));
+        btnCancelar.setText("Cancelar pedido");
+
+        btnEntregar.setBackground(new java.awt.Color(255, 201, 113));
+        btnEntregar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnEntregar.setForeground(new java.awt.Color(42, 29, 23));
+        btnEntregar.setText("Marcar entregado");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.TRAILING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addGroup(jPanel1Layout.createSequentialGroup()
+                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(lblMesa)
+                                        .addComponent(lblPlato)
+                                        .addComponent(cmbPlato, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(spnCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGap(298, 298, 298))
+                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(cmbMesa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(lblCantidad))
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(btnQuitar, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(btnAgregar, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(btnNuevoPedido))
+                                    .addGap(30, 30, 30)))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(btnEnviarCocina)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblTituloSubtotal)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 477, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(lblPedidos)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btnEntregar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnCancelar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addContainerGap(25, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(lblMesa)
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(cmbMesa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAgregar, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addComponent(lblPlato)
+                        .addGap(18, 18, 18)
+                        .addComponent(cmbPlato, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lblCantidad)
+                            .addComponent(btnQuitar, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addComponent(spnCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnEnviarCocina, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnNuevoPedido, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(lblTituloSubtotal)
+                .addGap(18, 18, 18)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(lblPedidos)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(30, 30, 30)
+                        .addComponent(btnCancelar)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnEntregar)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
@@ -67,5 +282,25 @@ public class FrmPedidos extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAgregar;
+    private javax.swing.JButton btnCancelar;
+    private javax.swing.JButton btnEntregar;
+    private javax.swing.JButton btnEnviarCocina;
+    private javax.swing.JButton btnNuevoPedido;
+    private javax.swing.JButton btnQuitar;
+    private javax.swing.JComboBox<String> cmbMesa;
+    private javax.swing.JComboBox<String> cmbPlato;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JLabel lblCantidad;
+    private javax.swing.JLabel lblMesa;
+    private javax.swing.JLabel lblPedidos;
+    private javax.swing.JLabel lblPlato;
+    private javax.swing.JLabel lblTituloSubtotal;
+    private javax.swing.JSpinner spnCantidad;
+    private javax.swing.JTable tblDetalle;
+    private javax.swing.JTable tblPedidos;
     // End of variables declaration//GEN-END:variables
 }
