@@ -111,6 +111,15 @@ public class FrmPersonal extends javax.swing.JFrame {
     private void eliminar(){
         if (seleccionado == null) {
             JOptionPane.showMessageDialog(this, "Seleccione un usuario de la tabla", "Selección", JOptionPane.WARNING_MESSAGE);
+        } else if (consultasPersonal.eliminarUsuario(seleccionado)) {
+            JOptionPane.showMessageDialog(this, "Usuario Eliminado", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+            cargarTabla();
+            limpiar();
+        } else {
+            JOptionPane.showMessageDialog(this, "Ha ocurrido un error al eliminar el Usuario\n"
+                                              + "Es posible que:\n"
+                                              + "1. Tiene pedidos asignados: desmarque activo y modifique.\n"
+                                              + "2. No fue posible eliminar el usuario de la base de datos por otra razón.", "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
     
@@ -289,6 +298,7 @@ public class FrmPersonal extends javax.swing.JFrame {
         btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         btnLimpiar.setMinimumSize(new java.awt.Dimension(100, 50));
         btnLimpiar.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
         jToolBar1.add(btnLimpiar);
         jToolBar1.add(filler2);
 
@@ -408,12 +418,16 @@ public class FrmPersonal extends javax.swing.JFrame {
     }//GEN-LAST:event_btnModificarActionPerformed
 
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
-        
+        eliminar();
     }//GEN-LAST:event_btnEliminarActionPerformed
 
     private void btnCambiarContrasenaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCambiarContrasenaActionPerformed
         cambiarContrasena();
     }//GEN-LAST:event_btnCambiarContrasenaActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        limpiar();
+    }//GEN-LAST:event_btnLimpiarActionPerformed
 
     /**
      * @param args the command line arguments
