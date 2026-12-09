@@ -162,7 +162,7 @@ public class FrmPersonal extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         txtUsuario = new javax.swing.JTextField();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Menu de Personal");
         setResizable(false);
 
@@ -227,7 +227,15 @@ public class FrmPersonal extends javax.swing.JFrame {
             new String [] {
                 "ID", "Nombre", "Usuario", "Rol", "¿Activo?"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         tblPersonal.setGridColor(new java.awt.Color(61, 43, 34));
         tblPersonal.setSelectionBackground(new java.awt.Color(255, 201, 113));
         tblPersonal.setSelectionForeground(new java.awt.Color(42, 29, 23));

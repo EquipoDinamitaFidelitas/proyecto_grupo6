@@ -1,22 +1,47 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+
 package Vista;
 
-/**
- *
- * @author clari
- */
+import Logica.ConsultasReporte;
+import Modelo.DetallePedido;
+import Modelo.Factura;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 public class FrmReportes extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmReportes.class.getName());
+    private ConsultasReporte consultasReporte = new ConsultasReporte();
 
     /**
      * Creates new form FrmReportes
      */
     public FrmReportes() {
         initComponents();
+        txtFecha.setText(LocalDate.now().toString());
+    }
+    
+    private void ventasDelDia() {
+        try {
+            LocalDate fecha = LocalDate.parse(txtFecha.getText());
+            DefaultTableModel modelo = (DefaultTableModel) tblVentas.getModel();
+            modelo.setRowCount(0);
+            for (Factura f : consultasReporte.ventasDelDia(fecha)) {
+                modelo.addRow(new Object[]{f.getIdFactura(), f.getPedido().getIdVenta(), f.getFechaEmision(), f.getTotalNeto()});
+            }
+            lblTotal.setText("₡" + consultasReporte.totalDelDia(fecha));
+        } catch (DateTimeParseException e) {
+            JOptionPane.showMessageDialog(this, "Escriba la fecha con el formato AAAA-MM-DD (Ejemplo: 2026-12-01)", "Ocurrió algo inesperado.", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+    
+    private void platosVendidos() {
+        DefaultTableModel modelo = (DefaultTableModel) tblPlatos.getModel();
+        modelo.setRowCount(0);
+        for (DetallePedido d : consultasReporte.platosVendidos()) {
+            modelo.addRow(new Object[]{d.getPlato(), d.getCantidad()});
+        }
     }
 
     /**
@@ -28,21 +53,209 @@ public class FrmReportes extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        lblTotal = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblPlatos = new javax.swing.JTable();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tblVentas = new javax.swing.JTable();
+        txtFecha = new javax.swing.JTextField();
+        jToolBar1 = new javax.swing.JToolBar();
+        filler2 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(32767, 32767));
+        btnPlatos = new javax.swing.JButton();
+        filler3 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(32767, 32767));
+        btnVentas = new javax.swing.JButton();
+        filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(32767, 32767));
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Menu de Reportes");
+        setResizable(false);
+
+        jPanel1.setBackground(new java.awt.Color(43, 30, 25));
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(217, 160, 102));
+        jLabel1.setText("Reportes");
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        jLabel2.setText("Fecha (AAAA-MM-DD):");
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        jLabel3.setText("Ventas del día: ");
+
+        lblTotal.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        lblTotal.setText("₡0");
+
+        tblPlatos.setBackground(new java.awt.Color(61, 43, 34));
+        tblPlatos.setForeground(new java.awt.Color(255, 179, 71));
+        tblPlatos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null}
+            },
+            new String [] {
+                "Plato", "Cantidad Vendido"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblPlatos.setGridColor(new java.awt.Color(255, 179, 71));
+        tblPlatos.setSelectionBackground(new java.awt.Color(255, 201, 113));
+        tblPlatos.setSelectionForeground(new java.awt.Color(42, 29, 23));
+        jScrollPane1.setViewportView(tblPlatos);
+
+        tblVentas.setBackground(new java.awt.Color(61, 43, 34));
+        tblVentas.setForeground(new java.awt.Color(255, 179, 71));
+        tblVentas.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Factura", "Pedido", "Fecha", "Total"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblVentas.setGridColor(new java.awt.Color(255, 179, 71));
+        tblVentas.setSelectionBackground(new java.awt.Color(255, 201, 113));
+        tblVentas.setSelectionForeground(new java.awt.Color(42, 29, 23));
+        jScrollPane2.setViewportView(tblVentas);
+
+        txtFecha.setBackground(new java.awt.Color(255, 248, 239));
+        txtFecha.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        txtFecha.setForeground(new java.awt.Color(42, 29, 23));
+
+        jToolBar1.setBackground(new java.awt.Color(43, 30, 25));
+        jToolBar1.setRollover(true);
+        jToolBar1.add(filler2);
+
+        btnPlatos.setBackground(new java.awt.Color(255, 122, 47));
+        btnPlatos.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        btnPlatos.setForeground(new java.awt.Color(42, 29, 23));
+        btnPlatos.setText("Platos Vendidos");
+        btnPlatos.setFocusable(false);
+        btnPlatos.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnPlatos.setMaximumSize(new java.awt.Dimension(180, 50));
+        btnPlatos.setMinimumSize(new java.awt.Dimension(180, 50));
+        btnPlatos.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnPlatos.addActionListener(this::btnPlatosActionPerformed);
+        jToolBar1.add(btnPlatos);
+        jToolBar1.add(filler3);
+
+        btnVentas.setBackground(new java.awt.Color(255, 122, 47));
+        btnVentas.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        btnVentas.setForeground(new java.awt.Color(42, 29, 23));
+        btnVentas.setText("Ventas del Día");
+        btnVentas.setFocusable(false);
+        btnVentas.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnVentas.setMaximumSize(new java.awt.Dimension(180, 50));
+        btnVentas.setMinimumSize(new java.awt.Dimension(180, 50));
+        btnVentas.setPreferredSize(new java.awt.Dimension(180, 50));
+        btnVentas.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        btnVentas.addActionListener(this::btnVentasActionPerformed);
+        jToolBar1.add(btnVentas);
+        jToolBar1.add(filler1);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 593, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(jLabel1))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(14, 14, 14)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(jLabel3)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(lblTotal))
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(jLabel2)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(txtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 201, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(jToolBar1, javax.swing.GroupLayout.PREFERRED_SIZE, 523, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 42, Short.MAX_VALUE)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 593, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap())
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 254, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 254, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(26, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(54, 54, 54)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel2)
+                            .addComponent(txtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(95, 95, 95)
+                        .addComponent(jToolBar1, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel3)
+                            .addComponent(lblTotal))
+                        .addGap(103, 103, 103))))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnPlatosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPlatosActionPerformed
+        platosVendidos();
+    }//GEN-LAST:event_btnPlatosActionPerformed
+
+    private void btnVentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVentasActionPerformed
+        ventasDelDia();
+    }//GEN-LAST:event_btnVentasActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +283,21 @@ public class FrmReportes extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnPlatos;
+    private javax.swing.JButton btnVentas;
+    private javax.swing.Box.Filler filler1;
+    private javax.swing.Box.Filler filler2;
+    private javax.swing.Box.Filler filler3;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JToolBar jToolBar1;
+    private javax.swing.JLabel lblTotal;
+    private javax.swing.JTable tblPlatos;
+    private javax.swing.JTable tblVentas;
+    private javax.swing.JTextField txtFecha;
     // End of variables declaration//GEN-END:variables
 }
