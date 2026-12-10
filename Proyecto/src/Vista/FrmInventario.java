@@ -72,34 +72,68 @@ public class FrmInventario extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Inventario");
 
+        jPanel1.setBackground(new java.awt.Color(250, 246, 240));
+
+        lblNombre.setForeground(new java.awt.Color(43, 37, 34));
         lblNombre.setText("Nombre");
 
+        txtNombre.setBackground(new java.awt.Color(255, 255, 255));
+        txtNombre.setForeground(new java.awt.Color(43, 37, 34));
+        txtNombre.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
+
+        lblUnidad.setForeground(new java.awt.Color(43, 37, 34));
         lblUnidad.setText("Unidad");
 
+        cmbUnidad.setBackground(new java.awt.Color(255, 255, 255));
+        cmbUnidad.setForeground(new java.awt.Color(43, 37, 34));
         cmbUnidad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "...", "g", "kg", "ml", "l", "unidad" }));
+        cmbUnidad.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
         cmbUnidad.addActionListener(this::cmbUnidadActionPerformed);
 
+        lblCantidad.setForeground(new java.awt.Color(43, 37, 34));
         lblCantidad.setText("Cantidad Inicial");
 
+        txtCantidad.setBackground(new java.awt.Color(255, 255, 255));
+        txtCantidad.setForeground(new java.awt.Color(43, 37, 34));
         txtCantidad.setText("0");
+        txtCantidad.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
 
+        btnRegistrar.setBackground(new java.awt.Color(91, 107, 58));
+        btnRegistrar.setForeground(new java.awt.Color(255, 255, 255));
         btnRegistrar.setText("Registrar");
         btnRegistrar.addActionListener(this::btnRegistrarActionPerformed);
 
+        btnModificar.setBackground(new java.awt.Color(192, 83, 47));
+        btnModificar.setForeground(new java.awt.Color(255, 255, 255));
         btnModificar.setText("Modificar");
         btnModificar.addActionListener(this::btnModificarActionPerformed);
 
+        btnEliminar.setBackground(new java.awt.Color(164, 22, 26));
+        btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
         btnEliminar.setText("Eliminar");
         btnEliminar.addActionListener(this::btnEliminarActionPerformed);
 
+        btnLimpiar.setBackground(new java.awt.Color(192, 83, 47));
+        btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiar.setText("Limpiar");
         btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
 
+        lblAgregar.setForeground(new java.awt.Color(43, 37, 34));
         lblAgregar.setText("Cantidad a agregar");
 
+        txtAgregar.setBackground(new java.awt.Color(255, 255, 255));
+        txtAgregar.setForeground(new java.awt.Color(43, 37, 34));
+        txtAgregar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
+
+        btnAgregarStock.setBackground(new java.awt.Color(192, 83, 47));
+        btnAgregarStock.setForeground(new java.awt.Color(255, 255, 255));
         btnAgregarStock.setText("Agregar stock");
         btnAgregarStock.addActionListener(this::btnAgregarStockActionPerformed);
 
+        jScrollPane1.setBackground(new java.awt.Color(255, 255, 255));
+
+        tblIngredientes.setBackground(new java.awt.Color(255, 255, 255));
+        tblIngredientes.setForeground(new java.awt.Color(43, 37, 34));
         tblIngredientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -116,6 +150,9 @@ public class FrmInventario extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tblIngredientes.setGridColor(new java.awt.Color(230, 221, 211));
+        tblIngredientes.setSelectionBackground(new java.awt.Color(91, 107, 58));
+        tblIngredientes.setSelectionForeground(new java.awt.Color(43, 37, 34));
         tblIngredientes.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 tblIngredientesMouseClicked(evt);
@@ -134,9 +171,9 @@ public class FrmInventario extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(48, 48, 48)
                         .addComponent(lblAgregar, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(66, 66, 66)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtAgregar, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(115, 115, 115)
+                        .addGap(38, 38, 38)
                         .addComponent(btnAgregarStock))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(31, 31, 31)
@@ -165,7 +202,7 @@ public class FrmInventario extends javax.swing.JFrame {
                                 .addComponent(lblCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(24, Short.MAX_VALUE))
+                .addContainerGap(28, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -173,11 +210,11 @@ public class FrmInventario extends javax.swing.JFrame {
                 .addGap(17, 17, 17)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblNombre)
-                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblUnidad)
                     .addComponent(cmbUnidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblCantidad)
-                    .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(33, 33, 33)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnRegistrar)
@@ -188,10 +225,10 @@ public class FrmInventario extends javax.swing.JFrame {
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtAgregar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtAgregar, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnAgregarStock)
                     .addComponent(lblAgregar))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 42, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 

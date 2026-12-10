@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+
 package Vista;
 
 import Logica.ConsultasFactura;
@@ -242,63 +239,43 @@ public class FrmCaja extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        lblEntregados = new javax.swing.JLabel();
-        lblPromocion = new javax.swing.JLabel();
-        lblTituloBruto = new javax.swing.JLabel();
-        lblMontoBruto = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
         lblTituloDescuento = new javax.swing.JLabel();
-        lblDescuento = new javax.swing.JLabel();
-        lblTituloSubtotal = new javax.swing.JLabel();
-        lblSubtotal = new javax.swing.JLabel();
-        lblTituloIva = new javax.swing.JLabel();
-        lblIva = new javax.swing.JLabel();
-        lblTituloTotal = new javax.swing.JLabel();
-        lblTotal = new javax.swing.JLabel();
-        btnAplicar = new javax.swing.JButton();
         btnPagar = new javax.swing.JButton();
-        btnLiberarMesa = new javax.swing.JButton();
-        tblEntregadosScroll = new javax.swing.JScrollPane();
-        tblEntregados = new javax.swing.JTable();
-        tblDetalleScroll = new javax.swing.JScrollPane();
-        tblDetalle = new javax.swing.JTable();
+        lblPromocion = new javax.swing.JLabel();
         cmbPromocion = new javax.swing.JComboBox<>();
+        btnLiberarMesa = new javax.swing.JButton();
         txaFacturaScroll = new javax.swing.JScrollPane();
         txaFactura = new javax.swing.JTextArea();
+        lblSubtotal = new javax.swing.JLabel();
+        lblDescuento = new javax.swing.JLabel();
+        tblEntregadosScroll = new javax.swing.JScrollPane();
+        tblEntregados = new javax.swing.JTable();
+        lblTituloSubtotal = new javax.swing.JLabel();
+        lblTituloIva = new javax.swing.JLabel();
+        btnAplicar = new javax.swing.JButton();
+        lblTituloTotal = new javax.swing.JLabel();
+        tblDetalleScroll = new javax.swing.JScrollPane();
+        tblDetalle = new javax.swing.JTable();
+        lblTotal = new javax.swing.JLabel();
+        lblTituloBruto = new javax.swing.JLabel();
+        lblMontoBruto = new javax.swing.JLabel();
+        lblEntregados = new javax.swing.JLabel();
+        lblIva = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Caja");
+        setBackground(new java.awt.Color(250, 246, 240));
+        setForeground(new java.awt.Color(250, 246, 240));
+        setResizable(false);
 
-        lblEntregados.setText("Pedidos entregados");
+        jPanel2.setBackground(new java.awt.Color(250, 246, 240));
 
-        lblPromocion.setText("Promoción");
-
-        lblTituloBruto.setText("Monto bruto:");
-
-        lblMontoBruto.setText("₡0");
-
+        lblTituloDescuento.setForeground(new java.awt.Color(43, 37, 34));
         lblTituloDescuento.setText("Descuento:");
 
-        lblDescuento.setText("₡0");
-
-        lblTituloSubtotal.setText("Subtotal:");
-
-        lblSubtotal.setText("₡0");
-
-        lblTituloIva.setText("IVA (13 %):");
-
-        lblIva.setText("₡0");
-
-        lblTituloTotal.setText("Total:");
-
-        lblTotal.setText("₡0");
-
-        btnAplicar.setText("Aplicar promoción");
-        btnAplicar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnAplicarActionPerformed(evt);
-            }
-        });
-
+        btnPagar.setBackground(new java.awt.Color(91, 107, 58));
+        btnPagar.setForeground(new java.awt.Color(255, 255, 255));
         btnPagar.setText("Pagar");
         btnPagar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -306,6 +283,14 @@ public class FrmCaja extends javax.swing.JFrame {
             }
         });
 
+        lblPromocion.setForeground(new java.awt.Color(43, 37, 34));
+        lblPromocion.setText("Promoción");
+
+        cmbPromocion.setBackground(new java.awt.Color(255, 255, 255));
+        cmbPromocion.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
+
+        btnLiberarMesa.setBackground(new java.awt.Color(192, 83, 47));
+        btnLiberarMesa.setForeground(new java.awt.Color(255, 255, 255));
         btnLiberarMesa.setText("Liberar mesa");
         btnLiberarMesa.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -313,6 +298,23 @@ public class FrmCaja extends javax.swing.JFrame {
             }
         });
 
+        txaFacturaScroll.setBackground(new java.awt.Color(255, 255, 255));
+
+        txaFactura.setEditable(false);
+        txaFactura.setBackground(new java.awt.Color(255, 255, 255));
+        txaFactura.setColumns(24);
+        txaFactura.setRows(7);
+        txaFacturaScroll.setViewportView(txaFactura);
+
+        lblSubtotal.setForeground(new java.awt.Color(43, 37, 34));
+        lblSubtotal.setText("₡0");
+
+        lblDescuento.setForeground(new java.awt.Color(43, 37, 34));
+        lblDescuento.setText("₡0");
+
+        tblEntregadosScroll.setBackground(new java.awt.Color(255, 255, 255));
+
+        tblEntregados.setBackground(new java.awt.Color(255, 255, 255));
         tblEntregados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -329,6 +331,9 @@ public class FrmCaja extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tblEntregados.setGridColor(new java.awt.Color(230, 221, 211));
+        tblEntregados.setSelectionBackground(new java.awt.Color(91, 107, 58));
+        tblEntregados.setSelectionForeground(new java.awt.Color(43, 37, 34));
         tblEntregados.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 tblEntregadosMouseClicked(evt);
@@ -336,6 +341,27 @@ public class FrmCaja extends javax.swing.JFrame {
         });
         tblEntregadosScroll.setViewportView(tblEntregados);
 
+        lblTituloSubtotal.setForeground(new java.awt.Color(43, 37, 34));
+        lblTituloSubtotal.setText("Subtotal:");
+
+        lblTituloIva.setForeground(new java.awt.Color(43, 37, 34));
+        lblTituloIva.setText("IVA (13 %):");
+
+        btnAplicar.setBackground(new java.awt.Color(192, 83, 47));
+        btnAplicar.setForeground(new java.awt.Color(255, 255, 255));
+        btnAplicar.setText("Aplicar promoción");
+        btnAplicar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAplicarActionPerformed(evt);
+            }
+        });
+
+        lblTituloTotal.setForeground(new java.awt.Color(91, 107, 58));
+        lblTituloTotal.setText("Total:");
+
+        tblDetalleScroll.setBackground(new java.awt.Color(255, 255, 255));
+
+        tblDetalle.setBackground(new java.awt.Color(255, 255, 255));
         tblDetalle.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -352,93 +378,123 @@ public class FrmCaja extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tblDetalle.setGridColor(new java.awt.Color(230, 221, 211));
+        tblDetalle.setSelectionBackground(new java.awt.Color(91, 107, 58));
+        tblDetalle.setSelectionForeground(new java.awt.Color(43, 37, 34));
         tblDetalleScroll.setViewportView(tblDetalle);
 
-        txaFactura.setEditable(false);
-        txaFactura.setColumns(24);
-        txaFactura.setRows(7);
-        txaFacturaScroll.setViewportView(txaFactura);
+        lblTotal.setForeground(new java.awt.Color(91, 107, 58));
+        lblTotal.setText("₡0");
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        lblTituloBruto.setForeground(new java.awt.Color(43, 37, 34));
+        lblTituloBruto.setText("Monto bruto:");
+
+        lblMontoBruto.setForeground(new java.awt.Color(43, 37, 34));
+        lblMontoBruto.setText("₡0");
+
+        lblEntregados.setForeground(new java.awt.Color(43, 37, 34));
+        lblEntregados.setText("Pedidos entregados");
+
+        lblIva.setForeground(new java.awt.Color(43, 37, 34));
+        lblIva.setText("₡0");
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblEntregados, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(tblEntregadosScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(tblDetalleScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 438, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblPromocion, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(cmbPromocion, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(btnAplicar))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblTituloBruto, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(lblTituloDescuento, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(lblTituloSubtotal, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(lblTituloIva, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(lblTituloTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblMontoBruto, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(lblDescuento, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(lblSubtotal, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(lblIva, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(lblTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnPagar)
-                        .addGap(10, 10, 10)
-                        .addComponent(btnLiberarMesa))
-                    .addComponent(txaFacturaScroll, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(16, 16, 16))
+                    .addComponent(txaFacturaScroll, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(tblEntregadosScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(tblDetalleScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 438, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(lblPromocion, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(cmbPromocion, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(btnAplicar)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(lblTituloBruto, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(lblTituloDescuento, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(lblTituloSubtotal, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(lblTituloIva, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(lblTituloTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(lblMontoBruto, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(lblDescuento, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(lblSubtotal, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(lblIva, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(lblTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(btnPagar)
+                                .addGap(10, 10, 10)
+                                .addComponent(btnLiberarMesa)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(16, 16, 16)
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
                 .addComponent(lblEntregados)
                 .addGap(7, 7, 7)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(tblEntregadosScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 166, Short.MAX_VALUE)
-                    .addComponent(tblDetalleScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 166, Short.MAX_VALUE))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(tblEntregadosScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 182, Short.MAX_VALUE)
+                    .addComponent(tblDetalleScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addGap(13, 13, 13)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblPromocion)
                     .addComponent(cmbPromocion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnAplicar))
                 .addGap(15, 15, 15)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblTituloBruto)
                     .addComponent(lblTituloDescuento)
                     .addComponent(lblTituloSubtotal)
                     .addComponent(lblTituloIva)
                     .addComponent(lblTituloTotal))
                 .addGap(4, 4, 4)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblMontoBruto)
                     .addComponent(lblDescuento)
                     .addComponent(lblSubtotal)
                     .addComponent(lblIva)
                     .addComponent(lblTotal))
                 .addGap(14, 14, 14)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnPagar)
                     .addComponent(btnLiberarMesa))
                 .addGap(8, 8, 8)
-                .addComponent(txaFacturaScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 198, Short.MAX_VALUE)
-                .addGap(16, 16, 16))
+                .addComponent(txaFacturaScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 214, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -466,6 +522,7 @@ public class FrmCaja extends javax.swing.JFrame {
     private javax.swing.JButton btnLiberarMesa;
     private javax.swing.JButton btnPagar;
     private javax.swing.JComboBox<String> cmbPromocion;
+    private javax.swing.JPanel jPanel2;
     private javax.swing.JLabel lblDescuento;
     private javax.swing.JLabel lblEntregados;
     private javax.swing.JLabel lblIva;
