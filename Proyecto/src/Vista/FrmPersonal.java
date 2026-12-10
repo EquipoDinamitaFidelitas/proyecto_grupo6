@@ -250,7 +250,7 @@ public class FrmPersonal extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tblPersonal);
 
-        jToolBar1.setBackground(new java.awt.Color(43, 30, 25));
+        jToolBar1.setBackground(new java.awt.Color(250, 246, 240));
         jToolBar1.setRollover(true);
         jToolBar1.add(filler1);
 
@@ -427,7 +427,7 @@ public class FrmPersonal extends javax.swing.JFrame {
     }//GEN-LAST:event_tblPersonalMouseClicked
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
-        modificar();
+        modificar(); 
     }//GEN-LAST:event_btnModificarActionPerformed
 
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
