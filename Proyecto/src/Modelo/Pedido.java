@@ -84,12 +84,21 @@ public class Pedido {
     }
 
     public synchronized boolean quitarPlato(int numeroLinea) {
-        if (estado != EstadoPedido.RECIBIDO) {
-            return false;
-        } else {
-            return detalles.removeIf(d -> d.getNumeroLinea() == numeroLinea);
+    if (estado != EstadoPedido.RECIBIDO) {
+        return false;
+    } else {
+        boolean quitado = false;
+        int i = 0;
+        while (i < detalles.size() && !quitado) {
+            if (detalles.get(i).getNumeroLinea() == numeroLinea) {
+                detalles.remove(i);
+                quitado = true;
+            }
+            i++;
         }
+        return quitado;
     }
+}
 
     private DetallePedido buscarDetalle(Plato plato) {
         for (DetallePedido d : detalles) {
