@@ -72,25 +72,39 @@ public class FrmMesas extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Mesas");
+        setResizable(false);
 
+        jPanel1.setBackground(new java.awt.Color(250, 246, 240));
         jPanel1.setToolTipText("");
 
+        lblNumero.setForeground(new java.awt.Color(43, 37, 34));
         lblNumero.setText("Número de mesa");
 
+        lblCapacidad.setForeground(new java.awt.Color(43, 37, 34));
         lblCapacidad.setText("Capacidad");
 
+        btnGuardar.setBackground(new java.awt.Color(91, 107, 58));
+        btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
         btnGuardar.setText("Guardar");
         btnGuardar.addActionListener(this::btnGuardarActionPerformed);
 
+        btnModificar.setBackground(new java.awt.Color(192, 83, 47));
+        btnModificar.setForeground(new java.awt.Color(255, 255, 255));
         btnModificar.setText("Modificar");
         btnModificar.addActionListener(this::btnModificarActionPerformed);
 
+        btnEliminar.setBackground(new java.awt.Color(164, 22, 26));
+        btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
         btnEliminar.setText("Eliminar");
         btnEliminar.addActionListener(this::btnEliminarActionPerformed);
 
+        btnBuscar.setBackground(new java.awt.Color(192, 83, 47));
+        btnBuscar.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscar.setText("Buscar");
         btnBuscar.addActionListener(this::btnBuscarActionPerformed);
 
+        btnLimpiar.setBackground(new java.awt.Color(192, 83, 47));
+        btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiar.setText("Limpiar");
         btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
 
@@ -100,6 +114,8 @@ public class FrmMesas extends javax.swing.JFrame {
             }
         });
 
+        tblMesas.setBackground(new java.awt.Color(255, 255, 255));
+        tblMesas.setForeground(new java.awt.Color(43, 37, 34));
         tblMesas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -116,6 +132,9 @@ public class FrmMesas extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tblMesas.setGridColor(new java.awt.Color(230, 221, 211));
+        tblMesas.setSelectionBackground(new java.awt.Color(91, 107, 58));
+        tblMesas.setSelectionForeground(new java.awt.Color(43, 37, 34));
         tblMesas.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 tblMesasMouseClicked(evt);
@@ -185,7 +204,7 @@ public class FrmMesas extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();

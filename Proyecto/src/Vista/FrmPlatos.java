@@ -248,45 +248,45 @@ public class FrmPlatos extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        lblNombre = new javax.swing.JLabel();
-        lblPrecio = new javax.swing.JLabel();
-        lblCategoria = new javax.swing.JLabel();
-        lblIngrediente = new javax.swing.JLabel();
-        lblCantidadReceta = new javax.swing.JLabel();
-        txtNombre = new javax.swing.JTextField();
-        txtPrecio = new javax.swing.JTextField();
-        txtCantidadReceta = new javax.swing.JTextField();
-        cmbCategoria = new javax.swing.JComboBox<>();
+        jPanel1 = new javax.swing.JPanel();
         cmbIngrediente = new javax.swing.JComboBox<>();
-        chkDisponible = new javax.swing.JCheckBox();
-        jSeparator1 = new javax.swing.JSeparator();
+        lblIngrediente = new javax.swing.JLabel();
         btnAgregarIngrediente = new javax.swing.JButton();
-        btnQuitarIngrediente = new javax.swing.JButton();
-        btnGuardar = new javax.swing.JButton();
-        btnModificar = new javax.swing.JButton();
-        btnEliminar = new javax.swing.JButton();
         btnLimpiar = new javax.swing.JButton();
+        lblCategoria = new javax.swing.JLabel();
+        lblCantidadReceta = new javax.swing.JLabel();
+        btnModificar = new javax.swing.JButton();
+        txtPrecio = new javax.swing.JTextField();
+        txtNombre = new javax.swing.JTextField();
+        cmbCategoria = new javax.swing.JComboBox<>();
+        btnGuardar = new javax.swing.JButton();
+        btnEliminar = new javax.swing.JButton();
+        lblNombre = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
+        chkDisponible = new javax.swing.JCheckBox();
+        lblPrecio = new javax.swing.JLabel();
         tblRecetaScroll = new javax.swing.JScrollPane();
         tblReceta = new javax.swing.JTable();
         tblPlatosScroll = new javax.swing.JScrollPane();
         tblPlatos = new javax.swing.JTable();
+        txtCantidadReceta = new javax.swing.JTextField();
+        btnQuitarIngrediente = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Platos");
+        setResizable(false);
 
-        lblNombre.setText("Nombre");
+        jPanel1.setBackground(new java.awt.Color(250, 246, 240));
 
-        lblPrecio.setText("Precio");
+        cmbIngrediente.setBackground(new java.awt.Color(255, 255, 255));
+        cmbIngrediente.setForeground(new java.awt.Color(43, 37, 34));
+        cmbIngrediente.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
 
-        lblCategoria.setText("Categoría");
-
+        lblIngrediente.setForeground(new java.awt.Color(43, 37, 34));
         lblIngrediente.setText("Ingrediente");
 
-        lblCantidadReceta.setText("Cantidad por plato");
-
-        chkDisponible.setText("Disponible");
-        chkDisponible.setSelected(true);
-
+        btnAgregarIngrediente.setBackground(new java.awt.Color(91, 107, 58));
+        btnAgregarIngrediente.setForeground(new java.awt.Color(255, 255, 255));
         btnAgregarIngrediente.setText("Agregar ingrediente");
         btnAgregarIngrediente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -294,34 +294,8 @@ public class FrmPlatos extends javax.swing.JFrame {
             }
         });
 
-        btnQuitarIngrediente.setText("Quitar ingrediente");
-        btnQuitarIngrediente.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnQuitarIngredienteActionPerformed(evt);
-            }
-        });
-
-        btnGuardar.setText("Guardar");
-        btnGuardar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnGuardarActionPerformed(evt);
-            }
-        });
-
-        btnModificar.setText("Modificar");
-        btnModificar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnModificarActionPerformed(evt);
-            }
-        });
-
-        btnEliminar.setText("Eliminar");
-        btnEliminar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnEliminarActionPerformed(evt);
-            }
-        });
-
+        btnLimpiar.setBackground(new java.awt.Color(192, 83, 47));
+        btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiar.setText("Limpiar");
         btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -329,6 +303,63 @@ public class FrmPlatos extends javax.swing.JFrame {
             }
         });
 
+        lblCategoria.setForeground(new java.awt.Color(43, 37, 34));
+        lblCategoria.setText("Categoría");
+
+        lblCantidadReceta.setForeground(new java.awt.Color(43, 37, 34));
+        lblCantidadReceta.setText("Cantidad por plato");
+
+        btnModificar.setBackground(new java.awt.Color(192, 83, 47));
+        btnModificar.setForeground(new java.awt.Color(255, 255, 255));
+        btnModificar.setText("Modificar");
+        btnModificar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnModificarActionPerformed(evt);
+            }
+        });
+
+        txtPrecio.setBackground(new java.awt.Color(255, 255, 255));
+        txtPrecio.setForeground(new java.awt.Color(43, 37, 34));
+        txtPrecio.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
+
+        txtNombre.setBackground(new java.awt.Color(255, 255, 255));
+        txtNombre.setForeground(new java.awt.Color(43, 37, 34));
+        txtNombre.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
+
+        cmbCategoria.setBackground(new java.awt.Color(255, 255, 255));
+        cmbCategoria.setForeground(new java.awt.Color(43, 37, 34));
+        cmbCategoria.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
+
+        btnGuardar.setBackground(new java.awt.Color(91, 107, 58));
+        btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
+        btnGuardar.setText("Guardar");
+        btnGuardar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGuardarActionPerformed(evt);
+            }
+        });
+
+        btnEliminar.setBackground(new java.awt.Color(164, 22, 26));
+        btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
+        btnEliminar.setText("Eliminar");
+        btnEliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarActionPerformed(evt);
+            }
+        });
+
+        lblNombre.setForeground(new java.awt.Color(43, 37, 34));
+        lblNombre.setText("Nombre");
+
+        chkDisponible.setForeground(new java.awt.Color(43, 37, 34));
+        chkDisponible.setSelected(true);
+        chkDisponible.setText("Disponible");
+
+        lblPrecio.setForeground(new java.awt.Color(43, 37, 34));
+        lblPrecio.setText("Precio");
+
+        tblReceta.setBackground(new java.awt.Color(255, 255, 255));
+        tblReceta.setForeground(new java.awt.Color(43, 37, 34));
         tblReceta.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -345,8 +376,12 @@ public class FrmPlatos extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tblReceta.setSelectionBackground(new java.awt.Color(91, 107, 58));
+        tblReceta.setSelectionForeground(new java.awt.Color(43, 37, 34));
         tblRecetaScroll.setViewportView(tblReceta);
 
+        tblPlatos.setBackground(new java.awt.Color(255, 255, 255));
+        tblPlatos.setForeground(new java.awt.Color(43, 37, 34));
         tblPlatos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -363,6 +398,8 @@ public class FrmPlatos extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tblPlatos.setSelectionBackground(new java.awt.Color(91, 107, 58));
+        tblPlatos.setSelectionForeground(new java.awt.Color(43, 37, 34));
         tblPlatos.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 tblPlatosMouseClicked(evt);
@@ -370,89 +407,120 @@ public class FrmPlatos extends javax.swing.JFrame {
         });
         tblPlatosScroll.setViewportView(tblPlatos);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 295, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(lblPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(txtPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(cmbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 295, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(chkDisponible, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jSeparator1, 0, 684, Short.MAX_VALUE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblIngrediente, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(cmbIngrediente, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(lblCantidadReceta, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)
-                        .addComponent(txtCantidadReceta, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnAgregarIngrediente)
-                        .addGap(10, 10, 10)
-                        .addComponent(btnQuitarIngrediente))
-                    .addComponent(tblRecetaScroll, 0, 684, Short.MAX_VALUE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnGuardar)
-                        .addGap(10, 10, 10)
-                        .addComponent(btnModificar)
-                        .addGap(10, 10, 10)
-                        .addComponent(btnEliminar)
-                        .addGap(10, 10, 10)
-                        .addComponent(btnLimpiar))
-                    .addComponent(tblPlatosScroll, 0, 684, Short.MAX_VALUE))
-                .addGap(16, 16, 16))
+        txtCantidadReceta.setBackground(new java.awt.Color(255, 255, 255));
+        txtCantidadReceta.setForeground(new java.awt.Color(43, 37, 34));
+        txtCantidadReceta.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
+
+        btnQuitarIngrediente.setBackground(new java.awt.Color(164, 22, 26));
+        btnQuitarIngrediente.setForeground(new java.awt.Color(255, 255, 255));
+        btnQuitarIngrediente.setText("Quitar ingrediente");
+        btnQuitarIngrediente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnQuitarIngredienteActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jSeparator1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(tblRecetaScroll, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(tblPlatosScroll, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(lblNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 295, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(lblPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(txtPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(lblCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(cmbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 295, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(chkDisponible, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(lblIngrediente, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(cmbIngrediente, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(lblCantidadReceta, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(txtCantidadReceta, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(btnAgregarIngrediente)
+                                .addGap(10, 10, 10)
+                                .addComponent(btnQuitarIngrediente))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(btnGuardar)
+                                .addGap(10, 10, 10)
+                                .addComponent(btnModificar)
+                                .addGap(10, 10, 10)
+                                .addComponent(btnEliminar)
+                                .addGap(10, 10, 10)
+                                .addComponent(btnLimpiar)))
+                        .addGap(0, 109, Short.MAX_VALUE)))
+                .addContainerGap())
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblNombre)
-                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblPrecio)
-                    .addComponent(txtPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(10, 10, 10)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblCategoria)
-                    .addComponent(cmbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(chkDisponible))
-                .addGap(14, 14, 14)
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(lblNombre)
+                        .addComponent(lblPrecio))
+                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtPrecio, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblCategoria)
+                            .addComponent(chkDisponible))
+                        .addGap(15, 15, 15))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(cmbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 3, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(14, 14, 14)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblIngrediente)
                     .addComponent(cmbIngrediente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblCantidadReceta)
-                    .addComponent(txtCantidadReceta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtCantidadReceta, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(10, 10, 10)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAgregarIngrediente)
                     .addComponent(btnQuitarIngrediente))
                 .addGap(8, 8, 8)
                 .addComponent(tblRecetaScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(14, 14, 14)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnGuardar)
                     .addComponent(btnModificar)
                     .addComponent(btnEliminar)
                     .addComponent(btnLimpiar))
                 .addGap(8, 8, 8)
-                .addComponent(tblPlatosScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 193, Short.MAX_VALUE)
-                .addGap(16, 16, 16))
+                .addComponent(tblPlatosScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 247, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -497,6 +565,7 @@ public class FrmPlatos extends javax.swing.JFrame {
     private javax.swing.JCheckBox chkDisponible;
     private javax.swing.JComboBox<String> cmbCategoria;
     private javax.swing.JComboBox<String> cmbIngrediente;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JLabel lblCantidadReceta;
     private javax.swing.JLabel lblCategoria;
