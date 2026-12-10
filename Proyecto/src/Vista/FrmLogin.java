@@ -1,15 +1,13 @@
-
 package Vista;
-
 
 import Logica.ConsultasPersonal;
 import Modelo.Usuario;
 import Red.ConexionServidor;
 import javax.swing.JOptionPane;
-
+import Red.ServidorRestaurante;
 
 public class FrmLogin extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmLogin.class.getName());
     private ConsultasPersonal consultasPersonal = new ConsultasPersonal();
 
@@ -19,8 +17,8 @@ public class FrmLogin extends javax.swing.JFrame {
     public FrmLogin() {
         initComponents();
     }
-    
-    private void ingresar(){
+
+    private void ingresar() {
         String usuario = txtUsuario.getText();
         String contrasena = pwdContrasena.getText();
         if (usuario.isEmpty() || contrasena.isEmpty()) {
@@ -28,8 +26,11 @@ public class FrmLogin extends javax.swing.JFrame {
         } else {
             Usuario u = new Usuario(0, "", usuario, contrasena, null, false);
             if (consultasPersonal.login(u)) {
-                if(!ConexionServidor.conectar()) {
-                    JOptionPane.showMessageDialog(this, "No hay conexion con el Servidor", "No hay conexion", JOptionPane.ERROR_MESSAGE);
+                if (!ConexionServidor.conectar()) {
+                    iniciarServidor();
+                    if (!ConexionServidor.conectar()) {
+                        JOptionPane.showMessageDialog(this, "No hay conexion con el Servidor", "No hay conexion", JOptionPane.ERROR_MESSAGE);
+                    }
                 }
                 new FrmMenuPrincipal(u).setVisible(true);
                 dispose();
@@ -37,6 +38,20 @@ public class FrmLogin extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(null, "Usuario o contrasena incorrectos", "Error", JOptionPane.ERROR_MESSAGE);
                 pwdContrasena.setText("");
             }
+        }
+    }
+
+    private void iniciarServidor() {
+        Thread hiloServidor = new Thread(new Runnable() {
+            public void run() {
+                ServidorRestaurante.main(null);
+            }
+        });
+        hiloServidor.start();
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            System.out.println("Espera interrumpida");
         }
     }
 
