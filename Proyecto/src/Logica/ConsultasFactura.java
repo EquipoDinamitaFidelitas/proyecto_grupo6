@@ -1,6 +1,7 @@
 package Logica;
 
 import Datos.BaseDatos;
+import Modelo.EstadoPedido;
 import Modelo.Factura;
 import Modelo.Pedido;
 import Modelo.Promocion;
@@ -22,6 +23,52 @@ public class ConsultasFactura {
         if (con == null) {
             return false;
         }
+        try {
+            return registrarFactura(f, con);
+        } finally {
+            cerrar(con);
+        }
+    }
+
+    public boolean cobrarPedido(Factura factura) {
+        Pedido pedido = factura.getPedido();
+        if (pedido.getEstado() != EstadoPedido.ENTREGADO || pedido.getDetalles().isEmpty()) {
+            return false;
+        }
+        Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
+        boolean cobrado = false;
+        try {
+            con.prepareStatement("START TRANSACTION").execute();
+            String sql = "UPDATE venta SET estado = ? WHERE id_venta = ? AND estado = ?";
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, EstadoPedido.FACTURADO.name());
+            ps.setInt(2, pedido.getIdVenta());
+            ps.setString(3, EstadoPedido.ENTREGADO.name());
+            if (ps.executeUpdate() != 1 || !factura.pagar() || !registrarFactura(factura, con)) {
+                return false;
+            }
+            con.prepareStatement("COMMIT").execute();
+            cobrado = true;
+            return true;
+        } catch (SQLException e) {
+            System.err.println(e);
+            return false;
+        } finally {
+            if (!cobrado) {
+                deshacer(con);
+                pedido.setEstado(EstadoPedido.ENTREGADO);
+                factura.setEstado("PENDIENTE");
+                factura.setFechaEmision(null);
+                factura.setIdFactura(0);
+            }
+            cerrar(con);
+        }
+    }
+
+    private boolean registrarFactura(Factura f, Connection con) {
         if (f.getFechaEmision() == null) {
             f.setFechaEmision(LocalDateTime.now());
         }
@@ -42,14 +89,12 @@ public class ConsultasFactura {
             ps.setDouble(7, f.getImpuesto());
             ps.setDouble(8, f.getTotalNeto());
             ps.setString(9, f.getEstado());
-            ps.execute();
+            ps.executeUpdate();
             f.setIdFactura(ultimoId(con));
-            return true;
+            return f.getIdFactura() > 0;
         } catch (SQLException e) {
             System.err.println(e);
             return false;
-        } finally {
-            cerrar(con);
         }
     }
 
@@ -171,15 +216,20 @@ public class ConsultasFactura {
 
     // Último id
     private int ultimoId(Connection con) throws SQLException {
-        PreparedStatement ps = con.prepareStatement("SELECT id_factura FROM factura");
+        PreparedStatement ps = con.prepareStatement("SELECT LAST_INSERT_ID()");
         ResultSet rs = ps.executeQuery();
-        int mayor = 0;
-        while (rs.next()) {
-            if (rs.getInt("id_factura") > mayor) {
-                mayor = rs.getInt("id_factura");
-            }
+        if (rs.next()) {
+            return rs.getInt(1);
         }
-        return mayor;
+        return 0;
+    }
+
+    private void deshacer(Connection con) {
+        try {
+            con.prepareStatement("ROLLBACK").execute();
+        } catch (SQLException e) {
+            System.err.println(e);
+        }
     }
 
     // Cerrar

@@ -34,6 +34,9 @@ public class ConexionServidor {
     }
     
     public static String recibir() {
+        if (entrada == null) {
+            return null;
+        }
         try {
             return entrada.readUTF();
         } catch (IOException e) {

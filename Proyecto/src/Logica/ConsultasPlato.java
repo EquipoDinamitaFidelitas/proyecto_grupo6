@@ -4,6 +4,7 @@ import Datos.BaseDatos;
 import Modelo.Categoria;
 import Modelo.Ingrediente;
 import Modelo.Plato;
+import Modelo.Receta;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -13,6 +14,9 @@ import java.util.List;
 
 public class ConsultasPlato {
 
+    private static final String SQL_AGREGAR_INGREDIENTE =
+            "INSERT INTO plato_ingrediente (id_plato, id_ingrediente, cantidad_por_plato) VALUES (?, ?, ?)";
+
     // Registrar
     public boolean registrarPlato(Plato p) {
         Connection con = BaseDatos.conectar();
@@ -20,19 +24,39 @@ public class ConsultasPlato {
             return false;
         }
         String sql = "INSERT INTO plato (id_categoria, nombre, precio, disponible) VALUES (?, ?, ?, ?)";
+        boolean guardado = false;
         try {
+            con.prepareStatement("START TRANSACTION").execute();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setInt(1, p.getCategoria().getId());
             ps.setString(2, p.getNombre());
             ps.setDouble(3, p.getPrecio());
             ps.setBoolean(4, p.isDisponible());
-            ps.execute();
-            p.setIdPlato(ultimoId(con));
+            ps.executeUpdate();
+            int id = ultimoId(con);
+            if (id <= 0) {
+                return false;
+            }
+            if (!p.getRecetas().isEmpty()) {
+                PreparedStatement receta = con.prepareStatement(SQL_AGREGAR_INGREDIENTE);
+                for (Receta ingrediente : p.getRecetas()) {
+                    receta.setInt(1, id);
+                    receta.setInt(2, ingrediente.getIngrediente().getIdIngrediente());
+                    receta.setDouble(3, ingrediente.getCantidadPorPlato());
+                    receta.executeUpdate();
+                }
+            }
+            con.prepareStatement("COMMIT").execute();
+            guardado = true;
+            p.setIdPlato(id);
             return true;
         } catch (SQLException e) {
             System.err.println(e);
             return false;
         } finally {
+            if (!guardado) {
+                deshacer(con);
+            }
             cerrar(con);
         }
     }
@@ -140,9 +164,8 @@ public class ConsultasPlato {
         if (con == null) {
             return false;
         }
-        String sql = "INSERT INTO plato_ingrediente (id_plato, id_ingrediente, cantidad_por_plato) VALUES (?, ?, ?)";
         try {
-            PreparedStatement ps = con.prepareStatement(sql);
+            PreparedStatement ps = con.prepareStatement(SQL_AGREGAR_INGREDIENTE);
             ps.setInt(1, p.getIdPlato());
             ps.setInt(2, i.getIdIngrediente());
             ps.setDouble(3, cantidadPorPlato);
@@ -207,15 +230,20 @@ public class ConsultasPlato {
 
     // Último id
     private int ultimoId(Connection con) throws SQLException {
-        PreparedStatement ps = con.prepareStatement("SELECT id_plato FROM plato");
+        PreparedStatement ps = con.prepareStatement("SELECT LAST_INSERT_ID()");
         ResultSet rs = ps.executeQuery();
-        int mayor = 0;
-        while (rs.next()) {
-            if (rs.getInt("id_plato") > mayor) {
-                mayor = rs.getInt("id_plato");
-            }
+        if (rs.next()) {
+            return rs.getInt(1);
         }
-        return mayor;
+        return 0;
+    }
+
+    private void deshacer(Connection con) {
+        try {
+            con.prepareStatement("ROLLBACK").execute();
+        } catch (SQLException e) {
+            System.err.println(e);
+        }
     }
 
     // Cerrar
