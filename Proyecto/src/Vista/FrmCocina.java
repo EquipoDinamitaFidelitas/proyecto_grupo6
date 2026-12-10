@@ -76,15 +76,15 @@ public class FrmCocina extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Cocina");
 
-        jPanel1.setBackground(new java.awt.Color(42, 29, 23));
+        jPanel1.setBackground(new java.awt.Color(250, 246, 240));
 
         lblPedidos.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        lblPedidos.setForeground(new java.awt.Color(255, 201, 113));
+        lblPedidos.setForeground(new java.awt.Color(91, 107, 58));
         lblPedidos.setText("Pedidos");
 
-        tblPedidos.setBackground(new java.awt.Color(255, 201, 113));
+        tblPedidos.setBackground(new java.awt.Color(255, 255, 255));
         tblPedidos.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        tblPedidos.setForeground(new java.awt.Color(42, 29, 23));
+        tblPedidos.setForeground(new java.awt.Color(43, 37, 34));
         tblPedidos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -109,12 +109,12 @@ public class FrmCocina extends javax.swing.JFrame {
         jScrollPane1.setViewportView(tblPedidos);
 
         lblDetalle.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        lblDetalle.setForeground(new java.awt.Color(255, 201, 113));
+        lblDetalle.setForeground(new java.awt.Color(91, 107, 58));
         lblDetalle.setText("Platos del pedido");
 
-        tblDetalle.setBackground(new java.awt.Color(255, 201, 113));
+        tblDetalle.setBackground(new java.awt.Color(255, 255, 255));
         tblDetalle.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        tblDetalle.setForeground(new java.awt.Color(42, 29, 23));
+        tblDetalle.setForeground(new java.awt.Color(43, 37, 34));
         tblDetalle.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -133,21 +133,21 @@ public class FrmCocina extends javax.swing.JFrame {
         });
         jScrollPane2.setViewportView(tblDetalle);
 
-        btnPreparar.setBackground(new java.awt.Color(255, 201, 113));
+        btnPreparar.setBackground(new java.awt.Color(192, 83, 47));
         btnPreparar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnPreparar.setForeground(new java.awt.Color(42, 29, 23));
+        btnPreparar.setForeground(new java.awt.Color(255, 255, 255));
         btnPreparar.setText("Iniciar preparación");
         btnPreparar.addActionListener(this::btnPrepararActionPerformed);
 
-        btnListo.setBackground(new java.awt.Color(255, 201, 113));
+        btnListo.setBackground(new java.awt.Color(192, 83, 47));
         btnListo.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnListo.setForeground(new java.awt.Color(42, 29, 23));
+        btnListo.setForeground(new java.awt.Color(255, 255, 255));
         btnListo.setText("Marcar listo");
         btnListo.addActionListener(this::btnListoActionPerformed);
 
-        btnActualizar.setBackground(new java.awt.Color(255, 201, 113));
+        btnActualizar.setBackground(new java.awt.Color(192, 83, 47));
         btnActualizar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnActualizar.setForeground(new java.awt.Color(42, 29, 23));
+        btnActualizar.setForeground(new java.awt.Color(255, 255, 255));
         btnActualizar.setText("Actualizar");
         btnActualizar.addActionListener(this::btnActualizarActionPerformed);
 
@@ -189,9 +189,8 @@ public class FrmCocina extends javax.swing.JFrame {
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(btnActualizar)
-                        .addComponent(btnListo))
+                    .addComponent(btnActualizar)
+                    .addComponent(btnListo)
                     .addComponent(btnPreparar))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );

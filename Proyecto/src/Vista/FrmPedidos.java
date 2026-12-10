@@ -141,60 +141,62 @@ public class FrmPedidos extends javax.swing.JFrame {
         setTitle("Pedidos");
         setBackground(new java.awt.Color(51, 0, 204));
 
-        jPanel1.setBackground(new java.awt.Color(42, 29, 23));
+        jPanel1.setBackground(new java.awt.Color(250, 246, 240));
 
         lblMesa.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        lblMesa.setForeground(new java.awt.Color(255, 201, 113));
+        lblMesa.setForeground(new java.awt.Color(91, 107, 58));
         lblMesa.setText("Mesa");
 
-        cmbMesa.setBackground(new java.awt.Color(255, 201, 113));
+        cmbMesa.setBackground(new java.awt.Color(255, 255, 255));
         cmbMesa.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        cmbMesa.setForeground(new java.awt.Color(43, 37, 34));
 
         lblPlato.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        lblPlato.setForeground(new java.awt.Color(255, 201, 113));
+        lblPlato.setForeground(new java.awt.Color(91, 107, 58));
         lblPlato.setText("Plato");
 
-        cmbPlato.setBackground(new java.awt.Color(255, 201, 113));
+        cmbPlato.setBackground(new java.awt.Color(255, 255, 255));
         cmbPlato.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        cmbPlato.setForeground(new java.awt.Color(43, 37, 34));
 
         lblCantidad.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        lblCantidad.setForeground(new java.awt.Color(255, 201, 113));
+        lblCantidad.setForeground(new java.awt.Color(91, 107, 58));
         lblCantidad.setText("Cantidad");
 
         spnCantidad.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         spnCantidad.setModel(new javax.swing.SpinnerNumberModel(1, 1, null, 1));
 
-        btnAgregar.setBackground(new java.awt.Color(255, 201, 113));
+        btnAgregar.setBackground(new java.awt.Color(192, 83, 47));
         btnAgregar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnAgregar.setForeground(new java.awt.Color(42, 29, 23));
+        btnAgregar.setForeground(new java.awt.Color(255, 255, 255));
         btnAgregar.setText("Agregar plato");
         btnAgregar.addActionListener(this::btnAgregarActionPerformed);
 
-        btnEnviarCocina.setBackground(new java.awt.Color(255, 201, 113));
+        btnEnviarCocina.setBackground(new java.awt.Color(192, 83, 47));
         btnEnviarCocina.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnEnviarCocina.setForeground(new java.awt.Color(42, 29, 23));
+        btnEnviarCocina.setForeground(new java.awt.Color(255, 255, 255));
         btnEnviarCocina.setText("Enviar a cocina");
         btnEnviarCocina.addActionListener(this::btnEnviarCocinaActionPerformed);
 
-        btnQuitar.setBackground(new java.awt.Color(255, 201, 113));
+        btnQuitar.setBackground(new java.awt.Color(192, 83, 47));
         btnQuitar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnQuitar.setForeground(new java.awt.Color(42, 29, 23));
+        btnQuitar.setForeground(new java.awt.Color(255, 255, 255));
         btnQuitar.setText("Quitar plato");
         btnQuitar.addActionListener(this::btnQuitarActionPerformed);
 
-        btnNuevoPedido.setBackground(new java.awt.Color(255, 201, 113));
+        btnNuevoPedido.setBackground(new java.awt.Color(192, 83, 47));
         btnNuevoPedido.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnNuevoPedido.setForeground(new java.awt.Color(42, 29, 23));
+        btnNuevoPedido.setForeground(new java.awt.Color(255, 255, 255));
         btnNuevoPedido.setText("Nuevo pedido");
         btnNuevoPedido.addActionListener(this::btnNuevoPedidoActionPerformed);
 
         lblSubtotal.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        lblSubtotal.setForeground(new java.awt.Color(255, 201, 113));
+        lblSubtotal.setForeground(new java.awt.Color(91, 107, 58));
         lblSubtotal.setText("Subtotal");
 
-        tblDetalle.setBackground(new java.awt.Color(255, 201, 113));
+        tblDetalle.setBackground(new java.awt.Color(255, 255, 255));
         tblDetalle.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        tblDetalle.setForeground(new java.awt.Color(42, 29, 23));
+        tblDetalle.setForeground(new java.awt.Color(43, 37, 34));
         tblDetalle.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -214,12 +216,12 @@ public class FrmPedidos extends javax.swing.JFrame {
         jScrollPane1.setViewportView(tblDetalle);
 
         lblPedidos.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        lblPedidos.setForeground(new java.awt.Color(255, 201, 113));
+        lblPedidos.setForeground(new java.awt.Color(91, 107, 58));
         lblPedidos.setText("Pedidos en curso");
 
-        tblPedidos.setBackground(new java.awt.Color(255, 201, 113));
+        tblPedidos.setBackground(new java.awt.Color(255, 255, 255));
         tblPedidos.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        tblPedidos.setForeground(new java.awt.Color(42, 29, 23));
+        tblPedidos.setForeground(new java.awt.Color(43, 37, 34));
         tblPedidos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -238,15 +240,15 @@ public class FrmPedidos extends javax.swing.JFrame {
         });
         jScrollPane2.setViewportView(tblPedidos);
 
-        btnCancelar.setBackground(new java.awt.Color(255, 201, 113));
+        btnCancelar.setBackground(new java.awt.Color(192, 83, 47));
         btnCancelar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnCancelar.setForeground(new java.awt.Color(42, 29, 23));
+        btnCancelar.setForeground(new java.awt.Color(255, 255, 255));
         btnCancelar.setText("Cancelar pedido");
         btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
-        btnEntregar.setBackground(new java.awt.Color(255, 201, 113));
+        btnEntregar.setBackground(new java.awt.Color(192, 83, 47));
         btnEntregar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnEntregar.setForeground(new java.awt.Color(42, 29, 23));
+        btnEntregar.setForeground(new java.awt.Color(255, 255, 255));
         btnEntregar.setText("Marcar entregado");
         btnEntregar.addActionListener(this::btnEntregarActionPerformed);
 
@@ -267,7 +269,7 @@ public class FrmPedidos extends javax.swing.JFrame {
                                         .addComponent(lblPlato)
                                         .addComponent(cmbPlato, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addComponent(spnCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGap(298, 298, 298))
+                                    .addGap(327, 327, 327))
                                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                         .addComponent(cmbMesa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
