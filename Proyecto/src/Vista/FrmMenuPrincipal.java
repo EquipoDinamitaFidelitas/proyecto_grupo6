@@ -12,7 +12,6 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMenuPrincipal.class.getName());
     private Usuario usuario;
-    private FrmCaja ventanaCaja;
     
     
 
@@ -289,7 +288,7 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
     private void btnMesasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMesasActionPerformed
         FrmMesas mes = new FrmMesas();
         mes.setLocationRelativeTo(null);
-        mes.setVisible(rootPaneCheckingEnabled);
+        mes.setVisible(true);
         
     }//GEN-LAST:event_btnMesasActionPerformed
 
@@ -342,10 +341,9 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCocinaActionPerformed
 
     private void btnCajaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCajaActionPerformed
-        if (ventanaCaja == null) {
-            ventanaCaja = new FrmCaja();
-        }
-        ventanaCaja.abrir();
+        FrmCaja caj = new FrmCaja();
+        caj.setLocationRelativeTo(null);
+        caj.setVisible(true);
     }//GEN-LAST:event_btnCajaActionPerformed
 
     private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
