@@ -11,8 +11,6 @@ public class Main {
     
         FrmLogin log = new FrmLogin();
         log.setLocationRelativeTo(null);
-        log.setVisible(true);
-        
-        
+        log.setVisible(true);    
     }
 }
