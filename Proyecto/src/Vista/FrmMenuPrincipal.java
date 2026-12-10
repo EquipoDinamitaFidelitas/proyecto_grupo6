@@ -288,7 +288,7 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
     private void btnMesasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMesasActionPerformed
         FrmMesas mes = new FrmMesas();
         mes.setLocationRelativeTo(null);
-        mes.setVisible(rootPaneCheckingEnabled);
+        mes.setVisible(true);
         
     }//GEN-LAST:event_btnMesasActionPerformed
 
@@ -342,7 +342,7 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
 
     private void btnCajaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCajaActionPerformed
         FrmCaja caj = new FrmCaja();
-        caj.setLocationRelativeTo(caj);
+        caj.setLocationRelativeTo(null);
         caj.setVisible(true);
     }//GEN-LAST:event_btnCajaActionPerformed
 
