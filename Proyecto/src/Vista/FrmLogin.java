@@ -63,39 +63,39 @@ public class FrmLogin extends javax.swing.JFrame {
         setBackground(new java.awt.Color(245, 237, 227));
         setResizable(false);
 
-        jPanel1.setBackground(new java.awt.Color(61, 43, 34));
+        jPanel1.setBackground(new java.awt.Color(91, 107, 58));
 
         lblContrasena.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        lblContrasena.setForeground(new java.awt.Color(243, 231, 218));
+        lblContrasena.setForeground(new java.awt.Color(250, 246, 240));
         lblContrasena.setText("Contraseña");
 
         lblUsuario.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        lblUsuario.setForeground(new java.awt.Color(243, 231, 218));
+        lblUsuario.setForeground(new java.awt.Color(250, 246, 240));
         lblUsuario.setText("Usuario");
 
-        lblInicioSesion.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
-        lblInicioSesion.setForeground(new java.awt.Color(255, 179, 71));
+        lblInicioSesion.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        lblInicioSesion.setForeground(new java.awt.Color(224, 165, 38));
         lblInicioSesion.setText("Inicio de Sesión");
 
-        txtUsuario.setBackground(new java.awt.Color(255, 248, 239));
+        txtUsuario.setBackground(new java.awt.Color(255, 255, 255));
         txtUsuario.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        txtUsuario.setForeground(new java.awt.Color(42, 29, 23));
+        txtUsuario.setForeground(new java.awt.Color(43, 37, 34));
 
-        btnIngresar.setBackground(new java.awt.Color(255, 122, 47));
+        btnIngresar.setBackground(new java.awt.Color(224, 165, 38));
         btnIngresar.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        btnIngresar.setForeground(new java.awt.Color(42, 29, 23));
+        btnIngresar.setForeground(new java.awt.Color(43, 37, 34));
         btnIngresar.setText("Ingresar");
         btnIngresar.addActionListener(this::btnIngresarActionPerformed);
 
-        btnSalir.setBackground(new java.awt.Color(229, 56, 59));
+        btnSalir.setBackground(new java.awt.Color(164, 22, 26));
         btnSalir.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         btnSalir.setForeground(new java.awt.Color(255, 255, 255));
         btnSalir.setText("Salir");
         btnSalir.addActionListener(this::btnSalirActionPerformed);
 
-        pwdContrasena.setBackground(new java.awt.Color(255, 248, 239));
+        pwdContrasena.setBackground(new java.awt.Color(255, 255, 255));
         pwdContrasena.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        pwdContrasena.setForeground(new java.awt.Color(42, 29, 23));
+        pwdContrasena.setForeground(new java.awt.Color(43, 37, 34));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -113,14 +113,15 @@ public class FrmLogin extends javax.swing.JFrame {
                             .addComponent(txtUsuario)
                             .addComponent(pwdContrasena, javax.swing.GroupLayout.DEFAULT_SIZE, 282, Short.MAX_VALUE)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(190, 190, 190)
-                        .addComponent(lblInicioSesion))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(245, 245, 245)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(btnIngresar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnSalir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap(150, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(0, 185, Short.MAX_VALUE)
+                .addComponent(lblInicioSesion)
+                .addGap(183, 183, 183))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

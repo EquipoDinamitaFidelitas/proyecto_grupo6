@@ -166,57 +166,61 @@ public class FrmPersonal extends javax.swing.JFrame {
         setTitle("Menu de Personal");
         setResizable(false);
 
-        jPanel1.setBackground(new java.awt.Color(43, 30, 25));
+        jPanel1.setBackground(new java.awt.Color(250, 246, 240));
         jPanel1.setForeground(new java.awt.Color(217, 160, 102));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(217, 160, 102));
+        jLabel1.setForeground(new java.awt.Color(91, 107, 58));
         jLabel1.setText("Administación de Personal");
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(243, 231, 218));
+        jLabel2.setForeground(new java.awt.Color(43, 37, 34));
         jLabel2.setText("Nombre completo:");
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(243, 231, 218));
+        jLabel3.setForeground(new java.awt.Color(43, 37, 34));
         jLabel3.setText("Contraseña :");
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(243, 231, 218));
+        jLabel4.setForeground(new java.awt.Color(43, 37, 34));
         jLabel4.setText("Confirmar contraseña:");
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(243, 231, 218));
+        jLabel5.setForeground(new java.awt.Color(43, 37, 34));
         jLabel5.setText("Rol:");
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(243, 231, 218));
+        jLabel6.setForeground(new java.awt.Color(43, 37, 34));
         jLabel6.setText("¿Activo?");
 
-        txtContrasena.setBackground(new java.awt.Color(255, 248, 239));
+        txtContrasena.setBackground(new java.awt.Color(255, 255, 255));
         txtContrasena.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtContrasena.setForeground(new java.awt.Color(42, 29, 23));
+        txtContrasena.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
 
-        txtNombre.setBackground(new java.awt.Color(255, 248, 239));
+        txtNombre.setBackground(new java.awt.Color(255, 255, 255));
         txtNombre.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtNombre.setForeground(new java.awt.Color(42, 29, 23));
+        txtNombre.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
 
-        txtConfirmar.setBackground(new java.awt.Color(255, 248, 239));
+        txtConfirmar.setBackground(new java.awt.Color(255, 255, 255));
         txtConfirmar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtConfirmar.setForeground(new java.awt.Color(42, 29, 23));
+        txtConfirmar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
 
-        cmbRol.setBackground(new java.awt.Color(255, 248, 239));
+        cmbRol.setBackground(new java.awt.Color(255, 255, 255));
         cmbRol.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        cmbRol.setForeground(new java.awt.Color(42, 29, 23));
+        cmbRol.setForeground(new java.awt.Color(43, 37, 34));
         cmbRol.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "SELECCIÓNE UN ROL ▼", "ADMINISTRADOR", "MESERO", "COCINERO", "CAJERO" }));
+        cmbRol.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
 
         chkActivo.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        chkActivo.setForeground(new java.awt.Color(243, 231, 218));
+        chkActivo.setForeground(new java.awt.Color(43, 37, 34));
         chkActivo.setSelected(true);
         chkActivo.setText("<- Activo o Inactivo");
 
-        tblPersonal.setBackground(new java.awt.Color(61, 43, 34));
-        tblPersonal.setForeground(new java.awt.Color(243, 231, 218));
+        tblPersonal.setBackground(new java.awt.Color(255, 255, 255));
+        tblPersonal.setForeground(new java.awt.Color(43, 37, 34));
         tblPersonal.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
@@ -237,8 +241,8 @@ public class FrmPersonal extends javax.swing.JFrame {
             }
         });
         tblPersonal.setGridColor(new java.awt.Color(61, 43, 34));
-        tblPersonal.setSelectionBackground(new java.awt.Color(255, 201, 113));
-        tblPersonal.setSelectionForeground(new java.awt.Color(42, 29, 23));
+        tblPersonal.setSelectionBackground(new java.awt.Color(91, 107, 58));
+        tblPersonal.setSelectionForeground(new java.awt.Color(43, 37, 34));
         tblPersonal.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 tblPersonalMouseClicked(evt);
@@ -250,9 +254,9 @@ public class FrmPersonal extends javax.swing.JFrame {
         jToolBar1.setRollover(true);
         jToolBar1.add(filler1);
 
-        btnGuardar.setBackground(new java.awt.Color(139, 211, 70));
+        btnGuardar.setBackground(new java.awt.Color(91, 107, 58));
         btnGuardar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnGuardar.setForeground(new java.awt.Color(42, 29, 23));
+        btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
         btnGuardar.setText("Guardar");
         btnGuardar.setFocusable(false);
         btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -262,9 +266,9 @@ public class FrmPersonal extends javax.swing.JFrame {
         jToolBar1.add(btnGuardar);
         jToolBar1.add(filler3);
 
-        btnModificar.setBackground(new java.awt.Color(255, 122, 47));
+        btnModificar.setBackground(new java.awt.Color(192, 83, 47));
         btnModificar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnModificar.setForeground(new java.awt.Color(42, 29, 23));
+        btnModificar.setForeground(new java.awt.Color(255, 255, 255));
         btnModificar.setText("Modificar");
         btnModificar.setFocusable(false);
         btnModificar.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -274,9 +278,9 @@ public class FrmPersonal extends javax.swing.JFrame {
         jToolBar1.add(btnModificar);
         jToolBar1.add(filler4);
 
-        btnCambiarContrasena.setBackground(new java.awt.Color(255, 122, 47));
+        btnCambiarContrasena.setBackground(new java.awt.Color(192, 83, 47));
         btnCambiarContrasena.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnCambiarContrasena.setForeground(new java.awt.Color(42, 29, 23));
+        btnCambiarContrasena.setForeground(new java.awt.Color(255, 255, 255));
         btnCambiarContrasena.setText("CambiarContraseña");
         btnCambiarContrasena.setFocusable(false);
         btnCambiarContrasena.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -298,9 +302,9 @@ public class FrmPersonal extends javax.swing.JFrame {
         jToolBar1.add(btnEliminar);
         jToolBar1.add(filler6);
 
-        btnLimpiar.setBackground(new java.awt.Color(255, 122, 47));
+        btnLimpiar.setBackground(new java.awt.Color(192, 83, 47));
         btnLimpiar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnLimpiar.setForeground(new java.awt.Color(42, 29, 23));
+        btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiar.setText("Limpiar");
         btnLimpiar.setFocusable(false);
         btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -311,12 +315,13 @@ public class FrmPersonal extends javax.swing.JFrame {
         jToolBar1.add(filler2);
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(243, 231, 218));
+        jLabel7.setForeground(new java.awt.Color(43, 37, 34));
         jLabel7.setText("Usuario:");
 
-        txtUsuario.setBackground(new java.awt.Color(255, 248, 239));
+        txtUsuario.setBackground(new java.awt.Color(255, 255, 255));
         txtUsuario.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtUsuario.setForeground(new java.awt.Color(42, 29, 23));
+        txtUsuario.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 221, 211)));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -386,7 +391,7 @@ public class FrmPersonal extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel6)
                             .addComponent(chkActivo))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 78, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 114, Short.MAX_VALUE)
                         .addComponent(jToolBar1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(70, 70, 70))))
         );

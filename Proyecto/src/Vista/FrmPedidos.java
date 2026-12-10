@@ -92,16 +92,18 @@ public class FrmPedidos extends javax.swing.JFrame {
     }
 
     private void iniciarEscucha() {
-        Thread hiloEscucha = new Thread(() -> {
-            String mensaje = ConexionServidor.recibir();
-            while (mensaje != null) {
-                if (mensaje.equals("PEDIDO_LISTO")) {
-                    cargarPedidos();
+        Thread hiloEscucha = new Thread(new Runnable() {
+            public void run() {
+                String mensaje = ConexionServidor.recibir();
+                while (mensaje != null) {
+                    if (mensaje.equals("PEDIDO_LISTO")) {
+                        cargarPedidos();
+                    }
+                    if (mensaje.equals("PEDIDO_PAGADO")) {
+                        cargarMesas();
+                    }
+                    mensaje = ConexionServidor.recibir();
                 }
-                if (mensaje.equals("PEDIDO_PAGADO")) {
-                    cargarMesas();
-                }
-                mensaje = ConexionServidor.recibir();
             }
         });
         hiloEscucha.start();

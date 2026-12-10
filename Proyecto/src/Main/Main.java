@@ -1,11 +1,18 @@
 package Main;
 
+import Vista.FrmLogin;
+
 public class Main {
 
     /**
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-    //TODO
+    
+        FrmLogin log = new FrmLogin();
+        log.setLocationRelativeTo(null);
+        log.setVisible(true);
+        
+        
     }
 }

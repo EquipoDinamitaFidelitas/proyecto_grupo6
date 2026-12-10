@@ -41,13 +41,15 @@ public class FrmCocina extends javax.swing.JFrame {
     }
 
     private void iniciarEscucha() {
-        Thread hiloEscucha = new Thread(() -> {
-            String mensaje = ConexionServidor.recibir();
-            while (mensaje != null) {
-                if (mensaje.equals("NUEVO_PEDIDO") || mensaje.equals("PEDIDO_CANCELADO")) {
-                    cargarPedidos();
+        Thread hiloEscucha = new Thread(new Runnable() {
+            public void run() {
+                String mensaje = ConexionServidor.recibir();
+                while (mensaje != null) {
+                    if (mensaje.equals("NUEVO_PEDIDO") || mensaje.equals("PEDIDO_CANCELADO")) {
+                        cargarPedidos();
+                    }
+                    mensaje = ConexionServidor.recibir();
                 }
-                mensaje = ConexionServidor.recibir();
             }
         });
         hiloEscucha.start();
