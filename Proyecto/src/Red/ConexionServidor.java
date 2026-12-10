@@ -1,4 +1,3 @@
-
 package Red;
 
 import java.io.DataInputStream;
@@ -7,10 +6,11 @@ import java.io.IOException;
 import java.net.Socket;
 
 public class ConexionServidor {
+
     static Socket socket;
     static DataInputStream entrada;
     static DataOutputStream salida;
-    
+
     public static boolean conectar() {
         try {
             socket = new Socket("127.0.0.1", 5000);
@@ -22,7 +22,7 @@ public class ConexionServidor {
             return false;
         }
     }
-    
+
     public static void enviar(String mensaje) {
         try {
             if (salida != null) {
@@ -32,17 +32,21 @@ public class ConexionServidor {
             System.out.println("No se pudo enviar el mensaje");
         }
     }
-    
+
     public static String recibir() {
-        try {
-            return entrada.readUTF();
-        } catch (IOException e) {
-            System.out.println("Se perdió la conexión con el servidor");
+        if (entrada == null) {
             return null;
+        } else {
+            try {
+                return entrada.readUTF();
+            } catch (IOException e) {
+                System.out.println("Se perdió la conexión con el servidor");
+                return null;
+            }
         }
     }
-    
-     public static void desconectar() {
+
+    public static void desconectar() {
         try {
             if (socket != null) {
                 socket.close();
@@ -52,5 +56,3 @@ public class ConexionServidor {
         }
     }
 }
-
-
