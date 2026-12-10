@@ -32,7 +32,9 @@ public class FrmLogin extends javax.swing.JFrame {
                         JOptionPane.showMessageDialog(this, "No hay conexion con el Servidor", "No hay conexion", JOptionPane.ERROR_MESSAGE);
                     }
                 }
-                new FrmMenuPrincipal(u).setVisible(true);
+                FrmMenuPrincipal menu = new FrmMenuPrincipal(u);
+                menu.setLocationRelativeTo(null);
+                menu.setVisible(true); 
                 dispose();
             } else {
                 JOptionPane.showMessageDialog(null, "Usuario o contrasena incorrectos", "Error", JOptionPane.ERROR_MESSAGE);
