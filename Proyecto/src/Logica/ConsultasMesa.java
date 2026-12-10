@@ -35,6 +35,27 @@ public class ConsultasMesa {
     }
 
     // Modificar
+    public boolean liberarMesa(Mesa mesa) {
+        Connection con = BaseDatos.conectar();
+        if (con == null) {
+            return false;
+        }
+        String sql = "UPDATE mesa SET estado = 'DISPONIBLE' WHERE numero_mesa = ? "
+                + "AND NOT EXISTS (SELECT 1 FROM venta WHERE numero_mesa = ? "
+                + "AND estado IN ('RECIBIDO', 'EN_PREPARACION', 'LISTO', 'ENTREGADO'))";
+        try {
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setInt(1, mesa.getNumeroMesa());
+            ps.setInt(2, mesa.getNumeroMesa());
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println(e);
+            return false;
+        } finally {
+            cerrar(con);
+        }
+    }
+
     public boolean modificarMesa(Mesa m) {
         Connection con = BaseDatos.conectar();
         if (con == null) {
