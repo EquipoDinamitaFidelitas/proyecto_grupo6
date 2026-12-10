@@ -1,4 +1,3 @@
-
 package Modelo;
 
 /**
@@ -61,7 +60,7 @@ public class DetallePedido {
 
     @Override
     public String toString() {
-        return String.format("%d x %s = ₡%,.2f", cantidad, plato.getNombre(), calcularSubtotalLinea());
+        return cantidad + " x " + plato.getNombre() + " = ₡" + calcularSubtotalLinea();
     }
 
 }
