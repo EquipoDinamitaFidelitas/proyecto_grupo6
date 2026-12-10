@@ -80,21 +80,21 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         setTitle("Menu Principal");
         setResizable(false);
 
-        jPanel1.setBackground(new java.awt.Color(42, 29, 23));
+        jPanel1.setBackground(new java.awt.Color(250, 246, 240));
 
         lblBienvenida.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        lblBienvenida.setForeground(new java.awt.Color(255, 179, 71));
+        lblBienvenida.setForeground(new java.awt.Color(91, 107, 58));
         lblBienvenida.setText("Bienvenid@ ");
 
-        jToolBar1.setBackground(new java.awt.Color(61, 43, 34));
+        jToolBar1.setBackground(new java.awt.Color(250, 246, 240));
         jToolBar1.setRollover(true);
 
         jToolBar2.setRollover(true);
         jToolBar1.add(jToolBar2);
 
-        btnMesas.setBackground(new java.awt.Color(255, 201, 113));
+        btnMesas.setBackground(new java.awt.Color(142, 59, 34));
         btnMesas.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnMesas.setForeground(new java.awt.Color(42, 29, 23));
+        btnMesas.setForeground(new java.awt.Color(255, 255, 255));
         btnMesas.setText("Mesas");
         btnMesas.setFocusable(false);
         btnMesas.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -103,9 +103,9 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         btnMesas.addActionListener(this::btnMesasActionPerformed);
         jToolBar1.add(btnMesas);
 
-        btnCategorias.setBackground(new java.awt.Color(255, 201, 113));
+        btnCategorias.setBackground(new java.awt.Color(142, 59, 34));
         btnCategorias.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnCategorias.setForeground(new java.awt.Color(42, 29, 23));
+        btnCategorias.setForeground(new java.awt.Color(255, 255, 255));
         btnCategorias.setText("Categorias de Platos");
         btnCategorias.setFocusable(false);
         btnCategorias.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -114,9 +114,9 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         btnCategorias.addActionListener(this::btnCategoriasActionPerformed);
         jToolBar1.add(btnCategorias);
 
-        btnPlatos.setBackground(new java.awt.Color(255, 201, 113));
+        btnPlatos.setBackground(new java.awt.Color(142, 59, 34));
         btnPlatos.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnPlatos.setForeground(new java.awt.Color(42, 29, 23));
+        btnPlatos.setForeground(new java.awt.Color(255, 255, 255));
         btnPlatos.setText("Platos");
         btnPlatos.setFocusable(false);
         btnPlatos.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -125,9 +125,9 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         btnPlatos.addActionListener(this::btnPlatosActionPerformed);
         jToolBar1.add(btnPlatos);
 
-        btnInventario.setBackground(new java.awt.Color(255, 201, 113));
+        btnInventario.setBackground(new java.awt.Color(142, 59, 34));
         btnInventario.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnInventario.setForeground(new java.awt.Color(42, 29, 23));
+        btnInventario.setForeground(new java.awt.Color(255, 255, 255));
         btnInventario.setText("Inventario");
         btnInventario.setFocusable(false);
         btnInventario.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -136,9 +136,9 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         btnInventario.addActionListener(this::btnInventarioActionPerformed);
         jToolBar1.add(btnInventario);
 
-        btnPersonal.setBackground(new java.awt.Color(255, 201, 113));
+        btnPersonal.setBackground(new java.awt.Color(142, 59, 34));
         btnPersonal.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnPersonal.setForeground(new java.awt.Color(42, 29, 23));
+        btnPersonal.setForeground(new java.awt.Color(255, 255, 255));
         btnPersonal.setText("Personal");
         btnPersonal.setFocusable(false);
         btnPersonal.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -147,9 +147,9 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         btnPersonal.addActionListener(this::btnPersonalActionPerformed);
         jToolBar1.add(btnPersonal);
 
-        btnPromociones.setBackground(new java.awt.Color(255, 201, 113));
+        btnPromociones.setBackground(new java.awt.Color(142, 59, 34));
         btnPromociones.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnPromociones.setForeground(new java.awt.Color(42, 29, 23));
+        btnPromociones.setForeground(new java.awt.Color(255, 255, 255));
         btnPromociones.setText("Promociones");
         btnPromociones.setFocusable(false);
         btnPromociones.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -158,9 +158,9 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         btnPromociones.addActionListener(this::btnPromocionesActionPerformed);
         jToolBar1.add(btnPromociones);
 
-        btnReportes.setBackground(new java.awt.Color(255, 201, 113));
+        btnReportes.setBackground(new java.awt.Color(142, 59, 34));
         btnReportes.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnReportes.setForeground(new java.awt.Color(42, 29, 23));
+        btnReportes.setForeground(new java.awt.Color(255, 255, 255));
         btnReportes.setText("Reportes");
         btnReportes.setFocusable(false);
         btnReportes.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -169,16 +169,16 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         btnReportes.addActionListener(this::btnReportesActionPerformed);
         jToolBar1.add(btnReportes);
 
-        jToolBar3.setBackground(new java.awt.Color(61, 43, 34));
+        jToolBar3.setBackground(new java.awt.Color(250, 246, 240));
         jToolBar3.setRollover(true);
 
         jToolBar4.setRollover(true);
         jToolBar3.add(jToolBar4);
         jToolBar3.add(filler1);
 
-        btnMesero.setBackground(new java.awt.Color(255, 122, 47));
+        btnMesero.setBackground(new java.awt.Color(192, 83, 47));
         btnMesero.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        btnMesero.setForeground(new java.awt.Color(42, 29, 23));
+        btnMesero.setForeground(new java.awt.Color(255, 255, 255));
         btnMesero.setText("Meseros");
         btnMesero.setFocusable(false);
         btnMesero.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -189,9 +189,9 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         btnMesero.addActionListener(this::btnMeseroActionPerformed);
         jToolBar3.add(btnMesero);
 
-        btnCocina.setBackground(new java.awt.Color(255, 122, 47));
+        btnCocina.setBackground(new java.awt.Color(192, 83, 47));
         btnCocina.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        btnCocina.setForeground(new java.awt.Color(42, 29, 23));
+        btnCocina.setForeground(new java.awt.Color(255, 255, 255));
         btnCocina.setText("Cocina");
         btnCocina.setFocusable(false);
         btnCocina.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -202,9 +202,9 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         btnCocina.addActionListener(this::btnCocinaActionPerformed);
         jToolBar3.add(btnCocina);
 
-        btnCaja.setBackground(new java.awt.Color(255, 122, 47));
+        btnCaja.setBackground(new java.awt.Color(192, 83, 47));
         btnCaja.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        btnCaja.setForeground(new java.awt.Color(42, 29, 23));
+        btnCaja.setForeground(new java.awt.Color(255, 255, 255));
         btnCaja.setText("Caja");
         btnCaja.setFocusable(false);
         btnCaja.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -216,7 +216,7 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         jToolBar3.add(btnCaja);
         jToolBar3.add(filler2);
 
-        btnCerrarSesion.setBackground(new java.awt.Color(229, 56, 59));
+        btnCerrarSesion.setBackground(new java.awt.Color(164, 22, 26));
         btnCerrarSesion.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnCerrarSesion.setForeground(new java.awt.Color(255, 255, 255));
         btnCerrarSesion.setText("Cerrar Sesión");
@@ -224,11 +224,11 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         btnCerrarSesion.addActionListener(this::btnCerrarSesionActionPerformed);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 248, 239));
+        jLabel1.setForeground(new java.awt.Color(43, 37, 34));
         jLabel1.setText("Administrativo");
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 248, 239));
+        jLabel2.setForeground(new java.awt.Color(43, 37, 34));
         jLabel2.setText("Colaboradores");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
