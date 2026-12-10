@@ -250,7 +250,7 @@ public class FrmPersonal extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tblPersonal);
 
-        jToolBar1.setBackground(new java.awt.Color(43, 30, 25));
+        jToolBar1.setBackground(new java.awt.Color(250, 246, 240));
         jToolBar1.setRollover(true);
         jToolBar1.add(filler1);
 
