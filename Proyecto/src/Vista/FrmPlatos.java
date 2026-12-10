@@ -92,7 +92,7 @@ public class FrmPlatos extends javax.swing.JFrame {
     private double leerNumeroPositivo(String texto) {
         try {
             double numero = Double.parseDouble(texto.trim());
-            if (numero > 0 && numero < Double.POSITIVE_INFINITY) {
+            if (numero > 0) {
                 return numero;
             }
         } catch (NumberFormatException e) {

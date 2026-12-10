@@ -1,4 +1,3 @@
-
 package Vista;
 
 import Logica.ConsultasFactura;
@@ -137,12 +136,7 @@ public class FrmCaja extends javax.swing.JFrame {
                 String mensaje = ConexionServidor.recibir();
                 while (mensaje != null) {
                     if (mensaje.equals("PEDIDO_ENTREGADO")) {
-                        java.awt.EventQueue.invokeLater(new Runnable() {
-                            @Override
-                            public void run() {
-                                cargarEntregados();
-                            }
-                        });
+                        cargarEntregados();
                     }
                     mensaje = ConexionServidor.recibir();
                 }
@@ -188,11 +182,6 @@ public class FrmCaja extends javax.swing.JFrame {
         } else {
             JOptionPane.showMessageDialog(this, "No se pudo aplicar la promoción.");
         }
-    }
-
-    void abrir() {
-        cargarEntregados();
-        setVisible(true);
     }
 
     private void pagarPedido() {

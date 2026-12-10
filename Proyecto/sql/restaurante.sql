@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 04, 2026 at 01:58 AM
+-- Generation Time: Dec 10, 2026 at 11:48 PM
 -- Server version: 10.11.16-MariaDB
 -- PHP Version: 8.3.36
 
@@ -33,6 +33,14 @@ CREATE TABLE `categoria` (
   `id_categoria` int(11) NOT NULL,
   `nombre` varchar(80) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `categoria`
+--
+
+INSERT INTO `categoria` (`id_categoria`, `nombre`) VALUES
+(3, 'Ensalada'),
+(4, 'Postres');
 
 -- --------------------------------------------------------
 
@@ -80,6 +88,19 @@ CREATE TABLE `ingrediente` (
   `cantidad_stock` decimal(12,3) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `ingrediente`
+--
+
+INSERT INTO `ingrediente` (`id_ingrediente`, `nombre`, `unidad_medida`, `cantidad_stock`) VALUES
+(1, 'Lechuga', 'unidad', 20.000),
+(2, 'Tomate', 'unidad', 10.000),
+(3, 'Pollo', 'kg', 2.000),
+(4, 'Aderezo', 'ml', 500.000),
+(5, 'Harina', 'kg', 1.000),
+(6, 'Chocolate', 'g', 500.000),
+(7, 'Huevo', 'unidad', 5.000);
+
 -- --------------------------------------------------------
 
 --
@@ -91,6 +112,15 @@ CREATE TABLE `mesa` (
   `capacidad` int(11) NOT NULL,
   `estado` varchar(20) NOT NULL DEFAULT 'DISPONIBLE'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `mesa`
+--
+
+INSERT INTO `mesa` (`numero_mesa`, `capacidad`, `estado`) VALUES
+(1, 3, 'DISPONIBLE'),
+(2, 4, 'DISPONIBLE'),
+(4, 5, 'DISPONIBLE');
 
 -- --------------------------------------------------------
 
@@ -112,7 +142,10 @@ CREATE TABLE `personal` (
 --
 
 INSERT INTO `personal` (`id_personal`, `id_rol`, `nombre_completo`, `usuario`, `contrasena`, `activo`) VALUES
-(1, 1, 'Administrador', 'admin', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 1);
+(1, 1, 'Administrador', 'admin', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 1),
+(2, 2, 'Eduardo Martinez', 'mesero', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 1),
+(3, 3, 'Flor Mesen', 'cocinero', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 1),
+(4, 4, 'Lorena Rojas', 'cajero', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 1);
 
 -- --------------------------------------------------------
 
@@ -128,6 +161,16 @@ CREATE TABLE `plato` (
   `disponible` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `plato`
+--
+
+INSERT INTO `plato` (`id_plato`, `id_categoria`, `nombre`, `precio`, `disponible`) VALUES
+(1, 3, 'Ensalada Cesar', 4500.00, 1),
+(2, 3, 'Ensalada Caprese', 3800.00, 1),
+(3, 4, 'Brownie', 2500.00, 1),
+(4, 4, 'Flan', 200.00, 0);
+
 -- --------------------------------------------------------
 
 --
@@ -139,6 +182,22 @@ CREATE TABLE `plato_ingrediente` (
   `id_ingrediente` int(11) NOT NULL,
   `cantidad_por_plato` decimal(12,3) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `plato_ingrediente`
+--
+
+INSERT INTO `plato_ingrediente` (`id_plato`, `id_ingrediente`, `cantidad_por_plato`) VALUES
+(1, 1, 1.000),
+(1, 3, 0.200),
+(1, 4, 50.000),
+(2, 1, 0.500),
+(2, 2, 2.000),
+(2, 4, 30.000),
+(3, 5, 0.100),
+(3, 6, 50.000),
+(3, 7, 1.000),
+(4, 7, 1.000);
 
 -- --------------------------------------------------------
 
@@ -152,6 +211,14 @@ CREATE TABLE `promocion` (
   `porcentaje_descuento` decimal(5,2) NOT NULL,
   `activa` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `promocion`
+--
+
+INSERT INTO `promocion` (`id_promocion`, `nombre`, `porcentaje_descuento`, `activa`) VALUES
+(1, 'Estudiantes', 15.00, 1),
+(2, 'Cumpleaños', 20.00, 0);
 
 -- --------------------------------------------------------
 
@@ -278,7 +345,7 @@ ALTER TABLE `venta`
 -- AUTO_INCREMENT for table `categoria`
 --
 ALTER TABLE `categoria`
-  MODIFY `id_categoria` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_categoria` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `factura`
@@ -290,25 +357,25 @@ ALTER TABLE `factura`
 -- AUTO_INCREMENT for table `ingrediente`
 --
 ALTER TABLE `ingrediente`
-  MODIFY `id_ingrediente` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_ingrediente` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `personal`
 --
 ALTER TABLE `personal`
-  MODIFY `id_personal` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_personal` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `plato`
 --
 ALTER TABLE `plato`
-  MODIFY `id_plato` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_plato` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `promocion`
 --
 ALTER TABLE `promocion`
-  MODIFY `id_promocion` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_promocion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `rol`
